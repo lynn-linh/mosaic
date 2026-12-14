@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { allItems } from '../data'
+import { allItems, isAsked } from '../data'
 import { formatAnswer } from '../format'
 import type { Answers, Question } from '../types'
 import { Bloom } from './Art'
@@ -20,7 +20,7 @@ export function SummaryHeader() {
 
 /** Rows to show: answered (incl. Prefer not to say) by default, every item when showAll. */
 export function visible(items: Question[], answers: Answers, showAll: boolean) {
-  return items.filter((q) => showAll || (answers[q.id] && answers[q.id].status !== 'skipped'))
+  return items.filter((q) => isAsked(q, answers) && (showAll || (answers[q.id] && answers[q.id].status !== 'skipped')))
 }
 
 export function AnswerRow({ q, answers }: { q: Question; answers: Answers }) {
@@ -34,14 +34,14 @@ export function AnswerRow({ q, answers }: { q: Question; answers: Answers }) {
   )
 }
 
-export function SummaryActions({ showAll, setShowAll, onDone, onDownload }: {
-  showAll: boolean; setShowAll: (b: boolean) => void; onDone: () => void; onDownload: () => void
+export function SummaryActions({ answers, showAll, setShowAll, onDone, onDownload }: {
+  answers: Answers; showAll: boolean; setShowAll: (b: boolean) => void; onDone: () => void; onDownload: () => void
 }) {
   return (
     <div className="flex flex-col items-center gap-4">
       <button type="button" onClick={() => setShowAll(!showAll)} aria-expanded={showAll}
         className="min-h-[44px] text-[15px] text-sage-deep underline underline-offset-4 hover:text-ink">
-        {showAll ? 'Show only what I answered' : `See all ${allItems.length} answers`}
+        {showAll ? 'Show only what I answered' : `See all ${allItems.filter((q) => isAsked(q, answers)).length} answers`}
       </button>
       <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
         <button type="button" onClick={onDownload}

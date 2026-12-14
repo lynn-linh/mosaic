@@ -9,7 +9,7 @@
  * If VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY is not set (local dev, or a
  * plain file), nothing is sent at all.
  */
-import { allItems } from './data'
+import { allItems, isAsked } from './data'
 import type { Variant } from './flow'
 import type { Answers } from './types'
 
@@ -40,6 +40,7 @@ export function newSessionId(): string {
 export function counts(answers: Answers) {
   let answered = 0, declined = 0, skipped = 0
   for (const q of allItems) {
+    if (!isAsked(q, answers)) continue
     const s = answers[q.id]?.status
     if (s === 'answered') answered++
     else if (s === 'declined') declined++

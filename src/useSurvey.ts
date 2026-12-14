@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { allItems } from './data'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { allItems, isAsked } from './data'
 import { buildSteps, type Variant } from './flow'
 import type { Answer, Answers } from './types'
 import { counts, newSessionId, sendUsage } from './usage'
@@ -27,6 +27,9 @@ export function useSurvey(variant: Variant) {
   const [i, setI] = useState(0)
   const [dir, setDir] = useState(1)
   const [answers, setAnswers] = useState<Answers>({})
+  // Latest answers, updated synchronously so Skip/Next in the same click see the new value.
+  const answersRef = useRef<Answers>({})
+  answersRef.current = answers
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [finishedAt, setFinishedAt] = useState<number | null>(null)
   const [saved, setSaved] = useState<Saved | null>(() => load(variant))
@@ -75,18 +78,31 @@ export function useSurvey(variant: Variant) {
     setSessionId(saved.sessionId ?? newSessionId()); setCompleted(!!saved.completed); setResumed(true)
   }, [saved, steps.length])
 
+  // Steps for follow-ups that don't apply (given the answers so far) are passed over.
+  const shown = useCallback((k: number) => {
+    const st = steps[k]
+    return st.kind !== 'question' || isAsked(st.q, answersRef.current)
+  }, [steps])
+
   const next = useCallback(() => {
-    setDir(1); setI((n) => Math.min(n + 1, steps.length - 1))
-  }, [steps.length])
+    setDir(1)
+    setI((n) => {
+      let m = n + 1
+      while (m < steps.length - 1 && !shown(m)) m++
+      return Math.min(m, steps.length - 1)
+    })
+  }, [steps.length, shown])
 
   const back = useCallback(() => {
     setDir(-1)
     let m = i - 1
+    while (m > 0 && !shown(m)) m--
     if (m < 0) setScreen('welcome')
     else setI(m)
-  }, [i, steps])
+  }, [i, shown])
 
   const setAnswer = useCallback((id: string, a: Answer) => {
+    answersRef.current = { ...answersRef.current, [id]: a }
     setAnswers((prev) => ({ ...prev, [id]: a }))
   }, [])
 
@@ -107,9 +123,10 @@ export function useSurvey(variant: Variant) {
       durationSeconds: startedAt && finishedAt ? Math.round((finishedAt - startedAt) / 1000) : null,
       answers: allItems.map((q) => {
         const a = answers[q.id]
+        const asked = isAsked(q, answers)
         return {
-          id: q.id, prompt: q.prompt,
-          status: a?.status ?? 'skipped',
+          id: q.id, prompt: q.prompt, followUpOf: q.showIf?.id ?? null,
+          status: asked ? a?.status ?? 'skipped' : 'not_asked',
           value: a?.status === 'answered' ? a.value : null,
           other: a?.status === 'answered' ? a.other ?? null : null,
           fields: a?.status === 'answered' ? a.fields ?? null : null,

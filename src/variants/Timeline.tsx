@@ -86,8 +86,8 @@ function LifeLine({ s, stageItems }: { s: Survey; stageItems: Question[][] }) {
   let pos = 0
   if (step.group >= n) pos = 1
   else if (step.group >= 0) {
-    const items = stageItems[step.group]
-    const k = step.kind === 'question' ? items.findIndex((q) => q.id === step.q.id) + 1 : 0
+    const items = stageItems[step.group].filter((q) => !q.showIf)
+    const k = step.kind === 'question' ? items.findIndex((q) => q.id === (step.q.showIf?.id ?? step.q.id)) + 1 : 0
     pos = (step.group + k / (items.length + 1)) / n
   }
   const born = s.answers[warmup.id]
@@ -103,7 +103,7 @@ function LifeLine({ s, stageItems }: { s: Survey; stageItems: Question[][] }) {
         <div aria-hidden="true" className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-line" />
         <div aria-hidden="true" className="absolute left-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-sage" style={{ width: `${pos * 100}%` }} />
         {/* leaves: one per question, sprouting once answered */}
-        {stageItems.map((items, gi) => items.map((q, k) => {
+        {stageItems.map((all, gi) => { const items = all.filter((q) => !q.showIf); return items.map((q, k) => {
           const x = ((gi + (k + 1) / (items.length + 1)) / n) * 100
           const on = answered(s.answers, q.id)
           return (
@@ -112,7 +112,7 @@ function LifeLine({ s, stageItems }: { s: Survey; stageItems: Question[][] }) {
               <svg width="12" height="14" viewBox="0 0 12 14"><path d={k % 2 ? 'M6 0 C1 3 1 9 6 14 C11 9 11 3 6 0Z' : 'M6 14 C1 11 1 5 6 0 C11 5 11 11 6 14Z'} fill="currentColor" opacity=".75" /></svg>
             </span>
           )
-        }))}
+        }) })}
         {stages.map((g, gi) => (
           <span key={g.id} aria-hidden="true" className="absolute top-1/2 h-3 w-[2px] -translate-y-1/2 bg-[#CFC4B4]" style={{ left: `${(gi / n) * 100}%` }} />
         ))}
@@ -205,7 +205,7 @@ function TimelineSummary({ s, stageItems }: { s: Survey; stageItems: Question[][
           <p className="font-serif text-[18px] text-ink-soft">Today</p>
         </li>
       </ol>
-      <SummaryActions showAll={showAll} setShowAll={setShowAll} onDone={s.done} onDownload={s.download} />
+      <SummaryActions answers={s.answers} showAll={showAll} setShowAll={setShowAll} onDone={s.done} onDownload={s.download} />
     </main>
   )
 }

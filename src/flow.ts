@@ -1,4 +1,4 @@
-import { aboutItems, closeItems, modules, questions, stages, warmup } from './data'
+import { aboutItems, closeItems, modules, questions, stages, warmup, withFollowUps } from './data'
 import type { Group, Question } from './types'
 
 export type Variant = 'a' | 'b'
@@ -26,9 +26,9 @@ export function buildSteps(v: Variant): Step[] {
   const steps: Step[] = [{ kind: 'question', q: warmup, group: -1 }]
   groups.forEach((g, gi) => {
     steps.push({ kind: 'intro', g, group: gi })
-    const items = v === 'a'
+    const items = withFollowUps(v === 'a'
       ? questions.filter((q) => q.module === g.id)
-      : STAGE_ORDER[g.id].map((id) => questions.find((q) => q.id === id)!)
+      : STAGE_ORDER[g.id].map((id) => questions.find((q) => q.id === id)!))
     items.forEach((q) => steps.push({ kind: 'question', q, group: gi }))
   })
   steps.push({ kind: 'almost', group: groups.length })

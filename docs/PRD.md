@@ -134,6 +134,24 @@ The bank has 23 items in four modules, a short optional close and two optional q
 | G1                                                                        | How would you describe your gender?                                                                            | Single plus free text: woman, man, nonbinary, other (free text), not sure, prefer not to answer                                                                                   | Used only to broadly group the analysis, but not for validating gendered assumptions                       | (category)         |
 | G2                                                                        | What sex were you assigned at birth?                                                                           | Single: female, male, intersex, prefer not to answer                                                                                                                              | Optional response, can test whether there are sex differences related to PD risk                           | (category)         |
 
+### Follow-up questions (branching)
+
+Modeled on the mMERQ's branching: when a participant endorses an exposure, one or two follow-up cards ask when it started and how long it lasted. Each follow-up appears directly after its parent, inherits the parent's tags, and is skipped entirely if the parent is answered otherwise, skipped or marked Prefer not to say. Unasked follow-ups are stored as `not_asked` in the export and don't appear on the end screen.
+
+| ID | Shown when | Question (card text) | Answer type |
+| --- | --- | --- | --- |
+| A3_when | A3 is any place (not None of the above / Not sure) | When did you live near those places? | Multi: growing up, as an adult, where I live now, not sure |
+| B1_start / B1_years | B1 = yes | How old were you when you first did work that used pesticides, herbicides, fungicides or fumigants? / Altogether, about how many years did you do that kind of work? | Age band / years band |
+| B2_start / B2_years | B2 = yes | How old were you when you first worked with solvents, degreasers, paint thinners or dry-cleaning chemicals? / Altogether, about how many years did you work with them? | Age band / years band |
+| B3_start / B3_years | B3 = yes | How old were you when you first worked with metals? / Altogether, about how many years did you work with metals? | Age band / years band |
+| B5_start / B5_years | B5 = yes | How old were you when you began military service? / Altogether, about how many years did you serve? | Age band / years band |
+| C3_when | C3 = yes | When were you told your home's water was unsafe? | Multi: growing up, as an adult, where I live now, not sure |
+| D1_start / D1_years | D1 = used to or currently | How old were you when you started smoking regularly? / Altogether, about how many years have you smoked regularly? | Age band / years band |
+| D5_start / D5_years | D5 = used to regularly or currently | How old were you when you started vaping regularly? / Altogether, about how many years have you vaped regularly? | Age band / years band |
+| D6_age | D6 = once or more than once | How old were you when you had your first head injury that knocked you out or caused a concussion? | Age band |
+
+Age bands: under 15, 15 to 17, 18 to 24, 25 to 34, 35 to 44, 45 to 54, 55 to 64, 65 or older, not sure. Years bands: less than 1, 1 to 4, 5 to 9, 10 to 19, 20 or more, not sure. Every follow-up also has Prefer not to say and Skip.
+
 Also asked, on the first card: **birth decade** (1940s to 2000s). Age isn't one of the removed categories and is a strong PD factor. The project could later revisit age as infrastructure (see Cozza's "Hacking age").
 
 ## User flow and screens
@@ -143,7 +161,7 @@ The flow is a straight line through seven screens. The only branches are Skip, B
 1. **Welcome.** Title: "A questionnaire about your life." One sentence of framing, an estimated time (about 6 minutes), a note that answers stay on this device, and two buttons: "Begin" and "Start later" (jumps to screen 7).
 2. **Warm-up.** Birth decade on a horizontal chip row. This teaches the card pattern with an easy question.
 3. **Module intro cards (x4).** Before each module there's one breather card with a module name, an icon and a one-line reason ("Places hold exposures we never chose"). They wait for the participant to press Continue.
-4. **Question cards (23).** One question, its answer control, a collapsible "Why we ask" line, Skip and Back. Progress shows as a path with four stops, one per module.
+4. **Question cards (23, plus up to 15 follow-ups).** One question, its answer control, a collapsible "Why we ask" line, Skip and Back. Progress shows as a path with four stops, one per module.
 5. **Almost done.** "A couple of last, optional questions…" Here the F1 and F2 optional items sit as a pair.
 6. **Your answers.** The heading reads: "Thank you. Here's what you shared." Below it are the participant's answers grouped by module, shown exactly as given, including "Prefer not to say." No tags, counts or commentary. Buttons: Done and Download my answers.
 7. **About this project.** Optional, reached from the welcome and end screens: a short, plain-language note about the project with a link to the paper. It doesn't show the tags or the crosswalk, which live in the paper.

@@ -21,6 +21,8 @@ export interface Question {
   tags: string[]
   standsInFor: string
   optional: boolean
+  /** Follow-up: only asked when the parent item's answer includes one of these values. */
+  showIf?: { id: string; in: string[] }
 }
 
 export interface Group { id: string; name: string; icon: string; line: string }

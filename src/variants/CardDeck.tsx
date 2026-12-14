@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { aboutItems, closeItems, modules, warmup } from '../data'
-import { questions } from '../data'
+import { questions, withFollowUps } from '../data'
 import type { Question } from '../types'
 import type { Survey } from '../useSurvey'
 import { About } from '../components/About'
@@ -61,6 +61,7 @@ function eyebrowFor(q: Question) {
   if (q.module === 'about') return 'Optional'
   const m = modules.find((x) => x.id === q.module)
   if (!m) return undefined
+  if (q.showIf) return `${m.name} · a little more`
   const inModule = questions.filter((x) => x.module === m.id)
   return `${m.name} · ${inModule.findIndex((x) => x.id === q.id) + 1} of ${inModule.length}`
 }
@@ -111,7 +112,7 @@ function DeckSummary({ s }: { s: Survey }) {
   const [showAll, setShowAll] = useState(false)
   const groups = [
     { id: 'start', name: 'To start', icon: 'sprout', items: [warmup] },
-    ...modules.map((m) => ({ id: m.id, name: m.name, icon: m.icon, items: questions.filter((q) => q.module === m.id) })),
+    ...modules.map((m) => ({ id: m.id, name: m.name, icon: m.icon, items: withFollowUps(questions.filter((q) => q.module === m.id)) })),
     { id: 'close', name: 'Last questions', icon: 'leaf', items: closeItems },
     { id: 'you', name: 'About you', icon: 'sun', items: aboutItems },
   ]
@@ -133,7 +134,7 @@ function DeckSummary({ s }: { s: Survey }) {
           </section>
         )
       })}
-      <SummaryActions showAll={showAll} setShowAll={setShowAll} onDone={s.done} onDownload={s.download} />
+      <SummaryActions answers={s.answers} showAll={showAll} setShowAll={setShowAll} onDone={s.done} onDownload={s.download} />
     </main>
   )
 }
