@@ -85,8 +85,6 @@ export function Slider5Control({ q, answer, commit }: ControlProps) {
   return (
     <div>
       <div role="radiogroup" aria-labelledby={`${q.id}-prompt`} className="relative px-1 pt-2">
-        <div aria-hidden="true" className="absolute left-[10%] right-[10%] top-[30px] h-1 rounded-full bg-line" />
-        <div aria-hidden="true" className="absolute left-[10%] top-[30px] h-1 rounded-full bg-sage" style={{ width: v ? `${((v - 1) / 4) * 80}%` : '0%' }} />
         <div className="relative grid grid-cols-5">
           {scale.map((label, i) => {
             const n = i + 1
@@ -96,7 +94,7 @@ export function Slider5Control({ q, answer, commit }: ControlProps) {
                 onClick={() => commit({ status: 'answered', value: String(n) }, false)}
                 className="flex min-h-[44px] flex-col items-center gap-2 rounded-xl py-1">
                 <span aria-hidden="true"
-                  className={`h-[22px] w-[22px] rounded-full border-2 ${sel ? 'border-clay-deep bg-clay' : v > n ? 'border-sage bg-sage' : 'border-[#B9AF9F] bg-card'}`} />
+                  className={`h-[22px] w-[22px] rounded-full border-2 ${sel ? 'border-sage-deep bg-sage-deep' : 'border-[#B9AF9F] bg-card'}`} />
                 <span className={`text-center text-[13px] leading-tight sm:text-[14px] ${sel ? 'font-semibold text-ink' : 'text-ink-soft'}`}>{label}</span>
               </button>
             )
