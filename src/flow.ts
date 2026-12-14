@@ -1,5 +1,6 @@
 import { aboutItems, closeItems, modules, questions, stages, warmup, withFollowUps } from './data'
 import type { Group, Question } from './types'
+import { FOLLOWUPS_INLINE } from './config'
 
 export type Variant = 'a' | 'b'
 
@@ -21,14 +22,16 @@ export function groupsFor(v: Variant): Group[] {
   return v === 'a' ? modules : stages
 }
 
-export function buildSteps(v: Variant): Step[] {
+export function buildSteps(v: Variant, inlineFollowUps = FOLLOWUPS_INLINE): Step[] {
   const groups = groupsFor(v)
   const steps: Step[] = [{ kind: 'question', q: warmup, group: -1 }]
   groups.forEach((g, gi) => {
     steps.push({ kind: 'intro', g, group: gi })
-    const items = withFollowUps(v === 'a'
+    const main = v === 'a'
       ? questions.filter((q) => q.module === g.id)
-      : STAGE_ORDER[g.id].map((id) => questions.find((q) => q.id === id)!))
+      : STAGE_ORDER[g.id].map((id) => questions.find((q) => q.id === id)!)
+    // Inline follow-ups live on their parent's card, so they get no step of their own.
+    const items = inlineFollowUps ? main : withFollowUps(main)
     items.forEach((q) => steps.push({ kind: 'question', q, group: gi }))
   })
   steps.push({ kind: 'almost', group: groups.length })

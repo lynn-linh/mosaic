@@ -1,6 +1,9 @@
 import { useIsPresent } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Answer, Question } from '../types'
+import type { Answer, Answers, Question } from '../types'
+import { followUps as allFollowUps, isAsked } from '../data'
+import { FOLLOWUPS_INLINE } from '../config'
+import { FollowUps } from './FollowUps'
 import { Choice, Control } from './Controls'
 import { Icon } from './Icon'
 import { GreenMap } from './Art'
@@ -12,6 +15,9 @@ interface Props {
   onNext: () => void
   onBack: () => void
   eyebrow?: React.ReactNode
+  /** Needed for inline follow-ups: all answers, and a setter for any item. */
+  answers?: Answers
+  setAnswer?: (id: string, a: Answer) => void
 }
 
 
@@ -30,7 +36,21 @@ export function isTyping(e: KeyboardEvent) {
   return !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)
 }
 
-export function QuestionCard({ q, answer, onAnswer, onNext, onBack, eyebrow }: Props) {
+export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyebrow, answers, setAnswer }: Props) {
+  // Follow-ups that apply to the current answer, shown on this page.
+  const branch = FOLLOWUPS_INLINE && answers && setAnswer
+    ? allFollowUps.filter((f) => f.showIf?.id === q.id && isAsked(f, { ...answers, [q.id]: answer as Answer }))
+    : []
+  const branchRef = useRef(branch)
+  branchRef.current = branch
+  const answersRef = useRef(answers)
+  answersRef.current = answers
+  // Leaving the page: follow-ups left blank are recorded as skipped.
+  const onNext = useCallback(() => {
+    for (const f of branchRef.current) if (!answersRef.current?.[f.id]) setAnswer?.(f.id, { status: 'skipped' })
+    goNext()
+  }, [goNext, setAnswer])
+
   const [whyOpen, setWhyOpen] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const latest = useRef(answer)
@@ -129,6 +149,8 @@ export function QuestionCard({ q, answer, onAnswer, onNext, onBack, eyebrow }: P
           </Choice>
         )}
       </div>
+
+      {answers && setAnswer && <FollowUps parent={q} items={branch} answers={answers} setAnswer={setAnswer} />}
 
       <div className="flex items-center justify-between gap-3">
         <button type="button" onClick={onBack} className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 text-[15px] text-ink-soft hover:text-ink">

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { aboutItems, closeItems, stages, warmup } from '../data'
+import { aboutItems, closeItems, stages, warmup, withFollowUps } from '../data'
 import { formatAnswer } from '../format'
 import type { Step } from '../flow'
 import type { Answers, Question } from '../types'
@@ -48,6 +48,7 @@ export function Timeline({ s }: { s: Survey }) {
               {step.kind === 'almost' && <AlmostDone answers={s.answers} setAnswer={s.setAnswer} onNext={s.next} onBack={s.back} />}
               {step.kind === 'question' && (
                 <QuestionCard q={step.q} answer={s.answers[step.q.id]} onAnswer={(a) => s.setAnswer(step.q.id, a)}
+                  answers={s.answers} setAnswer={s.setAnswer}
                   onNext={s.next} onBack={s.back} eyebrow={eyebrowFor(step)} />
               )}
             </section>
@@ -58,7 +59,8 @@ export function Timeline({ s }: { s: Survey }) {
 }
 
 function itemsByStage(steps: Step[]): Question[][] {
-  return stages.map((_, gi) => steps.flatMap((st) => (st.kind === 'question' && st.group === gi ? [st.q] : [])))
+  // Always include follow-ups (after their parent), whether they're shown inline or as their own steps.
+  return stages.map((_, gi) => withFollowUps(steps.flatMap((st) => (st.kind === 'question' && st.group === gi && !st.q.showIf ? [st.q] : []))))
 }
 
 function eyebrowFor(step: Step) {

@@ -47,6 +47,7 @@ export function CardDeck({ s }: { s: Survey }) {
               {step.kind === 'almost' && <AlmostDone answers={s.answers} setAnswer={s.setAnswer} onNext={s.next} onBack={s.back} />}
               {step.kind === 'question' && (
                 <QuestionCard q={step.q} answer={s.answers[step.q.id]} onAnswer={(a) => s.setAnswer(step.q.id, a)}
+                  answers={s.answers} setAnswer={s.setAnswer}
                   onNext={s.next} onBack={s.back} eyebrow={eyebrowFor(step.q)} />
               )}
             </section>
