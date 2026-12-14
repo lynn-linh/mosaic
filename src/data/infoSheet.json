@@ -1,0 +1,37 @@
+{
+  "eyebrow": "Information sheet",
+  "title": "Before you begin",
+  "lead": "This is a graduate student project by Lynn Racelo (MIMS '28) for Data and the Body (INFO 290) at the UC Berkeley School of Information, taught by Kathryne Metcalf, PhD. Taking part is entirely optional.",
+  "sections": [
+    {
+      "heading": "What you'll be asked",
+      "body": "A short questionnaire about various aspects of your life, including where you have lived, the work you have done, your drinking water and food, your daily habits, and a few optional questions about your health history and background. It takes about 6 minutes."
+    },
+    {
+      "heading": "Why",
+      "body": "This project explores how questionnaires can ask about environmental exposures, health and lifestyle in clearer and more respectful ways. The questions are adapted from the modified Mini Environmental Risk Questionnaire for Parkinson's Disease (mMERQ-PD), in development by the movement disorders research team at the University of California, San Francisco."
+    },
+    {
+      "heading": "What this is not",
+      "body": "This is not a validated clinical or diagnostic tool. It will not give you a score or any information about your health. This survey app is meant to be a proof of concept to visualize how we might envision human-centered ways of collecting valuable lifetime history information to better inform society-level health decisions."
+    },
+    {
+      "heading": "Your answers",
+      "body": "Your answers stay in your own browser on this device. They are not sent to the student, the class or anyone else, and they will not be used for research analysis or for any commercial purpose. At the end you can see what you shared and, if you like, download a copy for yourself. Choosing Done clears them from this browser."
+    },
+    {
+      "heading": "What is recorded",
+      "body": "To compare two designs of this questionnaire, the app anonymously records when it is started and finished, which design you saw, how long it took, and how many questions were answered, skipped or marked \"Prefer not to say\". None of your answers are included, and the records contain nothing that identifies you."
+    },
+    {
+      "heading": "Your choices",
+      "body": "Every question is optional. You can skip any question, choose \"Prefer not to say\", or stop at any time by closing the page. Taking part poses minimal risk, though some questions about past work, places you have lived or health history may feel personal."
+    }
+  ],
+  "contact": {
+    "text": "Questions or concerns? Please contact Lynn Racelo at",
+    "email": "lynn.racelo@berkeley.edu"
+  },
+  "closing": "If you would like to take part, continue to begin the questionnaire.",
+  "continueLabel": "Continue to the questionnaire"
+}

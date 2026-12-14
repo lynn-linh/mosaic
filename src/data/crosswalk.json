@@ -1,0 +1,27 @@
+[
+  {
+    "removed": "Sex (assigned)",
+    "standsInFor": "Hormone exposure, reproductive history, body size",
+    "replacementItems": [],
+    "note": "None in the questionnaire. Optionally asked directly at the end (G2), for analysis only.",
+    "lostOrAtRisk": "Body-history proxies were cut to stay close to the MERQ, so sex differences can only be tested if G2 is asked."
+  },
+  {
+    "removed": "Gender (social)",
+    "standsInFor": "Gendered work, military service, smoking and drinking norms, routes to head injury",
+    "replacementItems": ["B1", "B2", "B3", "B4", "B5", "D1", "D4", "D6"],
+    "lostOrAtRisk": "Comparability with decades of sex-stratified PD literature"
+  },
+  {
+    "removed": "Race or ethnicity",
+    "standsInFor": "Where you lived, water and food access, industrial siting, kind of work",
+    "replacementItems": ["A1", "A2", "A3", "A4", "B4", "C1", "C2", "C3", "C4", "C5", "D1"],
+    "lostOrAtRisk": "Access-to-care and discrimination items were cut. Geography can rebuild race (proxy discrimination). Parental origin (G3) is the optional reach check."
+  },
+  {
+    "removed": "Ancestry (often merged with race)",
+    "standsInFor": "Inherited risk variants",
+    "replacementItems": ["F2"],
+    "lostOrAtRisk": "Ancestry-linked genetic variants aren't captured. Family history is a weak stand-in."
+  }
+]

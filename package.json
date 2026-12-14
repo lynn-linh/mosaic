@@ -1,0 +1,30 @@
+{
+  "name": "merq-proxy-edition",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:a": "vite --mode a",
+    "dev:b": "vite --mode b",
+    "build:a": "tsc -b && vite build --mode a",
+    "build:b": "tsc -b && vite build --mode b",
+    "build": "npm run build:a && npm run build:b",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

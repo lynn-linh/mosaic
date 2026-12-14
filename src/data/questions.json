@@ -1,0 +1,406 @@
+{
+  "optionLists": {
+    "area": [
+      { "value": "city", "label": "City or large metropolitan area" },
+      { "value": "suburb", "label": "Suburb" },
+      { "value": "large_town", "label": "Large town" },
+      { "value": "small_town", "label": "Small town" },
+      { "value": "village", "label": "Village" },
+      { "value": "rural", "label": "Rural" },
+      { "value": "uninhabited", "label": "Mostly uninhabited area" },
+      { "value": "other", "label": "Other" },
+      { "value": "unsure", "label": "Not sure" }
+    ],
+    "water": [
+      { "value": "municipal", "label": "Municipal water supply" },
+      { "value": "community_well", "label": "Community well" },
+      { "value": "private_well", "label": "Private well" },
+      { "value": "bottled", "label": "Bottled water" },
+      { "value": "rainwater", "label": "Rainwater or cistern" },
+      { "value": "surface", "label": "River, lake or pond (not municipal)" },
+      { "value": "spring", "label": "Spring water (unbottled)" },
+      { "value": "other", "label": "Other" },
+      { "value": "unsure", "label": "Not sure" }
+    ],
+    "yesNoUnsure": [
+      { "value": "yes", "label": "Yes" },
+      { "value": "no", "label": "No" },
+      { "value": "unsure", "label": "Not sure" }
+    ],
+    "oftenNever": [
+      { "value": "often", "label": "Often" },
+      { "value": "sometimes", "label": "Sometimes" },
+      { "value": "rarely", "label": "Rarely" },
+      { "value": "never", "label": "Never" }
+    ]
+  },
+  "modules": [
+    { "id": "places", "name": "Places", "icon": "house", "line": "Places hold exposures we never chose." },
+    { "id": "work", "name": "Work", "icon": "wrench", "line": "Jobs shape what we breathe and touch." },
+    { "id": "food", "name": "Food and water", "icon": "drop", "line": "What we drink and eat comes from somewhere." },
+    { "id": "habits", "name": "Habits and health", "icon": "cup", "line": "Small daily things add up over the years." }
+  ],
+  "stages": [
+    { "id": "childhood", "name": "Growing up", "icon": "seed", "line": "Where it all began." },
+    { "id": "working", "name": "Working life", "icon": "wrench", "line": "The work you've done along the way." },
+    { "id": "adult", "name": "Over the years", "icon": "path", "line": "Places and moments across your adult life." },
+    { "id": "now", "name": "Today", "icon": "sun", "line": "Your life as it is now." }
+  ],
+  "warmup": {
+    "id": "W1",
+    "module": "warmup",
+    "stage": "childhood",
+    "prompt": "First, an easy one. Which decade were you born in?",
+    "short": "Birth decade",
+    "type": "chips",
+    "options": [
+      { "value": "1940s", "label": "1940s" },
+      { "value": "1950s", "label": "1950s" },
+      { "value": "1960s", "label": "1960s" },
+      { "value": "1970s", "label": "1970s" },
+      { "value": "1980s", "label": "1980s" },
+      { "value": "1990s", "label": "1990s" },
+      { "value": "2000s", "label": "2000s" }
+    ],
+    "why": "Age shapes how long exposures have had to add up.",
+    "tags": ["core"],
+    "standsInFor": "Not a removed category. Age is a strong PD factor; could later be revisited as infrastructure (Cozza, 'Hacking age').",
+    "optional": false
+  },
+  "questions": [
+    {
+      "id": "A1", "module": "places", "stage": "childhood",
+      "prompt": "Where did you spend most of your childhood?",
+      "short": "Childhood area",
+      "type": "single", "optionList": "area",
+      "why": "Places carry exposures, so where you grew up matters.",
+      "tags": ["core", "race"],
+      "standsInFor": "Residential segregation and rural/urban siting that race often stands in for; also early-life pesticide and water exposure.",
+      "optional": false
+    },
+    {
+      "id": "A2", "module": "places", "stage": "adult",
+      "prompt": "Where have you lived longest as an adult?",
+      "short": "Longest adult area",
+      "type": "single", "optionList": "area",
+      "why": "Exposures add up over decades.",
+      "tags": ["core", "race"],
+      "standsInFor": "Adult residential context; with A1 gives a life-course place trajectory (Tables 5 and 6).",
+      "optional": false
+    },
+    {
+      "id": "A3", "module": "places", "stage": "adult",
+      "prompt": "Have you ever lived within about a mile of any of these?",
+      "short": "Lived near",
+      "type": "multi",
+      "options": [
+        { "value": "farm", "label": "Farm fields" },
+        { "value": "factory", "label": "Factory or plant" },
+        { "value": "highway", "label": "Major highway" },
+        { "value": "golf", "label": "Golf course" },
+        { "value": "landfill", "label": "Landfill" },
+        { "value": "none", "label": "None of these", "exclusive": true }
+      ],
+      "why": "What's nearby is rarely chosen, and siting isn't random.",
+      "tags": ["core", "race"],
+      "standsInFor": "Environmental-justice siting of industry, highways and waste near communities of color.",
+      "optional": false
+    },
+    {
+      "id": "A4", "module": "places", "stage": "now",
+      "prompt": "How easy is it to get outside where you live now: parks, trees, clean air?",
+      "short": "Getting outside",
+      "type": "slider5",
+      "scale": ["Very hard", "Hard", "In between", "Easy", "Very easy"],
+      "why": "Your environment is about more than chemicals.",
+      "tags": ["race"],
+      "standsInFor": "Neighborhood green space and air quality, unevenly distributed by race and income.",
+      "optional": false
+    },
+    {
+      "id": "B1", "module": "work", "stage": "working",
+      "prompt": "Have you ever had a job where you used pesticides, herbicides, fungicides or fumigants?",
+      "short": "Pesticide work",
+      "type": "single", "optionList": "yesNoUnsure",
+      "why": "Adapted from the MERQ. Pesticides are among the best-studied PD exposures.",
+      "tags": ["core", "gender"],
+      "standsInFor": "Gendered occupations: farm and pesticide work has been mostly done by men.",
+      "optional": false
+    },
+    {
+      "id": "B2", "module": "work", "stage": "working",
+      "prompt": "Have you worked with solvents, degreasers, paint thinners or dry-cleaning chemicals?",
+      "short": "Solvent work",
+      "type": "single", "optionList": "yesNoUnsure",
+      "why": "Some solvents are linked to PD.",
+      "tags": ["core", "gender"],
+      "standsInFor": "Gendered trades (mechanics, painting, dry cleaning) with solvent exposure such as TCE.",
+      "optional": false
+    },
+    {
+      "id": "B3", "module": "work", "stage": "working",
+      "prompt": "Have you worked with metals: welding, mining, smelting, batteries?",
+      "short": "Metal work",
+      "type": "single", "optionList": "yesNoUnsure",
+      "why": "Metal exposure varies a lot by trade.",
+      "tags": ["core", "gender"],
+      "standsInFor": "Male-dominated metal trades with manganese and other metal exposure.",
+      "optional": false
+    },
+    {
+      "id": "B4", "module": "work", "stage": "working",
+      "prompt": "What kind of work have you done longest?",
+      "short": "Longest kind of work",
+      "type": "single",
+      "options": [
+        { "value": "physical", "label": "Mostly physical or outdoor" },
+        { "value": "care", "label": "Care or service" },
+        { "value": "office", "label": "Office or desk" },
+        { "value": "home", "label": "At home or unpaid" },
+        { "value": "mix", "label": "A mix" }
+      ],
+      "why": "Who does which work has never been random.",
+      "tags": ["gender", "race"],
+      "standsInFor": "Occupational segregation by gender and race; unpaid domestic work.",
+      "optional": false
+    },
+    {
+      "id": "B5", "module": "work", "stage": "working",
+      "prompt": "Have you ever served in the military?",
+      "short": "Military service",
+      "type": "single", "optionList": "yesNoUnsure",
+      "why": "Service can bring exposures like fuels, solvents and herbicides.",
+      "tags": ["core", "gender"],
+      "standsInFor": "Gendered service history; exposures such as Agent Orange, fuels and solvents; a route to head injury.",
+      "optional": false
+    },
+    {
+      "id": "C1", "module": "food", "stage": "childhood",
+      "prompt": "Growing up, where did your drinking water mostly come from?",
+      "short": "Water growing up",
+      "type": "single", "optionList": "water",
+      "why": "Well and surface water can carry farm chemicals.",
+      "tags": ["core", "race"],
+      "standsInFor": "Unequal access to treated municipal water; rural well-water pesticide exposure.",
+      "optional": false
+    },
+    {
+      "id": "C2", "module": "food", "stage": "now",
+      "prompt": "Where does your drinking water mostly come from today?",
+      "short": "Water today",
+      "type": "single", "optionList": "water",
+      "why": "Your water source can change over a lifetime.",
+      "tags": ["core", "race"],
+      "standsInFor": "Current water infrastructure access.",
+      "optional": false
+    },
+    {
+      "id": "C3", "module": "food", "stage": "adult",
+      "prompt": "Have you ever been told your home's water was unsafe to drink, such as a boil notice or contamination warning?",
+      "short": "Told water was unsafe",
+      "type": "single", "optionList": "yesNoUnsure",
+      "why": "Safe water has never been evenly shared.",
+      "tags": ["core", "race"],
+      "standsInFor": "Water contamination events concentrated in marginalized communities (e.g. Flint).",
+      "optional": false
+    },
+    {
+      "id": "C4", "module": "food", "stage": "now",
+      "prompt": "How easy is it to buy fresh fruit and vegetables near where you live?",
+      "short": "Buying fresh produce",
+      "type": "slider5",
+      "scale": ["Very hard", "Hard", "In between", "Easy", "Very easy"],
+      "why": "Food access depends a lot on place.",
+      "tags": ["race"],
+      "standsInFor": "Food deserts and food apartheid by neighborhood.",
+      "optional": false
+    },
+    {
+      "id": "C5", "module": "food", "stage": "now",
+      "prompt": "In the last 12 months, how often did you worry your food would run out before you had money to buy more?",
+      "short": "Worried food would run out",
+      "type": "single", "optionList": "oftenNever",
+      "why": "Adapted from the Hunger Vital Sign screener.",
+      "tags": ["race"],
+      "standsInFor": "Food insecurity and economic precarity, which race often stands in for.",
+      "optional": false
+    },
+    {
+      "id": "C6", "module": "food", "stage": "now",
+      "prompt": "On a typical day, how many servings of fruit and vegetables do you eat?",
+      "short": "Fruit and veg servings a day",
+      "type": "stepper", "icon": "leaf",
+      "steps": ["0", "1", "2", "3", "4", "5+"],
+      "why": "Plant-rich diets have been linked to lower PD risk.",
+      "tags": ["core"],
+      "standsInFor": "Diet quality (core factor).",
+      "optional": false
+    },
+    {
+      "id": "C7", "module": "food", "stage": "now",
+      "prompt": "In a typical week, how often do you purchase organic food  (e.g, produce, prepared food, or other products)",
+      "short": "Buying organic food",
+      "type": "single", "optionList": "oftenNever",
+      "why": "Foods not sprayed with pesticides may be neuroprotective",
+      "tags": [],
+      "standsInFor": "Dietary pesticide exposure; also cost and access (untagged in PRD; consider class/race).",
+      "optional": false
+    },
+    {
+      "id": "D1", "module": "habits", "stage": "adult",
+      "prompt": "Have you ever smoked regularly?",
+      "short": "Smoked regularly",
+      "type": "single",
+      "options": [
+        { "value": "never", "label": "Never" },
+        { "value": "used_to", "label": "Used to" },
+        { "value": "currently", "label": "Currently" }
+      ],
+      "why": "Oddly, smoking is linked to lower PD risk. Who smokes has been shaped by marketing.",
+      "tags": ["core", "gender", "race"],
+      "standsInFor": "Gendered and racially targeted tobacco marketing; smoking norms.",
+      "optional": false
+    },
+    {
+      "id": "D2", "module": "habits", "stage": "now",
+      "prompt": "On a typical day, how many cups of coffee or caffeinated tea do you drink?",
+      "short": "Cups of coffee or tea a day",
+      "type": "stepper", "icon": "cup",
+      "steps": ["0", "1", "2", "3", "4", "5", "6+"],
+      "why": "Caffeine is one of the more consistent protective associations.",
+      "tags": ["core"],
+      "standsInFor": "Caffeine intake (core factor).",
+      "optional": false
+    },
+    {
+      "id": "D3", "module": "habits", "stage": "now",
+      "prompt": "In a typical week, how often do you exercise enough to break a sweat?",
+      "short": "Exercise",
+      "type": "single",
+      "options": [
+        { "value": "rarely", "label": "Rarely" },
+        { "value": "1_2", "label": "1 to 2 days" },
+        { "value": "3_4", "label": "3 to 4 days" },
+        { "value": "5_plus", "label": "5+ days" }
+      ],
+      "why": "Exercise is linked to lower risk and better outcomes.",
+      "tags": ["core"],
+      "standsInFor": "Physical activity (core factor).",
+      "optional": false
+    },
+    {
+      "id": "D4", "module": "habits", "stage": "now",
+      "prompt": "In a typical week, how many alcoholic drinks do you have?",
+      "short": "Drinks a week",
+      "type": "stepper", "icon": "glass",
+      "steps": ["0", "1 to 3", "4 to 7", "8 to 14", "15+"],
+      "why": "The link between alcohol and PD is still debated, and drinking norms differ a lot between groups.",
+      "tags": ["core", "gender"],
+      "standsInFor": "Gendered drinking norms.",
+      "optional": false
+    },
+    {
+      "id": "D5", "module": "habits", "stage": "adult",
+      "prompt": "Have you ever used e-cigarettes or vapes?",
+      "short": "E-cigarettes or vapes",
+      "type": "single",
+      "options": [
+        { "value": "never", "label": "Never" },
+        { "value": "tried", "label": "Tried it" },
+        { "value": "used_to", "label": "Used to regularly" },
+        { "value": "currently", "label": "Currently" }
+      ],
+      "why": "Nicotine may be part of why smoking is linked to lower PD risk. Vaping is new, so this one is exploratory.",
+      "tags": ["core"],
+      "standsInFor": "Nicotine exposure (exploratory).",
+      "optional": false
+    },
+    {
+      "id": "D6", "module": "habits", "stage": "adult",
+      "prompt": "Have you ever had a head injury that knocked you out or caused a concussion?",
+      "short": "Head injury",
+      "type": "single",
+      "options": [
+        { "value": "never", "label": "Never" },
+        { "value": "once", "label": "Once" },
+        { "value": "more", "label": "More than once" },
+        { "value": "unsure", "label": "Not sure" }
+      ],
+      "why": "Head injury is a known PD risk factor.",
+      "tags": ["core", "gender"],
+      "standsInFor": "Gendered routes to head injury (military, sport, violence).",
+      "optional": false
+    }
+  ],
+  "close": [
+    {
+      "id": "F1", "module": "close", "stage": "close",
+      "prompt": "Has a doctor ever told you that you have Parkinson's disease?",
+      "short": "Told you have Parkinson's",
+      "type": "single", "optionList": "yesNoUnsure",
+      "why": "Optional. Everyone's answers are useful.",
+      "tags": [],
+      "standsInFor": "Outcome variable.",
+      "optional": true
+    },
+    {
+      "id": "F2", "module": "close", "stage": "close",
+      "prompt": "Has a parent, sibling or child been diagnosed with Parkinson's?",
+      "short": "Family member with Parkinson's",
+      "type": "single", "optionList": "yesNoUnsure",
+      "why": "Family history is part of the picture.",
+      "tags": ["core", "ancestry"],
+      "standsInFor": "Inherited risk; a weak stand-in for ancestry-linked variants.",
+      "optional": true
+    }
+  ],
+  "about": [
+    {
+      "id": "G1", "module": "about", "stage": "about",
+      "prompt": "How would you describe your gender?",
+      "short": "Gender",
+      "type": "singleWithOther",
+      "options": [
+        { "value": "woman", "label": "Woman" },
+        { "value": "man", "label": "Man" },
+        { "value": "nonbinary", "label": "Nonbinary" },
+        { "value": "other", "label": "Other", "other": true },
+        { "value": "unsure", "label": "Not sure" }
+      ],
+      "why": "Used only to broadly group the analysis, but not for validating gendered assumptions",
+      "tags": ["category"],
+      "standsInFor": "The category itself, asked directly for grouping only.",
+      "optional": true
+    },
+    {
+      "id": "G2", "module": "about", "stage": "about",
+      "prompt": "What sex were you assigned at birth?",
+      "short": "Sex assigned at birth",
+      "type": "single",
+      "options": [
+        { "value": "female", "label": "Female" },
+        { "value": "male", "label": "Male" },
+        { "value": "intersex", "label": "Intersex" }
+      ],
+      "why": "Optional response, can test whether there are sex differences related to PD risk",
+      "tags": ["category"],
+      "standsInFor": "The category itself, asked directly for grouping only.",
+      "optional": true
+    },
+    {
+      "id": "G3", "module": "about", "stage": "about",
+      "prompt": "Where were your parents born?",
+      "short": "Where your parents were born",
+      "type": "parents",
+      "fields": [
+        { "id": "mother", "label": "Mother" },
+        { "id": "father", "label": "Father" }
+      ],
+      "placeholder": "Country or region",
+      "why": "Optional. Helps check whose communities this questionnaire reached.",
+      "tags": ["category"],
+      "standsInFor": "Parental origin, chosen in the Decisions table in place of a race question. Free text per parent, each with Not sure.",
+      "optional": true
+    }
+  ]
+}
