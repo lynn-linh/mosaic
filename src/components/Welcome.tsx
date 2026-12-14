@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef } from 'react'
-import { motion } from 'framer-motion'
 import type { Survey } from '../useSurvey'
 
 /** Scales its text so it fills exactly one line of the column (on wider screens; wraps on phones). */
@@ -38,8 +37,7 @@ export const INTRO = (
 
 export function Welcome({ s, art, blurb = INTRO }: { s: Survey; art: React.ReactNode; blurb?: React.ReactNode }) {
   return (
-    <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
-      className="mx-auto flex w-full max-w-[560px] flex-1 flex-col justify-center px-5 py-10">
+    <main className="mx-auto flex w-full max-w-[560px] flex-1 flex-col justify-center px-5 py-10">
       {art}
       <h1 className="mt-6 font-serif text-[38px] leading-[1.08] font-medium tracking-tight sm:text-[50px]">A questionnaire about your life.</h1>
       <p className="mt-4 text-[17px] leading-relaxed text-ink-soft sm:text-[18px]">{blurb}</p>
@@ -56,6 +54,6 @@ export function Welcome({ s, art, blurb = INTRO }: { s: Survey; art: React.React
         <button type="button" onClick={s.openAbout}
           className="min-h-[52px] rounded-full px-4 text-[16px] text-ink-soft underline underline-offset-4 hover:text-ink">Learn more</button>
       </div>
-    </motion.main>
+    </main>
   )
 }

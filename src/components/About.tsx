@@ -1,10 +1,9 @@
-import { motion } from 'framer-motion'
 import { Icon } from './Icon'
 import { Hills } from './Art'
 
 export function About({ onBack }: { onBack: () => void }) {
   return (
-    <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mx-auto w-full max-w-[560px] flex-1 px-5 py-8">
+    <main className="mx-auto w-full max-w-[560px] flex-1 px-5 py-8">
       <button type="button" onClick={onBack} autoFocus className="inline-flex min-h-[44px] items-center gap-1 text-[15px] text-ink-soft hover:text-ink">
         <Icon name="back" size={18} /> Back
       </button>
@@ -15,6 +14,6 @@ export function About({ onBack }: { onBack: () => void }) {
         <p>All responses are optional and will not be linked to your personal identity.</p>
         <p className="text-ink-soft">It is a prototype made for a course on data and the body. Your answers stay in this browser and are never sent anywhere. You can download them at the end.</p>
       </div>
-    </motion.main>
+    </main>
   )
 }

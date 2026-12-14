@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 import { allItems } from '../data'
 import { formatAnswer } from '../format'
@@ -39,7 +38,7 @@ export function SummaryActions({ showAll, setShowAll, onDone, onDownload }: {
   showAll: boolean; setShowAll: (b: boolean) => void; onDone: () => void; onDownload: () => void
 }) {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-4">
       <button type="button" onClick={() => setShowAll(!showAll)} aria-expanded={showAll}
         className="min-h-[44px] text-[15px] text-sage-deep underline underline-offset-4 hover:text-ink">
         {showAll ? 'Show only what I answered' : `See all ${allItems.length} answers`}
@@ -52,6 +51,6 @@ export function SummaryActions({ showAll, setShowAll, onDone, onDownload }: {
         <button type="button" onClick={onDone} className="min-h-[52px] rounded-full bg-ink px-8 text-[16px] font-medium text-paper">Done</button>
       </div>
       <p className="max-w-[40ch] text-center text-[13px] text-ink-soft">Done clears your answers from this browser.</p>
-    </motion.div>
+    </div>
   )
 }

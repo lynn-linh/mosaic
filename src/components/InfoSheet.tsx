@@ -1,11 +1,10 @@
-import { motion } from 'framer-motion'
 import info from '../data/infoSheet.json'
 import { Icon } from './Icon'
 
 /** Shown after Begin, before the first question. Text lives in src/data/infoSheet.json. */
 export function InfoSheet({ onContinue, onBack }: { onContinue: () => void; onBack: () => void }) {
   return (
-    <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mx-auto w-full max-w-[600px] flex-1 px-5 py-8">
+    <main className="mx-auto w-full max-w-[600px] flex-1 px-5 py-8">
       <button type="button" onClick={onBack} className="inline-flex min-h-[44px] items-center gap-1 text-[15px] text-ink-soft hover:text-ink">
         <Icon name="back" size={18} /> Back
       </button>
@@ -31,6 +30,6 @@ export function InfoSheet({ onContinue, onBack }: { onContinue: () => void; onBa
           {info.continueLabel} <Icon name="next" size={18} />
         </button>
       </article>
-    </motion.main>
+    </main>
   )
 }

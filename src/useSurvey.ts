@@ -82,7 +82,6 @@ export function useSurvey(variant: Variant) {
   const back = useCallback(() => {
     setDir(-1)
     let m = i - 1
-    while (m > 0 && steps[m].kind === 'intro') m-- // intros auto-advance, so step past them
     if (m < 0) setScreen('welcome')
     else setI(m)
   }, [i, steps])

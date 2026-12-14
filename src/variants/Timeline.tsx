@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { aboutItems, closeItems, stages, warmup } from '../data'
 import { formatAnswer } from '../format'
@@ -40,9 +39,7 @@ export function Timeline({ s }: { s: Survey }) {
       <main className="mx-auto grid w-full max-w-[920px] flex-1 gap-10 px-4 pt-6 pb-4 sm:px-5 lg:grid-cols-[280px_minmax(0,1fr)]">
         <StorySoFar s={s} stageItems={stageItems} />
         <div className="relative mx-auto w-full max-w-[560px] overflow-x-clip">
-          <AnimatePresence mode="wait" custom={s.dir} initial={false}>
-            <motion.section key={s.i} custom={s.dir} variants={slide} initial="enter" animate="center" exit="exit"
-              transition={{ duration: 0.25, ease: 'easeOut' }}
+            <section key={s.i}
               className="rounded-[20px] border border-line bg-card p-6 sm:p-9">
               {step.kind === 'intro' && (
                 <IntroCard label={`Chapter ${step.group + 1} of ${stages.length}`} name={step.g.name} line={step.g.line} icon={step.g.icon}
@@ -53,18 +50,11 @@ export function Timeline({ s }: { s: Survey }) {
                 <QuestionCard q={step.q} answer={s.answers[step.q.id]} onAnswer={(a) => s.setAnswer(step.q.id, a)}
                   onNext={s.next} onBack={s.back} eyebrow={eyebrowFor(step)} />
               )}
-            </motion.section>
-          </AnimatePresence>
+            </section>
         </div>
       </main>
     </Shell>
   )
-}
-
-const slide = {
-  enter: (d: number) => ({ opacity: 0, x: d > 0 ? 70 : -70 }),
-  center: { opacity: 1, x: 0 },
-  exit: (d: number) => ({ opacity: 0, x: d > 0 ? -70 : 70 }),
 }
 
 function itemsByStage(steps: Step[]): Question[][] {
@@ -111,27 +101,25 @@ function LifeLine({ s, stageItems }: { s: Survey; stageItems: Question[][] }) {
       </div>
       <div className="relative mt-2 h-8">
         <div aria-hidden="true" className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-line" />
-        <motion.div aria-hidden="true" className="absolute left-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-sage"
-          initial={false} animate={{ width: `${pos * 100}%` }} transition={{ duration: 0.5, ease: 'easeOut' }} />
+        <div aria-hidden="true" className="absolute left-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-sage" style={{ width: `${pos * 100}%` }} />
         {/* leaves: one per question, sprouting once answered */}
         {stageItems.map((items, gi) => items.map((q, k) => {
           const x = ((gi + (k + 1) / (items.length + 1)) / n) * 100
           const on = answered(s.answers, q.id)
           return (
-            <motion.span key={q.id} aria-hidden="true" className="absolute top-1/2 text-sage-deep" style={{ left: `${x}%` }}
-              initial={false} animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 0.3, y: k % 2 ? 2 : -16, x: '-50%' }} transition={{ duration: 0.35 }}>
+            <span key={q.id} aria-hidden="true" className="absolute top-1/2 text-sage-deep"
+              style={{ left: `${x}%`, opacity: on ? 1 : 0, transform: `translate(-50%, ${k % 2 ? 2 : -16}px)` }}>
               <svg width="12" height="14" viewBox="0 0 12 14"><path d={k % 2 ? 'M6 0 C1 3 1 9 6 14 C11 9 11 3 6 0Z' : 'M6 14 C1 11 1 5 6 0 C11 5 11 11 6 14Z'} fill="currentColor" opacity=".75" /></svg>
-            </motion.span>
+            </span>
           )
         }))}
         {stages.map((g, gi) => (
           <span key={g.id} aria-hidden="true" className="absolute top-1/2 h-3 w-[2px] -translate-y-1/2 bg-[#CFC4B4]" style={{ left: `${(gi / n) * 100}%` }} />
         ))}
-        <motion.span aria-hidden="true" className="absolute top-1/2 h-4 w-4" initial={false}
-          animate={{ left: `${pos * 100}%` }} style={{ x: '-50%', y: '-50%' }} transition={{ duration: 0.5, ease: 'easeOut' }}>
+        <span aria-hidden="true" className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2" style={{ left: `${pos * 100}%` }}>
           <span className="pulse-soft absolute inset-[-4px] rounded-full bg-clay/30" />
           <span className="absolute inset-0 rounded-full border-2 border-card bg-clay" />
-        </motion.span>
+        </span>
       </div>
       <ol className="mt-1 grid grid-cols-4 text-[12px]">
         {stages.map((g, gi) => (
@@ -165,14 +153,12 @@ function StorySoFar({ s, stageItems }: { s: Survey; stageItems: Question[][] }) 
               <span aria-hidden="true" className={`absolute -left-[27px] top-1 h-3 w-3 rounded-full ${gi === cur ? 'bg-clay' : 'bg-sage'}`} />
               <p className={`text-[14px] font-semibold ${gi === cur ? 'text-ink' : 'text-sage-deep'}`}>{g.name}</p>
               <ul className="mt-1 space-y-1">
-                <AnimatePresence initial={false}>
                   {rows.map((q) => (
-                    <motion.li key={q.id} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}
+                    <li key={q.id}
                       className="text-[13px] leading-snug text-ink-soft">
                       {q.short}: <span className="text-ink">{formatAnswer(q, s.answers[q.id])}</span>
-                    </motion.li>
+                    </li>
                   ))}
-                </AnimatePresence>
               </ul>
             </li>
           )
@@ -191,7 +177,6 @@ function TimelineSummary({ s, stageItems }: { s: Survey; stageItems: Question[][
     { id: 'close', name: 'Last questions', items: closeItems },
     { id: 'you', name: 'About you', items: aboutItems },
   ]
-  let shown = 0
   return (
     <main className="mx-auto flex w-full max-w-[600px] flex-1 flex-col gap-8 px-5 py-8">
       <SummaryHeader />
@@ -201,10 +186,8 @@ function TimelineSummary({ s, stageItems }: { s: Survey; stageItems: Question[][
           const rows = g.id === 'start' && born?.status === 'answered' && !showAll ? [] : visible(g.items, s.answers, showAll)
           const keepNode = g.id === 'start' || rows.length > 0
           if (!keepNode) return null
-          const delay = 0.3 + 0.18 * shown++
           return (
-            <motion.li key={g.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.4 }}
-              className="relative pb-7 last:pb-2">
+            <li key={g.id} className="relative pb-7 last:pb-2">
               <span aria-hidden="true" className="absolute -left-[38px] top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-paper bg-sage" />
               <h2 className="font-serif text-[22px] font-medium leading-tight">{g.name}</h2>
               {rows.length > 0 && (
@@ -212,7 +195,7 @@ function TimelineSummary({ s, stageItems }: { s: Survey; stageItems: Question[][
                   {rows.map((q) => <AnswerRow key={q.id} q={q} answers={s.answers} />)}
                 </dl>
               )}
-            </motion.li>
+            </li>
           )
         })}
         <li className="relative">

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useIsPresent } from 'framer-motion'
+import { useIsPresent } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Answer, Question } from '../types'
 import { Choice, Control } from './Controls'
@@ -13,7 +13,6 @@ interface Props {
   eyebrow?: React.ReactNode
 }
 
-const AUTO_TYPES = new Set(['single', 'chips', 'singleWithOther'])
 
 export function hasValue(a: Answer | undefined) {
   if (!a) return false
@@ -29,27 +28,21 @@ export function isTyping(e: KeyboardEvent) {
 
 export function QuestionCard({ q, answer, onAnswer, onNext, onBack, eyebrow }: Props) {
   const [whyOpen, setWhyOpen] = useState(false)
-  const timer = useRef<number | undefined>(undefined)
   const heading = useRef<HTMLHeadingElement>(null)
   const latest = useRef(answer)
   latest.current = answer
 
   useEffect(() => { heading.current?.focus({ preventScroll: true }) }, [q.id])
-  // While a card animates out it is still mounted: stop its timer and its keys.
   const isPresent = useIsPresent()
-  useEffect(() => { if (!isPresent) window.clearTimeout(timer.current) }, [isPresent])
-  useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  const commit = useCallback((a: Answer, auto: boolean) => {
+  // Picking an answer only selects it; the participant moves on with Next.
+  const commit = useCallback((a: Answer, _auto?: boolean) => {
     onAnswer(a)
-    window.clearTimeout(timer.current)
-    if (auto) timer.current = window.setTimeout(onNext, 300)
-  }, [onAnswer, onNext])
+  }, [onAnswer])
 
   const decline = useCallback(() => commit({ status: 'declined' }, true), [commit])
-  const skip = useCallback(() => { window.clearTimeout(timer.current); onAnswer({ status: 'skipped' }); onNext() }, [onAnswer, onNext])
+  const skip = useCallback(() => { onAnswer({ status: 'skipped' }); onNext() }, [onAnswer, onNext])
   const canNext = hasValue(answer)
-  const showNext = !AUTO_TYPES.has(q.type) || (answer?.status === 'answered' && q.options.find((o) => o.value === answer.value)?.other)
 
   // Keyboard: number keys pick, 0 = prefer not to say, Enter = next, Backspace = back, S = skip.
   useEffect(() => {
@@ -107,16 +100,13 @@ export function QuestionCard({ q, answer, onAnswer, onNext, onBack, eyebrow }: P
         <button type="button" onClick={() => setWhyOpen((o) => !o)} aria-expanded={whyOpen} aria-controls={`${q.id}-why`}
           className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-medium text-sage-deep hover:text-ink">
           Why we ask
-          <motion.span animate={{ rotate: whyOpen ? 180 : 0 }} className="inline-flex"><Icon name="chevron" size={16} /></motion.span>
+          <span className={`inline-flex ${whyOpen ? 'rotate-180' : ''}`}><Icon name="chevron" size={16} /></span>
         </button>
-        <AnimatePresence initial={false}>
           {whyOpen && (
-            <motion.p id={`${q.id}-why`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden text-[15px] leading-relaxed text-ink-soft">
+            <p id={`${q.id}-why`} className="text-[15px] leading-relaxed text-ink-soft">
               <span className="block border-l-2 border-sage pl-3">{q.why}</span>
-            </motion.p>
+            </p>
           )}
-        </AnimatePresence>
       </div>
 
       <Control q={q} answer={answer} commit={commit} />
@@ -135,7 +125,7 @@ export function QuestionCard({ q, answer, onAnswer, onNext, onBack, eyebrow }: P
           <button type="button" onClick={skip} className="min-h-[44px] rounded-full px-4 text-[15px] text-ink-soft underline-offset-4 hover:text-ink hover:underline">
             Skip
           </button>
-          {showNext && (
+          {(
             <button type="button" onClick={onNext} disabled={!canNext}
               className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-5 text-[15px] font-medium text-paper transition-opacity disabled:opacity-30">
               Next <Icon name="next" size={18} />

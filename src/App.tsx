@@ -17,7 +17,7 @@ export default function App() {
   const s = useSurvey(variant)
   useEffect(() => { document.documentElement.dataset.variant = variant }, [])
   return (
-    // reducedMotion="user": with prefers-reduced-motion, slides and scales are dropped and only fades remain
+    // reducedMotion="user": the remaining motion (end-screen sprout) respects prefers-reduced-motion
     <MotionConfig reducedMotion="user">
       {variant === 'a' ? <CardDeck s={s} /> : <Timeline s={s} />}
       {import.meta.env.DEV && !__VARIANT__ && (

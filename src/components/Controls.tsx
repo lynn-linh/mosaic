@@ -1,12 +1,11 @@
-import { motion } from 'framer-motion'
 import type { Answer, ParentField, Question } from '../types'
 import { Icon } from './Icon'
 
 export interface ControlProps {
   q: Question
   answer: Answer | undefined
-  /** auto = advance after 300 ms (single-choice style picks) */
-  commit: (a: Answer, auto: boolean) => void
+  /** Records the selection; the second argument is ignored (no auto-advance). */
+  commit: (a: Answer, auto?: boolean) => void
 }
 
 const val = (a: Answer | undefined) => (a?.status === 'answered' ? a.value : undefined)
@@ -15,9 +14,8 @@ export function Choice({ selected, onClick, hint, children, role = 'radio', clas
   selected: boolean; onClick: () => void; hint?: string | number; children: React.ReactNode; role?: 'radio' | 'checkbox'; className?: string
 }) {
   return (
-    <motion.button
+    <button
       type="button" role={role} aria-checked={selected} onClick={onClick}
-      animate={{ scale: selected ? [1, 1.05, 1] : 1 }} transition={{ duration: 0.25, ease: 'easeOut' }}
       className={`group flex min-h-[48px] w-full items-center gap-3 rounded-2xl border px-4 py-2.5 text-left text-[16px] leading-snug transition-colors sm:text-[17px] ${
         selected ? 'border-clay bg-clay-tint text-ink' : 'border-line bg-card text-ink hover:border-clay/70 hover:bg-[#FBF6F0]'
       } ${className}`}
@@ -31,7 +29,7 @@ export function Choice({ selected, onClick, hint, children, role = 'radio', clas
       <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${selected ? 'bg-clay-deep text-card' : 'border border-line text-transparent'} ${role === 'checkbox' ? 'rounded-md' : ''}`}>
         <Icon name="check" size={16} strokeWidth={2.2} />
       </span>
-    </motion.button>
+    </button>
   )
 }
 
@@ -55,13 +53,12 @@ export function ChipsControl({ q, answer, commit }: ControlProps) {
       {q.options.map((o, i) => {
         const sel = v === o.value
         return (
-          <motion.button key={o.value} type="button" role="radio" aria-checked={sel}
+          <button key={o.value} type="button" role="radio" aria-checked={sel}
             aria-keyshortcuts={String(i + 1)}
             onClick={() => commit({ status: 'answered', value: o.value }, true)}
-            animate={{ scale: sel ? [1, 1.05, 1] : 1 }} transition={{ duration: 0.25 }}
             className={`min-h-[48px] rounded-full border px-5 font-serif text-[18px] transition-colors ${sel ? 'border-clay bg-clay-tint' : 'border-line bg-card hover:border-clay/70'}`}>
             {o.label}
-          </motion.button>
+          </button>
         )
       })}
     </div>
@@ -96,8 +93,7 @@ export function Slider5Control({ q, answer, commit }: ControlProps) {
     <div>
       <div role="radiogroup" aria-labelledby={`${q.id}-prompt`} className="relative px-1 pt-2">
         <div aria-hidden="true" className="absolute left-[10%] right-[10%] top-[30px] h-1 rounded-full bg-line" />
-        <motion.div aria-hidden="true" className="absolute left-[10%] top-[30px] h-1 rounded-full bg-sage"
-          initial={false} animate={{ width: v ? `${((v - 1) / 4) * 80}%` : '0%' }} transition={{ duration: 0.25 }} />
+        <div aria-hidden="true" className="absolute left-[10%] top-[30px] h-1 rounded-full bg-sage" style={{ width: v ? `${((v - 1) / 4) * 80}%` : '0%' }} />
         <div className="relative grid grid-cols-5">
           {scale.map((label, i) => {
             const n = i + 1
@@ -106,7 +102,7 @@ export function Slider5Control({ q, answer, commit }: ControlProps) {
               <button key={label} type="button" role="radio" aria-checked={sel} aria-label={label}
                 onClick={() => commit({ status: 'answered', value: String(n) }, false)}
                 className="flex min-h-[44px] flex-col items-center gap-2 rounded-xl py-1">
-                <motion.span aria-hidden="true" animate={{ scale: sel ? 1.25 : 1 }} transition={{ duration: 0.2 }}
+                <span aria-hidden="true"
                   className={`h-[22px] w-[22px] rounded-full border-2 ${sel ? 'border-clay-deep bg-clay' : v > n ? 'border-sage bg-sage' : 'border-[#B9AF9F] bg-card'}`} />
                 <span className={`text-center text-[13px] leading-tight sm:text-[14px] ${sel ? 'font-semibold text-ink' : 'text-ink-soft'}`}>{label}</span>
               </button>
@@ -139,12 +135,11 @@ export function StepperControl({ q, answer, commit }: ControlProps) {
         {Array.from({ length: max }, (_, k) => {
           const filled = k < idx
           return (
-            <motion.button key={k} type="button" tabIndex={-1} onClick={() => set(k + 1 === idx ? k : k + 1)}
-              initial={false} animate={{ scale: filled ? [1, 1.15, 1] : 1, opacity: filled ? 1 : 0.45 }}
-              transition={{ duration: 0.25, delay: filled ? k * 0.04 : 0 }}
+            <button key={k} type="button" tabIndex={-1} onClick={() => set(k + 1 === idx ? k : k + 1)}
+              style={{ opacity: filled ? 1 : 0.45 }}
               className={`flex h-11 w-11 items-center justify-center rounded-xl ${filled ? 'bg-sage-tint text-sage-deep' : 'text-ink-soft'}`}>
               <Icon name={q.icon ?? 'cup'} size={26} strokeWidth={filled ? 2 : 1.4} />
-            </motion.button>
+            </button>
           )
         })}
       </div>
