@@ -122,7 +122,7 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
       {q.help && <p className="-mt-2 text-[16px] leading-relaxed text-ink-soft">{q.help}</p>}
       {q.illustration === 'greenMap' && <GreenMap className="h-auto w-full max-w-[320px] self-center" />}
 
-      <div>
+      {q.why && <div>
         <button type="button" onClick={() => setWhyOpen((o) => !o)} aria-expanded={whyOpen} aria-controls={`${q.id}-why`}
           className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-medium text-sage-deep hover:text-ink">
           Why we ask
@@ -143,7 +143,7 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
               </span>
             </p>
           )}
-      </div>
+      </div>}
 
       <div className="flex flex-col gap-2">
         <Control q={q} answer={answer} commit={commit} />

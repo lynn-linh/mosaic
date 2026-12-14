@@ -19,6 +19,7 @@ export interface Question {
   source?: { label: string; url: string }
   illustration?: string
   fields?: { id: string; label: string }[]
+  /** "Why we ask" text; leave empty to hide the toggle. */
   why: string
   tags: string[]
   standsInFor: string
