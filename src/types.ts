@@ -15,8 +15,8 @@ export interface Question {
   icon?: string
   placeholder?: string
   help?: string
-  /** Citation shown under "Why we ask". */
-  source?: { label: string; url: string }
+  /** Citations shown under "Why we ask". */
+  sources?: { label: string; url: string }[]
   illustration?: string
   fields?: { id: string; label: string }[]
   /** "Why we ask" text; leave empty to hide the toggle. */

@@ -132,14 +132,19 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
             <p id={`${q.id}-why`} className="text-[15px] leading-relaxed text-ink-soft">
               <span className="block border-l-2 border-sage pl-3">
                 {q.why}
-                {q.source && (
+                {q.sources?.length ? (
                   <span className="mt-1 block text-[13px]">
-                    Source:{' '}
-                    <a href={q.source.url} target="_blank" rel="noreferrer" className="text-sage-deep underline underline-offset-2 hover:text-ink">
-                      {q.source.label}
-                    </a>
+                    {q.sources.length > 1 ? 'Sources' : 'Source'}:{' '}
+                    {q.sources.map((s, n) => (
+                      <span key={s.url}>
+                        {n > 0 && '; '}
+                        <a href={s.url} target="_blank" rel="noreferrer" className="text-sage-deep underline underline-offset-2 hover:text-ink">
+                          {s.label}
+                        </a>
+                      </span>
+                    ))}
                   </span>
-                )}
+                ) : null}
               </span>
             </p>
           )}

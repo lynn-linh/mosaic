@@ -417,17 +417,19 @@
       "short": "Pesticide work",
       "type": "single",
       "optionList": "yesNoUnsure",
-      "why": "Exposure to certain pesticides has been linked to a higher risk of developing Parkinson's disease.",
+      "why": "Exposure to pesticides at work has been linked to a higher risk of diseases that affect the brain and movement, including Parkinson's disease and ALS.",
       "tags": [
         "core",
         "gender"
       ],
       "standsInFor": "Gendered occupations: farm and pesticide work has been mostly done by men.",
       "optional": false,
-      "source": {
-        "label": "Gunnarsson & Bodin, 2017",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/28379585/"
-      }
+      "sources": [
+        {
+          "label": "Gunnarsson & Bodin, 2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30691095/"
+        }
+      ]
     },
     {
       "id": "B2",
@@ -437,17 +439,19 @@
       "short": "Solvent work",
       "type": "single",
       "optionList": "yesNoUnsure",
-      "why": "Exposure to certain solvents, such as trichloroethylene (TCE), has been linked to a higher risk of developing Parkinson's disease.",
+      "why": "Many solvents can affect the brain and nerves, and some, such as trichloroethylene (TCE), have been linked to a higher risk of Parkinson's disease.",
       "tags": [
         "core",
         "gender"
       ],
       "standsInFor": "Gendered trades (mechanics, painting, dry cleaning) with solvent exposure such as TCE.",
       "optional": false,
-      "source": {
-        "label": "Goldman et al., 2012",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/22083847/"
-      }
+      "sources": [
+        {
+          "label": "Goldman et al., 2012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22083847/"
+        }
+      ]
     },
     {
       "id": "B3",
@@ -457,17 +461,19 @@
       "short": "Metal work",
       "type": "single",
       "optionList": "yesNoUnsure",
-      "why": "Studies of metal work and Parkinson's disease have had mixed results: large reviews of welding found no higher risk. Asking helps researchers keep checking.",
+      "why": "Some metals, such as lead, have been linked to a higher risk of diseases that affect the brain and movement, including ALS and Parkinson's disease. Other metals have shown no clear link.",
       "tags": [
         "core",
         "gender"
       ],
       "standsInFor": "Male-dominated metal trades with manganese and other metal exposure.",
       "optional": false,
-      "source": {
-        "label": "Mortimer et al., 2012",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/22965675/"
-      }
+      "sources": [
+        {
+          "label": "Gunnarsson & Bodin, 2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30691095/"
+        }
+      ]
     },
     {
       "id": "B4",
@@ -514,17 +520,23 @@
       "short": "Military service",
       "type": "single",
       "optionList": "yesNoUnsure",
-      "why": "Some military service has involved exposure to chemicals linked to Parkinson's disease, such as solvents that contaminated drinking water on some bases.",
+      "why": "Military service can bring exposures such as pesticides, exhaust, metals, contaminated water and head injuries, which have been linked to brain and movement conditions like ALS and Parkinson's disease.",
       "tags": [
         "core",
         "gender"
       ],
       "standsInFor": "Gendered service history; exposures such as Agent Orange, fuels and solvents; a route to head injury.",
       "optional": false,
-      "source": {
-        "label": "Goldman et al., 2023",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/37184848/"
-      }
+      "sources": [
+        {
+          "label": "McKay et al., 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32905613/"
+        },
+        {
+          "label": "Goldman et al., 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37184848/"
+        }
+      ]
     },
     {
       "id": "C1",
