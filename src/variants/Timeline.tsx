@@ -176,7 +176,7 @@ function TimelineSummary({ s, stageItems }: { s: Survey; stageItems: Question[][
   const nodes = [
     { id: 'start', name: born?.status === 'answered' ? `Born in the ${formatAnswer(warmup, born)}` : 'The start', items: [warmup] },
     ...stages.map((g, gi) => ({ id: g.id, name: g.name, items: stageItems[gi] })),
-    { id: 'close', name: 'Last questions', items: closeItems },
+    { id: 'close', name: 'Last questions', items: withFollowUps(closeItems) },
     { id: 'you', name: 'About you', items: aboutItems },
   ]
   return (

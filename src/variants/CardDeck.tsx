@@ -114,7 +114,7 @@ function DeckSummary({ s }: { s: Survey }) {
   const groups = [
     { id: 'start', name: 'To start', icon: 'sprout', items: [warmup] },
     ...modules.map((m) => ({ id: m.id, name: m.name, icon: m.icon, items: withFollowUps(questions.filter((q) => q.module === m.id)) })),
-    { id: 'close', name: 'Last questions', icon: 'leaf', items: closeItems },
+    { id: 'close', name: 'Last questions', icon: 'leaf', items: withFollowUps(closeItems) },
     { id: 'you', name: 'About you', icon: 'sun', items: aboutItems },
   ]
   return (

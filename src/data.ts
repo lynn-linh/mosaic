@@ -22,7 +22,7 @@ export function withFollowUps(items: Question[]): Question[] {
   return items.flatMap((q) => [q, ...followUps.filter((f) => f.showIf?.id === q.id)])
 }
 
-export const allItems = [warmup, ...withFollowUps(questions), ...closeItems, ...aboutItems]
+export const allItems = [warmup, ...withFollowUps(questions), ...withFollowUps(closeItems), ...aboutItems]
 
 /** Whether an item is asked, given the answers so far (follow-ups depend on their parent). */
 export function isAsked(q: Question, answers: Answers): boolean {

@@ -19,7 +19,10 @@ export function formatAnswer(q: Question, a: Answer | undefined): string {
         .join(' · ')
     case 'multi': {
       const vals = Array.isArray(v) ? v : [v]
-      return vals.map((x) => q.options.find((o) => o.value === x)?.label ?? x).join(', ')
+      return vals.map((x) => {
+        const o = q.options.find((opt) => opt.value === x)
+        return o?.other && a.other ? `${o.label}: ${a.other}` : o?.label ?? x
+      }).join(', ')
     }
     default: {
       const label = q.options.find((o) => o.value === v)?.label ?? String(v)

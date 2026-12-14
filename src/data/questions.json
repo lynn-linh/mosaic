@@ -838,14 +838,62 @@
       "id": "F1",
       "module": "close",
       "stage": "close",
-      "prompt": "Has a doctor ever told you that you have Parkinson's disease?",
-      "short": "Told you have Parkinson's",
-      "type": "single",
-      "optionList": "yesNoUnsure",
+      "prompt": "Have you ever been diagnosed with any of the following neurological conditions?",
+      "short": "Neurological diagnoses",
+      "type": "multi",
       "why": "Optional. Everyone's answers are useful.",
       "tags": [],
-      "standsInFor": "Outcome variable.",
-      "optional": true
+      "standsInFor": "Outcome variables: Parkinson's and related movement and memory conditions (list from mMERQ-PD v2.2).",
+      "optional": true,
+      "options": [
+        {
+          "value": "pd",
+          "label": "Parkinson's disease (PD)"
+        },
+        {
+          "value": "rbd",
+          "label": "REM sleep behavior disorder (RBD)"
+        },
+        {
+          "value": "dlb",
+          "label": "Dementia with Lewy bodies (DLB)"
+        },
+        {
+          "value": "msa",
+          "label": "Multiple system atrophy (MSA)"
+        },
+        {
+          "value": "psp",
+          "label": "Progressive supranuclear palsy (PSP)"
+        },
+        {
+          "value": "cbs",
+          "label": "Corticobasal syndrome (CBS) or degeneration (CBD)"
+        },
+        {
+          "value": "et",
+          "label": "Essential tremor"
+        },
+        {
+          "value": "ad",
+          "label": "Alzheimer's disease"
+        },
+        {
+          "value": "other",
+          "label": "Other neurological condition",
+          "other": true
+        },
+        {
+          "value": "none",
+          "label": "None of the above",
+          "exclusive": true
+        },
+        {
+          "value": "unsure",
+          "label": "Not sure",
+          "exclusive": true
+        }
+      ]
     },
     {
       "id": "F2",
@@ -1379,6 +1427,177 @@
       ],
       "standsInFor": "Timing of first traumatic brain injury.",
       "optional": false
+    },
+    {
+      "id": "F1_pd_age",
+      "module": "close",
+      "stage": "close",
+      "showIf": {
+        "id": "F1",
+        "in": [
+          "pd"
+        ]
+      },
+      "prompt": "How old were you when you were diagnosed with Parkinson's disease?",
+      "short": "Parkinson's disease (PD): age at diagnosis",
+      "type": "single",
+      "optionList": "ageStarted",
+      "why": "",
+      "tags": [],
+      "standsInFor": "Age at diagnosis of Parkinson's disease (mMERQ-PD v2.2).",
+      "optional": true
+    },
+    {
+      "id": "F1_rbd_age",
+      "module": "close",
+      "stage": "close",
+      "showIf": {
+        "id": "F1",
+        "in": [
+          "rbd"
+        ]
+      },
+      "prompt": "How old were you when you were diagnosed with REM sleep behavior disorder?",
+      "short": "REM sleep behavior disorder (RBD): age at diagnosis",
+      "type": "single",
+      "optionList": "ageStarted",
+      "why": "",
+      "tags": [],
+      "standsInFor": "Age at diagnosis of REM sleep behavior disorder (mMERQ-PD v2.2).",
+      "optional": true
+    },
+    {
+      "id": "F1_dlb_age",
+      "module": "close",
+      "stage": "close",
+      "showIf": {
+        "id": "F1",
+        "in": [
+          "dlb"
+        ]
+      },
+      "prompt": "How old were you when you were diagnosed with dementia with Lewy bodies?",
+      "short": "Dementia with Lewy bodies (DLB): age at diagnosis",
+      "type": "single",
+      "optionList": "ageStarted",
+      "why": "",
+      "tags": [],
+      "standsInFor": "Age at diagnosis of dementia with Lewy bodies (mMERQ-PD v2.2).",
+      "optional": true
+    },
+    {
+      "id": "F1_msa_age",
+      "module": "close",
+      "stage": "close",
+      "showIf": {
+        "id": "F1",
+        "in": [
+          "msa"
+        ]
+      },
+      "prompt": "How old were you when you were diagnosed with multiple system atrophy?",
+      "short": "Multiple system atrophy (MSA): age at diagnosis",
+      "type": "single",
+      "optionList": "ageStarted",
+      "why": "",
+      "tags": [],
+      "standsInFor": "Age at diagnosis of multiple system atrophy (mMERQ-PD v2.2).",
+      "optional": true
+    },
+    {
+      "id": "F1_psp_age",
+      "module": "close",
+      "stage": "close",
+      "showIf": {
+        "id": "F1",
+        "in": [
+          "psp"
+        ]
+      },
+      "prompt": "How old were you when you were diagnosed with progressive supranuclear palsy?",
+      "short": "Progressive supranuclear palsy (PSP): age at diagnosis",
+      "type": "single",
+      "optionList": "ageStarted",
+      "why": "",
+      "tags": [],
+      "standsInFor": "Age at diagnosis of progressive supranuclear palsy (mMERQ-PD v2.2).",
+      "optional": true
+    },
+    {
+      "id": "F1_cbs_age",
+      "module": "close",
+      "stage": "close",
+      "showIf": {
+        "id": "F1",
+        "in": [
+          "cbs"
+        ]
+      },
+      "prompt": "How old were you when you were diagnosed with corticobasal syndrome or degeneration?",
+      "short": "Corticobasal syndrome (CBS) or degeneration (CBD): age at diagnosis",
+      "type": "single",
+      "optionList": "ageStarted",
+      "why": "",
+      "tags": [],
+      "standsInFor": "Age at diagnosis of corticobasal syndrome or degeneration (mMERQ-PD v2.2).",
+      "optional": true
+    },
+    {
+      "id": "F1_et_age",
+      "module": "close",
+      "stage": "close",
+      "showIf": {
+        "id": "F1",
+        "in": [
+          "et"
+        ]
+      },
+      "prompt": "How old were you when you were diagnosed with essential tremor?",
+      "short": "Essential tremor: age at diagnosis",
+      "type": "single",
+      "optionList": "ageStarted",
+      "why": "",
+      "tags": [],
+      "standsInFor": "Age at diagnosis of essential tremor (mMERQ-PD v2.2).",
+      "optional": true
+    },
+    {
+      "id": "F1_ad_age",
+      "module": "close",
+      "stage": "close",
+      "showIf": {
+        "id": "F1",
+        "in": [
+          "ad"
+        ]
+      },
+      "prompt": "How old were you when you were diagnosed with Alzheimer's disease?",
+      "short": "Alzheimer's disease: age at diagnosis",
+      "type": "single",
+      "optionList": "ageStarted",
+      "why": "",
+      "tags": [],
+      "standsInFor": "Age at diagnosis of Alzheimer's disease (mMERQ-PD v2.2).",
+      "optional": true
+    },
+    {
+      "id": "F1_other_age",
+      "module": "close",
+      "stage": "close",
+      "showIf": {
+        "id": "F1",
+        "in": [
+          "other"
+        ]
+      },
+      "prompt": "How old were you when you were diagnosed with that condition?",
+      "short": "Other neurological condition: age at diagnosis",
+      "type": "single",
+      "optionList": "ageStarted",
+      "why": "",
+      "tags": [],
+      "standsInFor": "Age at diagnosis of that condition (mMERQ-PD v2.2).",
+      "optional": true
     }
   ]
 }

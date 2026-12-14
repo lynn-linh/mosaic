@@ -67,13 +67,22 @@ export function MultiControl({ q, answer, commit }: ControlProps) {
     if (sel.includes(value)) nextSel = sel.filter((x) => x !== value)
     else if (opt.exclusive) nextSel = [value]
     else nextSel = [...sel.filter((x) => !q.options.find((o) => o.value === x)?.exclusive), value]
-    commit(nextSel.length ? { status: 'answered', value: nextSel } : { status: 'skipped' }, false)
+    const keepOther = nextSel.some((x) => q.options.find((o) => o.value === x)?.other)
+    commit(nextSel.length ? { status: 'answered', value: nextSel, ...(keepOther && other ? { other } : {}) } : { status: 'skipped' }, false)
   }
+  const other = answer?.status === 'answered' ? answer.other ?? '' : ''
   return (
     <div role="group" aria-labelledby={`${q.id}-prompt`} className="grid gap-2">
       <p className="text-[14px] text-ink-soft">Choose any that apply.</p>
       {q.options.map((o) => (
-        <Choice key={o.value} role="checkbox" selected={sel.includes(o.value)} onClick={() => toggle(o.value)}>{o.label}</Choice>
+        <div key={o.value} className="flex flex-col gap-2">
+          <Choice role="checkbox" selected={sel.includes(o.value)} onClick={() => toggle(o.value)}>{o.label}</Choice>
+          {o.other && sel.includes(o.value) && (
+            <input value={other} placeholder="Please specify (optional)" aria-label={`${o.label}: please specify`}
+              onChange={(e) => commit({ status: 'answered', value: sel, other: e.target.value }, false)}
+              className="min-h-[48px] rounded-2xl border border-line bg-card px-4 text-[16px] outline-none focus:border-clay" />
+          )}
+        </div>
       ))}
     </div>
   )

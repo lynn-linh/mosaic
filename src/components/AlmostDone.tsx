@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { useIsPresent } from 'framer-motion'
-import { closeItems } from '../data'
+import { closeItems, followUps, isAsked } from '../data'
 import type { Answers, Answer } from '../types'
-import { Choice } from './Controls'
+import { Choice, Control } from './Controls'
+import { FollowUps } from './FollowUps'
 import { Icon } from './Icon'
 import { isTyping } from './QuestionCard'
 
@@ -25,6 +26,7 @@ export function AlmostDone({ answers, setAnswer, onNext, onBack }: {
 
   const finish = () => {
     closeItems.forEach((q) => { if (!answers[q.id]) setAnswer(q.id, { status: 'skipped' }) })
+    followUps.forEach((f) => { if (f.module === 'close' && isAsked(f, answers) && !answers[f.id]) setAnswer(f.id, { status: 'skipped' }) })
     onNext()
   }
 
@@ -39,12 +41,23 @@ export function AlmostDone({ answers, setAnswer, onNext, onBack }: {
         return (
           <fieldset key={q.id} className="flex flex-col gap-2">
             <legend id={`${q.id}-prompt`} className="mb-2 font-serif text-[19px] leading-snug sm:text-[21px]">{q.prompt}</legend>
-            <div role="radiogroup" aria-labelledby={`${q.id}-prompt`} className="grid gap-2">
-              {q.options.map((o) => (
-                <Choice key={o.value} selected={a?.status === 'answered' && a.value === o.value}
-                  onClick={() => setAnswer(q.id, { status: 'answered', value: o.value })}>{o.label}</Choice>
-              ))}
-              <Choice selected={a?.status === 'declined'} onClick={() => setAnswer(q.id, { status: 'declined' })}>Prefer not to say</Choice>
+            {q.type === 'single' ? (
+              <div role="radiogroup" aria-labelledby={`${q.id}-prompt`} className="grid gap-2">
+                {q.options.map((o) => (
+                  <Choice key={o.value} selected={a?.status === 'answered' && a.value === o.value}
+                    onClick={() => setAnswer(q.id, { status: 'answered', value: o.value })}>{o.label}</Choice>
+                ))}
+                <Choice selected={a?.status === 'declined'} onClick={() => setAnswer(q.id, { status: 'declined' })}>Prefer not to say</Choice>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2">
+                <Control q={q} answer={a} commit={(x) => setAnswer(q.id, x)} />
+                <Choice selected={a?.status === 'declined'} onClick={() => setAnswer(q.id, { status: 'declined' })}>Prefer not to say</Choice>
+              </div>
+            )}
+            <div className="mt-3">
+              <FollowUps parent={q} answers={answers} setAnswer={setAnswer}
+                items={followUps.filter((f) => f.showIf?.id === q.id && isAsked(f, answers))} />
             </div>
           </fieldset>
         )
