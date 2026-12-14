@@ -36,7 +36,7 @@
   },
   "modules": [
     { "id": "places", "name": "Places", "icon": "house", "line": "Places hold exposures we never chose." },
-    { "id": "work", "name": "Work", "icon": "wrench", "line": "Jobs shape what we breathe and touch." },
+    { "id": "work", "name": "Work", "icon": "wrench", "line": "The tasks you perform at work are one of the most reliable records of your lifetime environmental, physical and chemical exposures." },
     { "id": "food", "name": "Food and water", "icon": "drop", "line": "What we drink and eat comes from somewhere." },
     { "id": "habits", "name": "Habits and health", "icon": "cup", "line": "Small daily things add up over the years." }
   ],
