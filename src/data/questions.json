@@ -899,17 +899,65 @@
       "id": "F2",
       "module": "close",
       "stage": "close",
-      "prompt": "Has a parent, sibling or child been diagnosed with Parkinson's?",
-      "short": "Family member with Parkinson's",
-      "type": "single",
-      "optionList": "yesNoUnsure",
+      "prompt": "Has a parent, sibling or child been diagnosed with any of the following neurological conditions?",
+      "short": "Family neurological diagnoses",
+      "type": "multi",
       "why": "Family history is part of the picture.",
       "tags": [
         "core",
         "ancestry"
       ],
-      "standsInFor": "Inherited risk; a weak stand-in for ancestry-linked variants.",
-      "optional": true
+      "standsInFor": "Family history of Parkinson's and related movement and memory conditions (list from mMERQ-PD v2.2); a weak stand-in for ancestry-linked variants.",
+      "optional": true,
+      "options": [
+        {
+          "value": "pd",
+          "label": "Parkinson's disease (PD)"
+        },
+        {
+          "value": "rbd",
+          "label": "REM sleep behavior disorder (RBD)"
+        },
+        {
+          "value": "dlb",
+          "label": "Dementia with Lewy bodies (DLB)"
+        },
+        {
+          "value": "msa",
+          "label": "Multiple system atrophy (MSA)"
+        },
+        {
+          "value": "psp",
+          "label": "Progressive supranuclear palsy (PSP)"
+        },
+        {
+          "value": "cbs",
+          "label": "Corticobasal syndrome (CBS) or degeneration (CBD)"
+        },
+        {
+          "value": "et",
+          "label": "Essential tremor"
+        },
+        {
+          "value": "ad",
+          "label": "Alzheimer's disease"
+        },
+        {
+          "value": "other",
+          "label": "Other neurological condition",
+          "other": true
+        },
+        {
+          "value": "none",
+          "label": "None of the above",
+          "exclusive": true
+        },
+        {
+          "value": "unsure",
+          "label": "Not sure",
+          "exclusive": true
+        }
+      ]
     }
   ],
   "about": [
