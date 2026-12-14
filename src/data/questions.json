@@ -929,21 +929,17 @@
   ],
   "followUps": [
     {
-      "id": "A3_when",
+      "id": "A3_farm_when",
       "module": "places",
       "stage": "adult",
       "showIf": {
         "id": "A3",
         "in": [
-          "farm",
-          "factory",
-          "highway",
-          "golf",
-          "landfill"
+          "farm"
         ]
       },
-      "prompt": "When did you live near those places?",
-      "short": "When you lived near them",
+      "prompt": "When did you live within about a mile of farm fields?",
+      "short": "Near farm fields: when",
       "type": "multi",
       "optionList": "lifeStages",
       "why": "Exposures in childhood and adulthood may matter differently.",
@@ -951,7 +947,95 @@
         "core",
         "race"
       ],
-      "standsInFor": "Life-course timing of residential proximity to farms, industry, highways and waste sites.",
+      "standsInFor": "Life-course timing of residential proximity to farm fields (agricultural pesticide drift); per-source so it can be linked to that exposure and to A1/A2 place type.",
+      "optional": false
+    },
+    {
+      "id": "A3_factory_when",
+      "module": "places",
+      "stage": "adult",
+      "showIf": {
+        "id": "A3",
+        "in": [
+          "factory"
+        ]
+      },
+      "prompt": "When did you live within about a mile of a factory or plant?",
+      "short": "Near a factory or plant: when",
+      "type": "multi",
+      "optionList": "lifeStages",
+      "why": "Exposures in childhood and adulthood may matter differently.",
+      "tags": [
+        "core",
+        "race"
+      ],
+      "standsInFor": "Life-course timing of residential proximity to a factory or plant (industrial emissions); per-source so it can be linked to that exposure and to A1/A2 place type.",
+      "optional": false
+    },
+    {
+      "id": "A3_highway_when",
+      "module": "places",
+      "stage": "adult",
+      "showIf": {
+        "id": "A3",
+        "in": [
+          "highway"
+        ]
+      },
+      "prompt": "When did you live within about a mile of a major highway?",
+      "short": "Near a major highway: when",
+      "type": "multi",
+      "optionList": "lifeStages",
+      "why": "Exposures in childhood and adulthood may matter differently.",
+      "tags": [
+        "core",
+        "race"
+      ],
+      "standsInFor": "Life-course timing of residential proximity to a major highway (traffic-related air pollution); per-source so it can be linked to that exposure and to A1/A2 place type.",
+      "optional": false
+    },
+    {
+      "id": "A3_golf_when",
+      "module": "places",
+      "stage": "adult",
+      "showIf": {
+        "id": "A3",
+        "in": [
+          "golf"
+        ]
+      },
+      "prompt": "When did you live within about a mile of a golf course?",
+      "short": "Near a golf course: when",
+      "type": "multi",
+      "optionList": "lifeStages",
+      "why": "Exposures in childhood and adulthood may matter differently.",
+      "tags": [
+        "core",
+        "race"
+      ],
+      "standsInFor": "Life-course timing of residential proximity to a golf course (turf pesticide and herbicide use); per-source so it can be linked to that exposure and to A1/A2 place type.",
+      "optional": false
+    },
+    {
+      "id": "A3_landfill_when",
+      "module": "places",
+      "stage": "adult",
+      "showIf": {
+        "id": "A3",
+        "in": [
+          "landfill"
+        ]
+      },
+      "prompt": "When did you live within about a mile of a landfill?",
+      "short": "Near a landfill: when",
+      "type": "multi",
+      "optionList": "lifeStages",
+      "why": "Exposures in childhood and adulthood may matter differently.",
+      "tags": [
+        "core",
+        "race"
+      ],
+      "standsInFor": "Life-course timing of residential proximity to a landfill (landfill emissions and leachate); per-source so it can be linked to that exposure and to A1/A2 place type.",
       "optional": false
     },
     {

@@ -136,11 +136,15 @@ The bank has 23 items in four modules, a short optional close and two optional q
 
 ### Follow-up questions (branching)
 
-Modeled on the mMERQ's branching: when a participant endorses an exposure, one or two follow-up cards ask when it started and how long it lasted. Each follow-up appears directly after its parent, inherits the parent's tags, and is skipped entirely if the parent is answered otherwise, skipped or marked Prefer not to say. Unasked follow-ups are stored as `not_asked` in the export and don't appear on the end screen.
+Modeled on the mMERQ's branching: when a participant endorses an exposure, one or two follow-up cards ask when it started and how long it lasted. For A3, each place the participant selects gets its own timing card (in the order listed), so every timing answer is tied to one specific source: a requirement for linking exposures to place in epidemiological and GIS analysis. Each follow-up appears directly after its parent, inherits the parent's tags, and is skipped entirely if the parent is answered otherwise, skipped or marked Prefer not to say. Unasked follow-ups are stored as `not_asked` in the export and don't appear on the end screen.
 
 | ID | Shown when | Question (card text) | Answer type |
 | --- | --- | --- | --- |
-| A3_when | A3 is any place (not None of the above / Not sure) | When did you live near those places? | Multi: growing up, as an adult, where I live now, not sure |
+| A3_farm_when | A3 includes farm fields | When did you live within about a mile of farm fields? | Multi: growing up, as an adult, where I live now, not sure |
+| A3_factory_when | A3 includes factory or plant | When did you live within about a mile of a factory or plant? | Multi: growing up, as an adult, where I live now, not sure |
+| A3_highway_when | A3 includes major highway | When did you live within about a mile of a major highway? | Multi: growing up, as an adult, where I live now, not sure |
+| A3_golf_when | A3 includes golf course | When did you live within about a mile of a golf course? | Multi: growing up, as an adult, where I live now, not sure |
+| A3_landfill_when | A3 includes landfill | When did you live within about a mile of a landfill? | Multi: growing up, as an adult, where I live now, not sure |
 | B1_start / B1_years | B1 = yes | How old were you when you first did work that used pesticides, herbicides, fungicides or fumigants? / Altogether, about how many years did you do that kind of work? | Age band / years band |
 | B2_start / B2_years | B2 = yes | How old were you when you first worked with solvents, degreasers, paint thinners or dry-cleaning chemicals? / Altogether, about how many years did you work with them? | Age band / years band |
 | B3_start / B3_years | B3 = yes | How old were you when you first worked with metals? / Altogether, about how many years did you work with metals? | Age band / years band |
@@ -161,7 +165,7 @@ The flow is a straight line through seven screens. The only branches are Skip, B
 1. **Welcome.** Title: "A questionnaire about your life." One sentence of framing, an estimated time (about 6 minutes), a note that answers stay on this device, and two buttons: "Begin" and "Start later" (jumps to screen 7).
 2. **Warm-up.** Birth decade on a horizontal chip row. This teaches the card pattern with an easy question.
 3. **Module intro cards (x4).** Before each module there's one breather card with a module name, an icon and a one-line reason ("Places hold exposures we never chose"). They wait for the participant to press Continue.
-4. **Question cards (23, plus up to 15 follow-ups).** One question, its answer control, a collapsible "Why we ask" line, Skip and Back. Progress shows as a path with four stops, one per module.
+4. **Question cards (23, plus up to 19 follow-ups).** One question, its answer control, a collapsible "Why we ask" line, Skip and Back. Progress shows as a path with four stops, one per module.
 5. **Almost done.** "A couple of last, optional questions…" Here the F1 and F2 optional items sit as a pair.
 6. **Your answers.** The heading reads: "Thank you. Here's what you shared." Below it are the participant's answers grouped by module, shown exactly as given, including "Prefer not to say." No tags, counts or commentary. Buttons: Done and Download my answers.
 7. **About this project.** Optional, reached from the welcome and end screens: a short, plain-language note about the project with a link to the paper. It doesn't show the tags or the crosswalk, which live in the paper.
