@@ -413,16 +413,21 @@
       "module": "work",
       "stage": "working",
       "prompt": "Have you ever had a job where you used pesticides, herbicides, fungicides or fumigants?",
+      "help": "Pesticides are chemicals used to kill weeds, fungi or mold, or other pests.",
       "short": "Pesticide work",
       "type": "single",
       "optionList": "yesNoUnsure",
-      "why": "Adapted from the MERQ. Pesticides are among the best-studied PD exposures.",
+      "why": "Exposure to certain pesticides has been linked to a higher risk of developing Parkinson's disease.",
       "tags": [
         "core",
         "gender"
       ],
       "standsInFor": "Gendered occupations: farm and pesticide work has been mostly done by men.",
-      "optional": false
+      "optional": false,
+      "source": {
+        "label": "Gunnarsson & Bodin, 2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28379585/"
+      }
     },
     {
       "id": "B2",
@@ -1048,7 +1053,7 @@
           "yes"
         ]
       },
-      "prompt": "How old were you when you first did work that used pesticides, herbicides, fungicides or fumigants?",
+      "prompt": "How old were you when you first had a job that used pesticides, herbicides, fungicides or fumigants?",
       "short": "Pesticide work: age started",
       "type": "single",
       "optionList": "ageStarted",

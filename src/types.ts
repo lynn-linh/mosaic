@@ -15,6 +15,8 @@ export interface Question {
   icon?: string
   placeholder?: string
   help?: string
+  /** Citation shown under "Why we ask". */
+  source?: { label: string; url: string }
   illustration?: string
   fields?: { id: string; label: string }[]
   why: string

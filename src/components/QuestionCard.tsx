@@ -130,7 +130,17 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
         </button>
           {whyOpen && (
             <p id={`${q.id}-why`} className="text-[15px] leading-relaxed text-ink-soft">
-              <span className="block border-l-2 border-sage pl-3">{q.why}</span>
+              <span className="block border-l-2 border-sage pl-3">
+                {q.why}
+                {q.source && (
+                  <span className="mt-1 block text-[13px]">
+                    Source:{' '}
+                    <a href={q.source.url} target="_blank" rel="noreferrer" className="text-sage-deep underline underline-offset-2 hover:text-ink">
+                      {q.source.label}
+                    </a>
+                  </span>
+                )}
+              </span>
             </p>
           )}
       </div>
