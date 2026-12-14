@@ -99,7 +99,8 @@
         { "value": "highway", "label": "Major highway" },
         { "value": "golf", "label": "Golf course" },
         { "value": "landfill", "label": "Landfill" },
-        { "value": "none", "label": "None of these", "exclusive": true }
+        { "value": "none", "label": "None of the above", "exclusive": true },
+        { "value": "unsure", "label": "Not sure", "exclusive": true }
       ],
       "why": "What's nearby is rarely chosen, and siting isn't random.",
       "tags": ["core", "race"],
