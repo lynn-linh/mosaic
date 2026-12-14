@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Answer, Question } from '../types'
 import { Choice, Control } from './Controls'
 import { Icon } from './Icon'
+import { GreenMap } from './Art'
 
 interface Props {
   q: Question
@@ -13,6 +14,9 @@ interface Props {
   eyebrow?: React.ReactNode
 }
 
+
+// Answer types shown as a vertical list: Prefer not to say joins the list as its last row.
+const LIST_TYPES = new Set(['single', 'multi', 'singleWithOther'])
 
 export function hasValue(a: Answer | undefined) {
   if (!a) return false
@@ -95,6 +99,8 @@ export function QuestionCard({ q, answer, onAnswer, onNext, onBack, eyebrow }: P
         className="font-serif text-[23px] leading-[1.2] font-medium text-balance sm:text-[30px]">
         {q.prompt}
       </h2>
+      {q.help && <p className="-mt-2 text-[16px] leading-relaxed text-ink-soft">{q.help}</p>}
+      {q.illustration === 'greenMap' && <GreenMap className="h-auto w-full max-w-[320px] self-center" />}
 
       <div>
         <button type="button" onClick={() => setWhyOpen((o) => !o)} aria-expanded={whyOpen} aria-controls={`${q.id}-why`}
@@ -109,12 +115,19 @@ export function QuestionCard({ q, answer, onAnswer, onNext, onBack, eyebrow }: P
           )}
       </div>
 
-      <Control q={q} answer={answer} commit={commit} />
-
-      <div className="border-t border-dashed border-line pt-3">
-        <Choice hint={0} selected={answer?.status === 'declined'} onClick={decline} className="!bg-transparent">
-          <span className="text-ink-soft">Prefer not to say</span>
-        </Choice>
+      <div className="flex flex-col gap-2">
+        <Control q={q} answer={answer} commit={commit} />
+        {q.type === 'chips' ? (
+          <button type="button" role="radio" aria-checked={answer?.status === 'declined'} onClick={decline}
+            className={`min-h-[48px] self-start rounded-full border px-5 text-[16px] transition-colors ${answer?.status === 'declined' ? 'border-clay bg-clay-tint' : 'border-line bg-card hover:border-clay/70'}`}>
+            Prefer not to say
+          </button>
+        ) : (
+          <Choice selected={answer?.status === 'declined'} onClick={decline}
+            className={LIST_TYPES.has(q.type) ? '' : 'mt-2 !w-auto self-start'}>
+            Prefer not to say
+          </Choice>
+        )}
       </div>
 
       <div className="flex items-center justify-between gap-3">
@@ -133,9 +146,6 @@ export function QuestionCard({ q, answer, onAnswer, onNext, onBack, eyebrow }: P
           )}
         </div>
       </div>
-      <p className="hidden text-center text-[12px] text-ink-soft sm:block" aria-hidden="true">
-        Keys: number to pick · 0 prefer not to say · Enter next · Backspace back · S skip
-      </p>
     </div>
   )
 }

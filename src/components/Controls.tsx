@@ -10,8 +10,8 @@ export interface ControlProps {
 
 const val = (a: Answer | undefined) => (a?.status === 'answered' ? a.value : undefined)
 
-export function Choice({ selected, onClick, hint, children, role = 'radio', className = '' }: {
-  selected: boolean; onClick: () => void; hint?: string | number; children: React.ReactNode; role?: 'radio' | 'checkbox'; className?: string
+export function Choice({ selected, onClick, children, role = 'radio', className = '' }: {
+  selected: boolean; onClick: () => void; children: React.ReactNode; role?: 'radio' | 'checkbox'; className?: string
 }) {
   return (
     <button
@@ -20,11 +20,6 @@ export function Choice({ selected, onClick, hint, children, role = 'radio', clas
         selected ? 'border-clay bg-clay-tint text-ink' : 'border-line bg-card text-ink hover:border-clay/70 hover:bg-[#FBF6F0]'
       } ${className}`}
     >
-      {hint !== undefined && (
-        <span aria-hidden="true" className={`hidden h-6 min-w-6 shrink-0 items-center justify-center rounded-md border text-[12px] font-medium sm:flex ${selected ? 'border-clay-deep/40 text-clay-deep' : 'border-line text-ink-soft'}`}>
-          {hint}
-        </span>
-      )}
       <span className="flex-1">{children}</span>
       <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${selected ? 'bg-clay-deep text-card' : 'border border-line text-transparent'} ${role === 'checkbox' ? 'rounded-md' : ''}`}>
         <Icon name="check" size={16} strokeWidth={2.2} />
@@ -35,11 +30,10 @@ export function Choice({ selected, onClick, hint, children, role = 'radio', clas
 
 export function SingleControl({ q, answer, commit }: ControlProps) {
   const v = val(answer)
-  const wide = q.options.length > 6
   return (
-    <div role="radiogroup" aria-labelledby={`${q.id}-prompt`} className={`grid gap-2 ${wide ? 'sm:grid-cols-2' : ''}`}>
-      {q.options.map((o, i) => (
-        <Choice key={o.value} hint={i + 1} selected={v === o.value}
+    <div role="radiogroup" aria-labelledby={`${q.id}-prompt`} className="grid gap-2">
+      {q.options.map((o) => (
+        <Choice key={o.value} selected={v === o.value}
           onClick={() => commit({ status: 'answered', value: o.value }, true)}>{o.label}</Choice>
       ))}
     </div>
@@ -50,11 +44,10 @@ export function ChipsControl({ q, answer, commit }: ControlProps) {
   const v = val(answer)
   return (
     <div role="radiogroup" aria-labelledby={`${q.id}-prompt`} className="flex flex-wrap gap-2">
-      {q.options.map((o, i) => {
+      {q.options.map((o) => {
         const sel = v === o.value
         return (
           <button key={o.value} type="button" role="radio" aria-checked={sel}
-            aria-keyshortcuts={String(i + 1)}
             onClick={() => commit({ status: 'answered', value: o.value }, true)}
             className={`min-h-[48px] rounded-full border px-5 font-serif text-[18px] transition-colors ${sel ? 'border-clay bg-clay-tint' : 'border-line bg-card hover:border-clay/70'}`}>
             {o.label}
@@ -77,10 +70,10 @@ export function MultiControl({ q, answer, commit }: ControlProps) {
     commit(nextSel.length ? { status: 'answered', value: nextSel } : { status: 'skipped' }, false)
   }
   return (
-    <div role="group" aria-labelledby={`${q.id}-prompt`} className="grid gap-2 sm:grid-cols-2">
-      <p className="text-[14px] text-ink-soft sm:col-span-2">Choose any that apply.</p>
-      {q.options.map((o, i) => (
-        <Choice key={o.value} role="checkbox" hint={i + 1} selected={sel.includes(o.value)} onClick={() => toggle(o.value)}>{o.label}</Choice>
+    <div role="group" aria-labelledby={`${q.id}-prompt`} className="grid gap-2">
+      <p className="text-[14px] text-ink-soft">Choose any that apply.</p>
+      {q.options.map((o) => (
+        <Choice key={o.value} role="checkbox" selected={sel.includes(o.value)} onClick={() => toggle(o.value)}>{o.label}</Choice>
       ))}
     </div>
   )
@@ -153,9 +146,9 @@ export function SingleWithOtherControl({ q, answer, commit }: ControlProps) {
   const other = answer?.status === 'answered' ? answer.other ?? '' : ''
   return (
     <div role="radiogroup" aria-labelledby={`${q.id}-prompt`} className="grid gap-2">
-      {q.options.map((o, i) => (
+      {q.options.map((o) => (
         <div key={o.value} className="grid gap-2">
-          <Choice hint={i + 1} selected={v === o.value}
+          <Choice selected={v === o.value}
             onClick={() => commit({ status: 'answered', value: o.value, ...(o.other ? { other } : {}) }, !o.other)}>{o.label}</Choice>
           {o.other && v === o.value && (
             <input autoFocus value={other} placeholder="In your own words (optional)" aria-label="In your own words"
@@ -193,11 +186,11 @@ export function ParentsControl({ q, answer, commit }: ControlProps) {
         return (
           <div key={f.id} className="grid gap-2">
             <label htmlFor={`${q.id}-${f.id}`} className="text-[15px] font-medium">{f.label}</label>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-2">
               <input id={`${q.id}-${f.id}`} value={e.unsure ? '' : e.text} disabled={e.unsure} placeholder={q.placeholder}
                 onChange={(ev) => update(f.id, { text: ev.target.value, unsure: false })}
                 className="min-h-[48px] flex-1 rounded-2xl border border-line bg-card px-4 text-[16px] placeholder:text-ink-soft/80 disabled:opacity-40" />
-              <Choice role="checkbox" selected={e.unsure} className="sm:w-auto sm:min-w-[150px]"
+              <Choice role="checkbox" selected={e.unsure} className="!w-auto self-start"
                 onClick={() => update(f.id, { text: e.text, unsure: !e.unsure })}>Not sure</Choice>
             </div>
           </div>

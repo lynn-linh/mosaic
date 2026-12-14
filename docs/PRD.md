@@ -76,7 +76,7 @@ The language assumes no diagnosis. The original MERQ is for people with PD. This
 
 It should feel like a thoughtful personality quiz: light, curious and respectful from start to finish.
 
-1. **One question per card.** Big type, one decision at a time, and an auto-advance on single-choice answers.
+1. **One question per card.** Big type, one decision at a time. Selecting an answer only selects it; the participant confirms with Next. Nothing advances on its own.
 2. **Ask about a life, not a body type.** Phrase items as stories about places, jobs and habits ("Where did you grow up?"), never as classification ("What are you?").
 3. **Every question can be skipped.** Each card has a visible "Skip" and a "Prefer not to say." Neither is ever penalized.
 4. **Small delights.** A short "why we ask" line on each card, soft transitions, a progress bar shaped like a path or a growing plant, and a confetti-free celebration at the end (calm, not childish).
@@ -142,7 +142,7 @@ The flow is a straight line through seven screens. The only branches are Skip, B
 
 1. **Welcome.** Title: "A questionnaire about your life." One sentence of framing, an estimated time (about 6 minutes), a note that answers stay on this device, and two buttons: "Begin" and "Start later" (jumps to screen 7).
 2. **Warm-up.** Birth decade on a horizontal chip row. This teaches the card pattern with an easy question.
-3. **Module intro cards (x4).** Before each module there's one breather card with a module name, an icon and a one-line reason ("Places hold exposures we never chose"). They auto-advance after 1.5 s or on tap.
+3. **Module intro cards (x4).** Before each module there's one breather card with a module name, an icon and a one-line reason ("Places hold exposures we never chose"). They wait for the participant to press Continue.
 4. **Question cards (23).** One question, its answer control, a collapsible "Why we ask" line, Skip and Back. Progress shows as a path with four stops, one per module.
 5. **Almost done.** "A couple of last, optional questions…" Here the F1 and F2 optional items sit as a pair.
 6. **Your answers.** The heading reads: "Thank you. Here's what you shared." Below it are the participant's answers grouped by module, shown exactly as given, including "Prefer not to say." No tags, counts or commentary. Buttons: Done and Download my answers.
@@ -151,8 +151,8 @@ The flow is a straight line through seven screens. The only branches are Skip, B
 | Screen | Key components | Exit |
 | --- | --- | --- |
 | Welcome | Hero text, privacy note, 2 buttons | Begin, or open About |
-| Warm-up | Chip row | Auto-advance on pick |
-| Module intro | Icon, title, one line | Auto-advance (1.5 s) or tap |
+| Warm-up | Chip row | Pick, then Next |
+| Module intro | Icon, title, one line | Continue (or Back) |
 | Question card | Prompt, control, "why we ask", Skip, Back, progress path | Answer, Skip or Back |
 | Almost done | Two optional items | Continue |
 | Your answers | Answers grouped by module, as given | "Done or Download my answers" |
@@ -174,7 +174,7 @@ The look is warm, editorial and slightly playful: a well-designed paper zine, no
 
 **Interaction rules**
 
-- Single-choice items auto-advance 300 ms after selection. Multi-select and sliders need "Next."
+- No auto-advance anywhere. Every answer type is select, then "Next": participants see their choice before moving on. Module intro cards wait for "Continue."
 - Keyboard: number keys pick options, Enter goes Next, Backspace goes Back, and S skips.
 - Every control has at least a 44 px tap target, and all text meets WCAG AA contrast.
 - Never show the words "sex," "gender" or "race" anywhere except the optional G1 and G2 questions, including in alt text, aria labels and the page title.

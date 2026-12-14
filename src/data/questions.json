@@ -107,14 +107,22 @@
       "optional": false
     },
     {
-      "id": "A4", "module": "places", "stage": "now",
-      "prompt": "How easy is it to get outside where you live now: parks, trees, clean air?",
-      "short": "Getting outside",
-      "type": "slider5",
-      "scale": ["Very hard", "Hard", "In between", "Easy", "Very easy"],
+      "id": "A4", "module": "places", "stage": "adult",
+      "prompt": "Over your lifetime, did you have access to open, natural areas?",
+      "help": "For example, parks, nature preserves or other recreational areas: places that would appear green if you looked at them on a map.",
+      "illustration": "greenMap",
+      "short": "Access to open, natural areas",
+      "type": "multi",
+      "options": [
+        { "value": "childhood", "label": "Yes, growing up" },
+        { "value": "adult", "label": "Yes, as an adult" },
+        { "value": "now", "label": "Yes, where I live now" },
+        { "value": "never", "label": "No, not at any point", "exclusive": true },
+        { "value": "unsure", "label": "Not sure", "exclusive": true }
+      ],
       "why": "Your environment is about more than chemicals.",
       "tags": ["race"],
-      "standsInFor": "Neighborhood green space and air quality, unevenly distributed by race and income.",
+      "standsInFor": "Life-course access to green space (childhood, adulthood, now), unevenly distributed by race and income. DRAFT wording.",
       "optional": false
     },
     {

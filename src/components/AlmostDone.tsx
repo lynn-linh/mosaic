@@ -39,14 +39,12 @@ export function AlmostDone({ answers, setAnswer, onNext, onBack }: {
         return (
           <fieldset key={q.id} className="flex flex-col gap-2">
             <legend id={`${q.id}-prompt`} className="mb-2 font-serif text-[19px] leading-snug sm:text-[21px]">{q.prompt}</legend>
-            <div role="radiogroup" aria-labelledby={`${q.id}-prompt`} className="grid grid-cols-2 gap-2">
+            <div role="radiogroup" aria-labelledby={`${q.id}-prompt`} className="grid gap-2">
               {q.options.map((o) => (
                 <Choice key={o.value} selected={a?.status === 'answered' && a.value === o.value}
                   onClick={() => setAnswer(q.id, { status: 'answered', value: o.value })}>{o.label}</Choice>
               ))}
-              <Choice selected={a?.status === 'declined'} onClick={() => setAnswer(q.id, { status: 'declined' })} className="!bg-transparent">
-                <span className="text-ink-soft">Prefer not to say</span>
-              </Choice>
+              <Choice selected={a?.status === 'declined'} onClick={() => setAnswer(q.id, { status: 'declined' })}>Prefer not to say</Choice>
             </div>
           </fieldset>
         )

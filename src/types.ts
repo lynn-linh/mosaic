@@ -14,6 +14,8 @@ export interface Question {
   steps?: string[]
   icon?: string
   placeholder?: string
+  help?: string
+  illustration?: string
   fields?: { id: string; label: string }[]
   why: string
   tags: string[]

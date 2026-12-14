@@ -13,8 +13,8 @@ export type Step =
 const STAGE_ORDER: Record<string, string[]> = {
   childhood: ['A1', 'C1'],
   working: ['B4', 'B1', 'B2', 'B3', 'B5'],
-  adult: ['A2', 'A3', 'C3', 'D1', 'D5', 'D6'],
-  now: ['A4', 'C2', 'C4', 'C5', 'C6', 'C7', 'D2', 'D3', 'D4'],
+  adult: ['A2', 'A3', 'A4', 'C3', 'D1', 'D5', 'D6'],
+  now: ['C2', 'C4', 'C5', 'C6', 'C7', 'D2', 'D3', 'D4'],
 }
 
 export function groupsFor(v: Variant): Group[] {

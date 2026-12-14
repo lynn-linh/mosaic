@@ -58,3 +58,32 @@ export function Bloom({ className = '' }: { className?: string }) {
     </svg>
   )
 }
+
+/** A4: a simple map tile where the natural areas read as green. */
+export function GreenMap({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 320 150" className={className} aria-hidden="true" focusable="false">
+      <rect x="1" y="1" width="318" height="148" rx="16" fill="#F1EBE1" stroke="#E2D9CC" />
+      {/* streets */}
+      <g stroke="#FFFDF9" strokeWidth="7" strokeLinecap="round">
+        <path d="M0 52 H320" /><path d="M0 112 H320" /><path d="M96 0 V150" /><path d="M214 0 V150" />
+      </g>
+      {/* river */}
+      <path d="M0 132 C60 120 110 142 170 128 S270 110 320 124" fill="none" stroke="#C9D8D6" strokeWidth="9" strokeLinecap="round" />
+      {/* blocks */}
+      <g fill="#E3D9CB">
+        <rect x="14" y="10" width="70" height="32" rx="5" /><rect x="228" y="64" width="78" height="38" rx="5" /><rect x="108" y="64" width="40" height="38" rx="5" />
+      </g>
+      {/* green: park, preserve, playing field */}
+      <path d="M110 10 H200 Q206 10 206 16 V38 Q206 44 200 44 H116 Q110 44 110 38Z" fill="#9FB39F" />
+      <path d="M160 64 H204 V102 H166 Q158 102 158 94 V70 Q158 64 164 64Z" fill="#87A28B" />
+      <path d="M228 10 C260 4 300 8 308 20 C314 34 296 44 268 42 C244 41 226 34 228 10Z" fill="#9FB39F" />
+      <path d="M14 64 H84 V102 H14Z" fill="#B8C7B3" rx="5" />
+      <g fill="#4A6650">
+        {[[132, 27], [150, 22], [176, 30], [181, 82], [262, 24], [284, 30], [40, 80], [62, 88]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="5" />
+        ))}
+      </g>
+    </svg>
+  )
+}
