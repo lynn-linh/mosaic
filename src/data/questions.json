@@ -437,13 +437,17 @@
       "short": "Solvent work",
       "type": "single",
       "optionList": "yesNoUnsure",
-      "why": "Some solvents are linked to PD.",
+      "why": "Exposure to certain solvents, such as trichloroethylene (TCE), has been linked to a higher risk of developing Parkinson's disease.",
       "tags": [
         "core",
         "gender"
       ],
       "standsInFor": "Gendered trades (mechanics, painting, dry cleaning) with solvent exposure such as TCE.",
-      "optional": false
+      "optional": false,
+      "source": {
+        "label": "Goldman et al., 2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22083847/"
+      }
     },
     {
       "id": "B3",
@@ -453,13 +457,17 @@
       "short": "Metal work",
       "type": "single",
       "optionList": "yesNoUnsure",
-      "why": "Metal exposure varies a lot by trade.",
+      "why": "Studies of metal work and Parkinson's disease have had mixed results: large reviews of welding found no higher risk. Asking helps researchers keep checking.",
       "tags": [
         "core",
         "gender"
       ],
       "standsInFor": "Male-dominated metal trades with manganese and other metal exposure.",
-      "optional": false
+      "optional": false,
+      "source": {
+        "label": "Mortimer et al., 2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22965675/"
+      }
     },
     {
       "id": "B4",
@@ -506,13 +514,17 @@
       "short": "Military service",
       "type": "single",
       "optionList": "yesNoUnsure",
-      "why": "Service can bring exposures like fuels, solvents and herbicides.",
+      "why": "Some military service has involved exposure to chemicals linked to Parkinson's disease, such as solvents that contaminated drinking water on some bases.",
       "tags": [
         "core",
         "gender"
       ],
       "standsInFor": "Gendered service history; exposures such as Agent Orange, fuels and solvents; a route to head injury.",
-      "optional": false
+      "optional": false,
+      "source": {
+        "label": "Goldman et al., 2023",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37184848/"
+      }
     },
     {
       "id": "C1",
