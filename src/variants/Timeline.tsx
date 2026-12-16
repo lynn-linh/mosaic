@@ -37,7 +37,7 @@ export function Timeline({ s }: { s: Survey }) {
         <LifeLine s={s} stageItems={stageItems} />
       </header>
       <main className="mx-auto grid w-full max-w-[920px] flex-1 gap-10 px-4 pt-6 pb-4 sm:px-5 lg:grid-cols-[280px_minmax(0,1fr)]">
-        <StorySoFar s={s} stageItems={stageItems} />
+        <StorySoFar s={s} />
         <div className="relative mx-auto w-full max-w-[560px] overflow-x-clip">
             <section key={s.i}
               className="rounded-[20px] border border-line bg-card p-6 sm:p-9">
@@ -135,33 +135,29 @@ function LifeLine({ s, stageItems }: { s: Survey; stageItems: Question[][] }) {
   )
 }
 
-/** Desktop side panel: the participant's own answers so far, collecting along the timeline. */
-function StorySoFar({ s, stageItems }: { s: Survey; stageItems: Question[][] }) {
+/** Desktop side panel: which life stages are done, which is current. Answers are not shown here. */
+function StorySoFar({ s }: { s: Survey }) {
   const cur = s.step.group
   return (
     <aside aria-label="Your timeline so far" className="hidden lg:block">
       <p className="font-serif text-[19px]">Your timeline so far</p>
       <ol className="mt-4 border-l-2 border-line pl-5">
         {stages.map((g, gi) => {
-          if (gi > cur) return (
-            <li key={g.id} className="relative pb-5 text-[14px] text-ink-soft/80">
-              <span aria-hidden="true" className="absolute -left-[27px] top-1 h-3 w-3 rounded-full border-2 border-line bg-paper" />
-              {g.name}
-            </li>
-          )
-          const rows = stageItems[gi].filter((q) => answered(s.answers, q.id))
+          const done = gi < cur
+          const here = gi === cur
           return (
-            <li key={g.id} className="relative pb-5">
-              <span aria-hidden="true" className={`absolute -left-[27px] top-1 h-3 w-3 rounded-full ${gi === cur ? 'bg-clay' : 'bg-sage'}`} />
-              <p className={`text-[14px] font-semibold ${gi === cur ? 'text-ink' : 'text-sage-deep'}`}>{g.name}</p>
-              <ul className="mt-1 space-y-1">
-                  {rows.map((q) => (
-                    <li key={q.id}
-                      className="text-[13px] leading-snug text-ink-soft">
-                      {q.short}: <span className="text-ink">{formatAnswer(q, s.answers[q.id])}</span>
-                    </li>
-                  ))}
-              </ul>
+            <li key={g.id} aria-current={here ? 'step' : undefined} className="relative pb-5">
+              {done ? (
+                <span aria-hidden="true" className="absolute -left-[30px] top-0 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-moss-ink text-card">
+                  <Icon name="check" size={12} />
+                </span>
+              ) : (
+                <span aria-hidden="true" className={`absolute -left-[27px] top-1 h-3 w-3 rounded-full ${here ? 'bg-clay-deep' : 'border-2 border-line bg-paper'}`} />
+              )}
+              <p className={`text-[14px] ${here ? 'font-semibold text-ink' : done ? 'font-medium text-moss-ink' : 'text-ink-soft'}`}>
+                {g.name}
+                {done && <span className="sr-only"> (done)</span>}
+              </p>
             </li>
           )
         })}
