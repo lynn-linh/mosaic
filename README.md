@@ -1,4 +1,4 @@
-# mosaic: MERQ Proxy Edition survey prototype (A/B)
+# mosaic: life history survey prototype (A/B)
 
 Two presentations of the same questionnaire, built from one codebase and one item bank (`src/data/questions.json`).
 
