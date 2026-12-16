@@ -4,7 +4,7 @@ import { buildSteps, type Variant } from './flow'
 import type { Answer, Answers } from './types'
 import { counts, newSessionId, sendUsage } from './usage'
 
-export type Screen = 'welcome' | 'info' | 'flow' | 'about'
+export type Screen = 'welcome' | 'info' | 'flow' | 'about' | 'questions'
 
 interface Saved { i: number; answers: Answers; startedAt: number | null; sessionId?: string; completed?: boolean; resumed?: boolean }
 
@@ -106,7 +106,11 @@ export function useSurvey(variant: Variant) {
     setAnswers((prev) => ({ ...prev, [id]: a }))
   }, [])
 
-  const openAbout = useCallback(() => { setAboutFrom(screen === 'about' ? 'welcome' : screen); setScreen('about') }, [screen])
+  const openAbout = useCallback(() => {
+    if (screen !== 'about' && screen !== 'questions') setAboutFrom(screen)
+    setScreen('about')
+  }, [screen])
+  const openQuestions = useCallback(() => setScreen('questions'), [])
   const closeAbout = useCallback(() => setScreen(aboutFrom), [aboutFrom])
 
   const done = useCallback(() => {
@@ -144,7 +148,7 @@ export function useSurvey(variant: Variant) {
 
   return {
     variant, steps, step, i, dir, screen, answers, saved,
-    begin, showInfo, toWelcome, resume, next, back, setAnswer, openAbout, closeAbout, done, download,
+    begin, showInfo, toWelcome, resume, next, back, setAnswer, openAbout, closeAbout, openQuestions, done, download,
   }
 }
 

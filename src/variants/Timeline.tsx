@@ -5,6 +5,7 @@ import type { Step } from '../flow'
 import type { Answers, Question } from '../types'
 import type { Survey } from '../useSurvey'
 import { About } from '../components/About'
+import { FullList } from '../components/FullList'
 import { AlmostDone } from '../components/AlmostDone'
 import { Winding } from '../components/Art'
 import { Footer } from '../components/Footer'
@@ -19,7 +20,8 @@ import { Welcome } from '../components/Welcome'
 export function Timeline({ s }: { s: Survey }) {
   const stageItems = useMemo(() => itemsByStage(s.steps), [s.steps])
 
-  if (s.screen === 'about') return <Shell s={s}><About onBack={s.closeAbout} /></Shell>
+  if (s.screen === 'about') return <Shell s={s}><About onBack={s.closeAbout} onQuestions={s.openQuestions} /></Shell>
+  if (s.screen === 'questions') return <Shell s={s}><FullList variant={s.variant} onBack={s.openAbout} /></Shell>
   if (s.screen === 'info') return <Shell s={s}><InfoSheet onContinue={s.begin} onBack={s.toWelcome} /></Shell>
   if (s.screen === 'welcome') {
     return (
@@ -74,7 +76,7 @@ function Shell({ s, children }: { s: Survey; children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       {children}
-      {s.screen !== 'about' && <Footer onAbout={s.openAbout} />}
+      {s.screen !== 'about' && s.screen !== 'questions' && <Footer onAbout={s.openAbout} />}
     </div>
   )
 }
