@@ -28,7 +28,10 @@ export function FullList({ variant, onBack }: { variant: Variant; onBack: () => 
   const setAnswer = useCallback((id: string, a: Answer) => {
     setState((s) => ({ answers: { ...s.answers, [id]: a }, startedAt: s.startedAt ?? Date.now() }))
   }, [])
-  const clear = () => setState({ answers: {}, startedAt: null })
+  // Clearing asks first, with the number of responses that will go.
+  const [confirming, setConfirming] = useState(false)
+  const responses = Object.values(answers).filter((a) => a.status !== 'skipped').length
+  const clear = () => { setState({ answers: {}, startedAt: null }); setConfirming(false) }
 
   const asked = allItems.filter((q) => isAsked(q, answers))
   const done = asked.filter((q) => answered(answers[q.id])).length
@@ -65,11 +68,24 @@ export function FullList({ variant, onBack }: { variant: Variant; onBack: () => 
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 press text-[15px] font-medium text-paper disabled:opacity-30">
             <Icon name="download" size={18} /> Download my answers
           </button>
-          <button type="button" disabled={!Object.keys(answers).length} onClick={clear}
+          <button type="button" disabled={!responses || confirming} onClick={() => setConfirming(true)}
             className="min-h-[44px] rounded-full border border-line bg-card press px-5 text-[15px] hover:border-ink disabled:opacity-30">
-            Clear my answers
+            Clear all
           </button>
         </div>
+        {confirming && (
+          <div role="alertdialog" aria-labelledby="clear-q" className="mt-4 rounded-[12px] border border-clay-deep bg-clay-tint px-4 py-4">
+            <p id="clear-q" className="text-[16px] leading-relaxed">
+              This will clear all {responses} {responses === 1 ? 'response' : 'responses'}. Are you sure you want to proceed?
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <button type="button" onClick={clear}
+                className="min-h-[44px] rounded-full bg-clay-deep px-5 press text-[15px] font-medium text-card">Yes, clear all</button>
+              <button type="button" onClick={() => setConfirming(false)} autoFocus
+                className="min-h-[44px] rounded-full border border-line bg-card press px-5 text-[15px] hover:border-ink">Cancel</button>
+            </div>
+          </div>
+        )}
       </section>
 
       <button type="button" onClick={onBack} className="mt-8 inline-flex min-h-[44px] items-center gap-1 text-[15px] text-ink-soft hover:text-ink">

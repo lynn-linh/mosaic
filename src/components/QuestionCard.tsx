@@ -1,5 +1,5 @@
 import { useIsPresent } from 'framer-motion'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import type { Answer, Answers, Question } from '../types'
 import { followUps as allFollowUps, isAsked } from '../data'
 import { FOLLOWUPS_INLINE } from '../config'
@@ -51,7 +51,6 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
     goNext()
   }, [goNext, setAnswer])
 
-  const [whyOpen, setWhyOpen] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const latest = useRef(answer)
   latest.current = answer
@@ -122,33 +121,6 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
       {q.help && <p className="-mt-2 text-[16px] leading-relaxed text-ink-soft">{q.help}</p>}
       {q.illustration === 'greenMap' && <GreenMap className="h-auto w-full max-w-[320px] self-center" />}
 
-      {q.why && <div>
-        <button type="button" onClick={() => setWhyOpen((o) => !o)} aria-expanded={whyOpen} aria-controls={`${q.id}-why`}
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-medium text-sage-deep hover:text-ink">
-          Why we ask
-          <span className={`inline-flex ${whyOpen ? 'rotate-180' : ''}`}><Icon name="chevron" size={16} /></span>
-        </button>
-          {whyOpen && (
-            <p id={`${q.id}-why`} className="text-[15px] leading-relaxed text-ink-soft">
-              <span className="block border-l-2 border-moss-ink pl-3">
-                {q.why}
-                {q.sources?.length ? (
-                  <span className="mt-1 block text-[13px]">
-                    {q.sources.length > 1 ? 'Sources' : 'Source'}:{' '}
-                    {q.sources.map((s, n) => (
-                      <span key={s.url}>
-                        {n > 0 && '; '}
-                        <a href={s.url} target="_blank" rel="noreferrer" className="text-sage-deep underline underline-offset-2 hover:text-ink">
-                          {s.label}
-                        </a>
-                      </span>
-                    ))}
-                  </span>
-                ) : null}
-              </span>
-            </p>
-          )}
-      </div>}
 
       <div className="flex flex-col gap-2">
         <Control q={q} answer={answer} commit={commit} />

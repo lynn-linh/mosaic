@@ -79,7 +79,7 @@ It should feel like a thoughtful personality quiz: light, curious and respectful
 1. **One question per card.** Big type, one decision at a time. Selecting an answer only selects it; the participant confirms with Next. Nothing advances on its own.
 2. **Ask about a life, not a body type.** Phrase items as stories about places, jobs and habits ("Where did you grow up?"), never as classification ("What are you?").
 3. **Every question can be skipped.** Each card has a visible "Skip" and a "Prefer not to say." Neither is ever penalized.
-4. **Small delights.** A short "why we ask" line on each card, soft transitions, a progress bar shaped like a path or a growing plant, and a confetti-free celebration at the end (calm, not childish).
+4. **Small delights.** A short line of context on each section intro card, soft transitions, a progress bar shaped like a path or a growing plant, and a confetti-free celebration at the end (calm, not childish).
 5. **No body diagram.** There's no avatar or silhouette anywhere. Instead keep warm nature graphics to convey peaceful and environmental incentive. This is deliberate and links to the Lotus Guardian finding: any default body gets gendered.
 6. **The end is a mirror.** The last screen shows what the participant shared, as they answered it, and nothing more. No tags, counts or commentary about sex or race.
 7. **Calm, not clinical.** Warm neutrals, no hospital blue, no red warnings, and no risk language.
@@ -134,7 +134,7 @@ The bank has 23 items in four modules, a short optional close and two optional q
 | G1                                                                        | How would you describe your gender?                                                                            | Single plus free text: woman, man, nonbinary, other (free text), not sure, prefer not to answer                                                                                   | Used only to broadly group the analysis, but not for validating gendered assumptions                       | (category)         |
 | G2                                                                        | What sex were you assigned at birth?                                                                           | Single: female, male, intersex, prefer not to answer                                                                                                                              | Optional response, can test whether there are sex differences related to PD risk                           | (category)         |
 
-"Why we ask" lines frame exposures in terms of brain and movement health generally, not Parkinson's alone, and each cites what its PubMed source actually shows.
+"Why we ask" lines were removed from the question cards (December 2026): per-question reasons read as noise and some sounded causal. The broad context now lives only in the section intro lines. The drafted lines and their PubMed sources stay in the question bank for the record, not shown to participants.
 
 ### Follow-up questions (branching)
 
@@ -168,7 +168,7 @@ The flow is a straight line through seven screens. The only branches are Skip, B
 1. **Welcome.** Title: "A questionnaire about your life." One sentence of framing, an estimated time (about 6 minutes), a note that answers stay on this device, and two buttons: "Begin" and "Start later" (jumps to screen 7).
 2. **Warm-up.** Birth decade on a horizontal chip row. This teaches the card pattern with an easy question.
 3. **Module intro cards (x4).** Before each module there's one breather card with a module name, an icon and a one-line reason ("Places hold exposures we never chose"). They wait for the participant to press Continue.
-4. **Question cards (23).** Follow-ups branch below their question on the same card (up to 28 in total, including 9 age-at-diagnosis cards). One question, its answer control, a collapsible "Why we ask" line, Skip and Back. Progress shows as a path with four stops, one per module.
+4. **Question cards (23).** Follow-ups branch below their question on the same card (up to 28 in total, including 9 age-at-diagnosis cards). One question, its answer control, Skip and Back. Progress shows as a path with four stops, one per module.
 5. **Almost done.** "A couple of last, optional questions…" Here the F1 and F2 optional items sit as a pair.
 6. **Your answers.** The heading reads: "Thank you. Here's what you shared." Below it are the participant's answers grouped by module, shown exactly as given, including "Prefer not to say." No tags, counts or commentary. Buttons: Done and Download my answers.
 7. **About this project.** Optional, reached from the welcome and end screens: a short, plain-language note about the project with a link to the paper. It doesn't show the tags or the crosswalk, which live in the paper.
@@ -178,7 +178,7 @@ The flow is a straight line through seven screens. The only branches are Skip, B
 | Welcome | Hero text, privacy note, 2 buttons | Begin, or open About |
 | Warm-up | Chip row | Pick, then Next |
 | Module intro | Icon, title, one line | Continue (or Back) |
-| Question card | Prompt, control, "why we ask", Skip, Back, progress path | Answer, Skip or Back |
+| Question card | Prompt, control, Skip, Back, progress path | Answer, Skip or Back |
 | Almost done | Two optional items | Continue |
 | Your answers | Answers grouped by module, as given | "Done or Download my answers" |
 | About | Short note, link to the paper | Back |

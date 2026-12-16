@@ -15,11 +15,11 @@ export interface Question {
   icon?: string
   placeholder?: string
   help?: string
-  /** Citations shown under "Why we ask". */
+  /** Citations for the "why" line. Kept for the record; not shown since Dec 2026. */
   sources?: { label: string; url: string }[]
   illustration?: string
   fields?: { id: string; label: string }[]
-  /** "Why we ask" text; leave empty to hide the toggle. */
+  /** "Why we ask" text. Kept for the record; not shown to participants since Dec 2026 (the section intros carry the context). */
   why: string
   tags: string[]
   standsInFor: string
