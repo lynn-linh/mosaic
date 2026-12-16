@@ -847,36 +847,36 @@
       "optional": true,
       "options": [
         {
-          "value": "pd",
-          "label": "Parkinson's disease (PD)"
-        },
-        {
-          "value": "rbd",
-          "label": "REM sleep behavior disorder (RBD)"
-        },
-        {
-          "value": "dlb",
-          "label": "Dementia with Lewy bodies (DLB)"
-        },
-        {
-          "value": "msa",
-          "label": "Multiple system atrophy (MSA)"
-        },
-        {
-          "value": "psp",
-          "label": "Progressive supranuclear palsy (PSP)"
+          "value": "ad",
+          "label": "Alzheimer's disease"
         },
         {
           "value": "cbs",
           "label": "Corticobasal syndrome (CBS) or degeneration (CBD)"
         },
         {
+          "value": "dlb",
+          "label": "Dementia with Lewy bodies (DLB)"
+        },
+        {
           "value": "et",
           "label": "Essential tremor"
         },
         {
-          "value": "ad",
-          "label": "Alzheimer's disease"
+          "value": "msa",
+          "label": "Multiple system atrophy (MSA)"
+        },
+        {
+          "value": "pd",
+          "label": "Parkinson's disease (PD)"
+        },
+        {
+          "value": "psp",
+          "label": "Progressive supranuclear palsy (PSP)"
+        },
+        {
+          "value": "rbd",
+          "label": "REM sleep behavior disorder (RBD)"
         },
         {
           "value": "other",
@@ -911,36 +911,36 @@
       "optional": true,
       "options": [
         {
-          "value": "pd",
-          "label": "Parkinson's disease (PD)"
-        },
-        {
-          "value": "rbd",
-          "label": "REM sleep behavior disorder (RBD)"
-        },
-        {
-          "value": "dlb",
-          "label": "Dementia with Lewy bodies (DLB)"
-        },
-        {
-          "value": "msa",
-          "label": "Multiple system atrophy (MSA)"
-        },
-        {
-          "value": "psp",
-          "label": "Progressive supranuclear palsy (PSP)"
+          "value": "ad",
+          "label": "Alzheimer's disease"
         },
         {
           "value": "cbs",
           "label": "Corticobasal syndrome (CBS) or degeneration (CBD)"
         },
         {
+          "value": "dlb",
+          "label": "Dementia with Lewy bodies (DLB)"
+        },
+        {
           "value": "et",
           "label": "Essential tremor"
         },
         {
-          "value": "ad",
-          "label": "Alzheimer's disease"
+          "value": "msa",
+          "label": "Multiple system atrophy (MSA)"
+        },
+        {
+          "value": "pd",
+          "label": "Parkinson's disease (PD)"
+        },
+        {
+          "value": "psp",
+          "label": "Progressive supranuclear palsy (PSP)"
+        },
+        {
+          "value": "rbd",
+          "label": "REM sleep behavior disorder (RBD)"
         },
         {
           "value": "other",

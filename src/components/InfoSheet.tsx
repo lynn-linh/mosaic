@@ -24,7 +24,7 @@ export function InfoSheet({ onContinue, onBack }: { onContinue: () => void; onBa
           <a href={`mailto:${info.contact.email}`} className="font-medium text-sage-deep underline underline-offset-4">{info.contact.email}</a>.
         </p>
         <p className="mt-4 text-[16px] font-semibold">{info.closing}</p>
-        <button type="button" onClick={onContinue} autoFocus
+        <button type="button" onClick={onContinue}
           className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-1 rounded-full bg-ink px-8 press text-[17px] font-medium text-paper  sm:w-auto">
           {info.continueLabel} <Icon name="next" size={18} />
         </button>

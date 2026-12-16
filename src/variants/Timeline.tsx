@@ -40,7 +40,7 @@ export function Timeline({ s }: { s: Survey }) {
       </header>
       <main className="mx-auto grid w-full max-w-[920px] flex-1 gap-10 px-4 pt-6 pb-4 sm:px-5 lg:grid-cols-[280px_minmax(0,1fr)]">
         <StorySoFar s={s} />
-        <div className="relative mx-auto w-full max-w-[560px] overflow-x-clip">
+        <div className="relative mx-auto w-full max-w-[566px] overflow-x-clip pr-1.5 pb-1.5">{/* padding leaves room for the card's 4px offset shadow inside the clip */}
             <section key={s.i}
               className="rounded-[20px] border border-line bg-card shadow-hard p-6 sm:p-9">
               {step.kind === 'intro' && (

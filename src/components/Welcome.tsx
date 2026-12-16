@@ -42,7 +42,7 @@ export function Welcome({ s, art, blurb = INTRO }: { s: Survey; art: React.React
       <h1 className="mt-6 font-serif text-[38px] leading-[1.08] font-medium tracking-tight sm:text-[50px]">A questionnaire about your life.</h1>
       <p className="mt-4 text-[17px] leading-relaxed text-ink-soft sm:text-[18px]">{blurb}</p>
       <p className="mt-4 text-[15px] leading-relaxed text-ink-soft italic sm:text-[16px]">
-        This is not a validated questionnaire. Your answers will not be used for any publication or capital gain.
+        This is not a validated questionnaire. Your answers will not be used in analysis or commercial use.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <button type="button" onClick={s.showInfo} autoFocus
