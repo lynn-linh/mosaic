@@ -32,15 +32,28 @@ export function Deck({ className = '' }: { className?: string }) {
   )
 }
 
+const WIND = 'M20 140 C90 120 80 90 160 96 S260 70 300 64 S360 40 380 30' // about 383 units long
+
 export function Winding({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 150" className={className} aria-hidden="true" focusable="false">
       <path d="M0 110 C70 70 140 80 200 100 S320 120 400 80 V150 H0Z" fill="#C9D4C3" />
-      <path d="M20 140 C90 120 80 90 160 96 S260 70 300 64 S360 40 380 30" fill="none" stroke="#C97B5A" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" />
+      <path d={WIND} fill="none" stroke="#C97B5A" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" />
+      {/* a band of light that travels along the path, brightening the dashes it passes */}
+      <mask id="wind-light" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="150">
+        <path d={WIND} className="wind-sweep" fill="none" stroke="#fff" strokeWidth="14" strokeLinecap="round" />
+      </mask>
+      <g mask="url(#wind-light)">
+        <path d={WIND} fill="none" stroke="#F2994A" strokeOpacity="0.35" strokeWidth="8" strokeDasharray="2 9" strokeLinecap="round" />
+        <path d={WIND} fill="none" stroke="#F7A35C" strokeWidth="3.5" strokeDasharray="2 9" strokeLinecap="round" />
+      </g>
       {[[20, 140], [160, 96], [300, 64], [380, 30]].map(([x, y], i) => (
         <circle key={i} cx={x} cy={y} r={i === 3 ? 7 : 5} fill={i === 3 ? '#E9C9A8' : '#6E8B74'} stroke="#FFFDF9" strokeWidth="2" />
       ))}
       <g className="sway"><path d="M240 112 V92" stroke="#4A6650" strokeWidth="2" /><path d="M240 100 C232 94 230 86 232 80 C238 84 240 92 240 100" fill="#6E8B74" /></g>
+      {/* orange stop where the path crosses the sprout */}
+      <circle cx="240" cy="86.4" r="9" fill="#C97B5A" fillOpacity="0.3" className="pulse-soft" />
+      <circle cx="240" cy="86.4" r="5" fill="#C97B5A" />
     </svg>
   )
 }

@@ -37,6 +37,10 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 .pulse-soft { animation: pulse-soft 2.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 @keyframes sway { 0%, 100% { transform: rotate(-2deg) } 50% { transform: rotate(2deg) } }
 .sway { animation: sway 6s ease-in-out infinite; transform-origin: bottom center; transform-box: fill-box; }
+/* Welcome path (Version B): a 70-unit band of light runs along the ~383-unit path, then rests. */
+.wind-sweep { stroke-dasharray: 70 500; stroke-dashoffset: 70; animation: wind-sweep 4.2s ease-in-out infinite; }
+@keyframes wind-sweep { 0% { stroke-dashoffset: 70 } 70%, 100% { stroke-dashoffset: -390 } }
 @media (prefers-reduced-motion: reduce) {
   .pulse-soft, .sway { animation: none; }
+  .wind-sweep { animation: none; stroke-dasharray: none; stroke-opacity: 0; }
 }
