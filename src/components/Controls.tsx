@@ -17,7 +17,7 @@ export function Choice({ selected, onClick, children, role = 'radio', className 
     <button
       type="button" role={role} aria-checked={selected} onClick={onClick}
       className={`group flex min-h-[48px] w-full items-center gap-3 rounded-2xl border px-4 py-2.5 text-left text-[16px] leading-snug transition-colors sm:text-[17px] ${
-        selected ? 'border-clay bg-clay-tint text-ink' : 'border-line bg-card text-ink hover:border-clay/70 hover:bg-[#FBF6F0]'
+        selected ? 'border-clay-deep bg-clay-tint text-ink' : 'border-line bg-card text-ink hover:border-clay-deep hover:bg-[#FBF6F0]'
       } ${className}`}
     >
       <span className="flex-1">{children}</span>
@@ -49,7 +49,7 @@ export function ChipsControl({ q, answer, commit }: ControlProps) {
         return (
           <button key={o.value} type="button" role="radio" aria-checked={sel}
             onClick={() => commit({ status: 'answered', value: o.value }, true)}
-            className={`min-h-[48px] rounded-full border px-5 font-serif text-[18px] transition-colors ${sel ? 'border-clay bg-clay-tint' : 'border-line bg-card hover:border-clay/70'}`}>
+            className={`min-h-[48px] rounded-full border px-5 font-serif text-[18px] transition-colors ${sel ? 'border-clay-deep bg-clay-tint' : 'border-line bg-card hover:border-clay-deep'}`}>
             {o.label}
           </button>
         )
@@ -80,7 +80,7 @@ export function MultiControl({ q, answer, commit }: ControlProps) {
           {o.other && sel.includes(o.value) && (
             <input value={other} placeholder="Please specify (optional)" aria-label={`${o.label}: please specify`}
               onChange={(e) => commit({ status: 'answered', value: sel, other: e.target.value }, false)}
-              className="min-h-[48px] rounded-2xl border border-line bg-card px-4 text-[16px] outline-none focus:border-clay" />
+              className="min-h-[48px] rounded-2xl border border-line bg-card px-4 text-[16px] outline-none focus:border-clay-deep" />
           )}
         </div>
       ))}
@@ -103,7 +103,7 @@ export function Slider5Control({ q, answer, commit }: ControlProps) {
                 onClick={() => commit({ status: 'answered', value: String(n) }, false)}
                 className="flex min-h-[44px] flex-col items-center gap-2 rounded-xl py-1">
                 <span aria-hidden="true"
-                  className={`h-[22px] w-[22px] rounded-full border-2 ${sel ? 'border-sage-deep bg-sage-deep' : 'border-[#B9AF9F] bg-card'}`} />
+                  className={`h-[22px] w-[22px] rounded-full border-2 ${sel ? 'border-sage-deep bg-sage-deep' : 'border-line bg-card'}`} />
                 <span className={`text-center text-[13px] leading-tight sm:text-[14px] ${sel ? 'font-semibold text-ink' : 'text-ink-soft'}`}>{label}</span>
               </button>
             )
@@ -124,12 +124,12 @@ export function StepperControl({ q, answer, commit }: ControlProps) {
     <div className="flex flex-col items-center gap-4">
       <div className="flex items-center gap-4">
         <button type="button" onClick={() => set(idx <= 0 ? 0 : idx - 1)} aria-label="Fewer"
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-card hover:border-clay/70"><Icon name="minus" /></button>
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-card hover:border-clay-deep"><Icon name="minus" /></button>
         <div aria-live="polite" className="min-w-[110px] text-center">
           <span className="font-serif text-[40px] leading-none">{idx < 0 ? '–' : steps[idx]}</span>
         </div>
         <button type="button" onClick={() => set(idx < 0 ? 1 : idx + 1)} aria-label="More"
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-card hover:border-clay/70"><Icon name="plus" /></button>
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-card hover:border-clay-deep"><Icon name="plus" /></button>
       </div>
       <div className="flex flex-wrap justify-center gap-1.5" aria-hidden="true">
         {Array.from({ length: max }, (_, k) => {

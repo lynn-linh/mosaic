@@ -116,7 +116,7 @@ function LifeLine({ s, stageItems }: { s: Survey; stageItems: Question[][] }) {
           )
         }) })}
         {stages.map((g, gi) => (
-          <span key={g.id} aria-hidden="true" className="absolute top-1/2 h-3 w-[2px] -translate-y-1/2 bg-[#CFC4B4]" style={{ left: `${(gi / n) * 100}%` }} />
+          <span key={g.id} aria-hidden="true" className="absolute top-1/2 h-3 w-[2px] -translate-y-1/2 bg-line" style={{ left: `${(gi / n) * 100}%` }} />
         ))}
         <span aria-hidden="true" className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2" style={{ left: `${pos * 100}%` }}>
           <span className="pulse-soft absolute inset-[-4px] rounded-full bg-clay/30" />
@@ -182,7 +182,7 @@ function TimelineSummary({ s, stageItems }: { s: Survey; stageItems: Question[][
   return (
     <main className="mx-auto flex w-full max-w-[600px] flex-1 flex-col gap-8 px-5 py-8">
       <SummaryHeader />
-      <ol className="relative ml-3 border-l-2 border-sage/60 pl-7">
+      <ol className="relative ml-3 border-l-2 border-moss-ink pl-7">
         {nodes.map((g) => {
           // birth decade is already in the node title, so only list it again in the full view
           const rows = g.id === 'start' && born?.status === 'answered' && !showAll ? [] : visible(g.items, s.answers, showAll)

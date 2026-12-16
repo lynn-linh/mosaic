@@ -17,7 +17,7 @@ function Pill({ selected, onClick, role, children }: {
   return (
     <button type="button" role={role} aria-checked={selected} onClick={onClick}
       className={`min-h-[44px] rounded-full border px-4 text-[15px] transition-colors ${
-        selected ? 'border-clay bg-clay-tint font-medium text-ink' : 'border-line bg-card text-ink hover:border-clay/70'}`}>
+        selected ? 'border-clay-deep bg-clay-tint font-medium text-ink' : 'border-line bg-card text-ink hover:border-clay-deep'}`}>
       {children}
     </button>
   )
@@ -40,7 +40,7 @@ export function FollowUps({ parent, items, answers, setAnswer }: {
   return (
     <section aria-label="Follow-up questions" className="relative -mt-1">
       {/* the trunk of the branch, dropping from the answers above */}
-      <div aria-hidden="true" className="absolute top-0 bottom-8 left-[11px] w-[2px] rounded-full bg-sage/60" />
+      <div aria-hidden="true" className="absolute top-0 bottom-8 left-[11px] w-[2px] rounded-full bg-moss-ink" />
       <p className="relative pl-8 pt-2 text-[14px] font-medium text-sage-deep">{lead}</p>
       <div className="mt-3 flex flex-col gap-3">
         {items.map((f) => {
@@ -51,8 +51,8 @@ export function FollowUps({ parent, items, answers, setAnswer }: {
           return (
             <div key={f.id} className="relative pl-8">
               {/* elbow from the trunk into this card */}
-              <span aria-hidden="true" className="absolute left-[11px] top-7 h-[2px] w-[21px] bg-sage/60" />
-              <span aria-hidden="true" className="absolute left-[6px] top-[23px] h-3 w-3 rounded-full border-2 border-card bg-sage" />
+              <span aria-hidden="true" className="absolute left-[11px] top-7 h-[2px] w-[21px] bg-moss-ink" />
+              <span aria-hidden="true" className="absolute left-[6px] top-[23px] h-3 w-3 rounded-full border-2 border-card bg-moss-ink" />
               <fieldset className="rounded-[16px] border border-line bg-paper/60 px-4 py-4 sm:px-5">
                 {trigger && <p className="mb-1 text-[12px] font-medium uppercase tracking-[0.1em] text-sage-deep">{trigger}</p>}
                 <legend className="sr-only">{f.prompt}</legend>

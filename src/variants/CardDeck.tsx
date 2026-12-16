@@ -95,7 +95,7 @@ function ProgressPath({ current }: { current: number }) {
               <span className="relative flex h-9 w-9 items-center justify-center">
                 {here && <span aria-hidden="true" className="pulse-soft absolute inset-1 rounded-full bg-clay/30" />}
                 <span className={`relative flex h-9 w-9 items-center justify-center rounded-full border-2 transition-colors ${
-                  done ? 'border-sage bg-sage text-card' : here ? 'border-clay bg-card text-clay-deep' : 'border-line bg-paper text-ink-soft'}`}>
+                  done ? 'border-sage bg-sage text-card' : here ? 'border-clay-deep bg-card text-clay-deep' : 'border-line bg-paper text-ink-soft'}`}>
                   <Icon name={done ? 'check' : m.icon} size={18} strokeWidth={done ? 2.4 : 1.7} />
                 </span>
               </span>

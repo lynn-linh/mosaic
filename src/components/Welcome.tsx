@@ -49,7 +49,7 @@ export function Welcome({ s, art, blurb = INTRO }: { s: Survey; art: React.React
           className="min-h-[52px] rounded-full bg-ink px-8 text-[17px] font-medium text-paper hover:bg-[#35322D]">Begin</button>
         {s.saved && s.saved.i > 0 && (
           <button type="button" onClick={s.resume}
-            className="min-h-[52px] rounded-full border border-ink/25 px-6 text-[16px] hover:border-ink">Pick up where you left off</button>
+            className="min-h-[52px] rounded-full border border-line px-6 text-[16px] hover:border-ink">Pick up where you left off</button>
         )}
         <button type="button" onClick={s.openAbout}
           className="min-h-[52px] rounded-full px-4 text-[16px] text-ink-soft underline underline-offset-4 hover:text-ink">Learn more</button>

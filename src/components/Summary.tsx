@@ -45,7 +45,7 @@ export function SummaryActions({ answers, showAll, setShowAll, onDone, onDownloa
       </button>
       <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
         <button type="button" onClick={onDownload}
-          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-ink/25 px-6 text-[16px] hover:border-ink">
+          className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-line px-6 text-[16px] hover:border-ink">
           <Icon name="download" size={20} /> Download my answers
         </button>
         <button type="button" onClick={onDone} className="min-h-[52px] rounded-full bg-ink px-8 text-[16px] font-medium text-paper">Done</button>

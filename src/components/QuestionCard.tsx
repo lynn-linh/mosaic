@@ -130,7 +130,7 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
         </button>
           {whyOpen && (
             <p id={`${q.id}-why`} className="text-[15px] leading-relaxed text-ink-soft">
-              <span className="block border-l-2 border-sage pl-3">
+              <span className="block border-l-2 border-moss-ink pl-3">
                 {q.why}
                 {q.sources?.length ? (
                   <span className="mt-1 block text-[13px]">
@@ -154,7 +154,7 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
         <Control q={q} answer={answer} commit={commit} />
         {q.type === 'chips' ? (
           <button type="button" role="radio" aria-checked={answer?.status === 'declined'} onClick={decline}
-            className={`min-h-[48px] self-start rounded-full border px-5 text-[16px] transition-colors ${answer?.status === 'declined' ? 'border-clay bg-clay-tint' : 'border-line bg-card hover:border-clay/70'}`}>
+            className={`min-h-[48px] self-start rounded-full border px-5 text-[16px] transition-colors ${answer?.status === 'declined' ? 'border-clay-deep bg-clay-tint' : 'border-line bg-card hover:border-clay-deep'}`}>
             Prefer not to say
           </button>
         ) : (
