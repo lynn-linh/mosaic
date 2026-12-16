@@ -10,49 +10,51 @@ const APPROACH: [Pt, Pt, Pt, Pt] = [[18, 22], [40, 40], [92, 52], LEFT_TIP]
 const ARC: [Pt, Pt, Pt, Pt] = [LEFT_TIP, [130, 6], [270, 4], RIGHT_TIP]
 const ARC_D = `M${ARC[0]} C${ARC[1]} ${ARC[2]} ${ARC[3]}`
 
-/** Points along a cubic curve, evenly spaced by distance so the orb moves at a steady pace. */
-function evenPoints(c: [Pt, Pt, Pt, Pt], n: number): Pt[] {
+/** A function giving the point a fraction `p` of the way along a cubic curve, by distance. */
+function along(c: [Pt, Pt, Pt, Pt]): (p: number) => Pt {
   const at = (t: number): Pt => {
     const u = 1 - t
     return [0, 1].map((i) => u * u * u * c[0][i] + 3 * u * u * t * c[1][i] + 3 * u * t * t * c[2][i] + t * t * t * c[3][i]) as Pt
   }
-  const fine = Array.from({ length: 401 }, (_, k) => at(k / 400))
+  const fine = Array.from({ length: 601 }, (_, k) => at(k / 600))
   const len = [0]
   for (let k = 1; k < fine.length; k++) len.push(len[k - 1] + Math.hypot(fine[k][0] - fine[k - 1][0], fine[k][1] - fine[k - 1][1]))
   const total = len[len.length - 1]
-  return Array.from({ length: n + 1 }, (_, i) => fine[Math.max(0, len.findIndex((l) => l >= (total * i) / n))])
+  return (p) => fine[Math.max(0, len.findIndex((l) => l >= total * Math.min(Math.max(p, 0), 1) - 1e-9))]
 }
+const easeOut = (u: number) => 1 - (1 - u) ** 3
+const easeInOut = (u: number) => (u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2)
 
-// One 5.2-second timeline, as fractions: drift in, rest on the left sprout, arc across, land on the right.
-const DUR = 5.2
-const T_LAND_L = 0.3, T_LEAVE_L = 0.4, T_LAND_R = 0.86
-const approachPts = evenPoints(APPROACH, 10)
-const arcPts = evenPoints(ARC, 24)
-const orbPts = [...approachPts, ...arcPts, RIGHT_TIP]
-const orbTimes = [
-  ...approachPts.map((_, i) => (T_LAND_L * i) / 10),
-  ...arcPts.map((_, i) => T_LEAVE_L + ((T_LAND_R - T_LEAVE_L) * i) / 24),
-  1,
-]
-// The trail: a piece of the arc up to 30% long that follows the orb, then shrinks into it.
+// One timeline, as fractions of DUR: drift in and settle on the left sprout, rest, arc across, settle on the right.
+const DUR = 5.6
+const T_LAND_L = 0.32, T_LEAVE_L = 0.46, T_LAND_R = 0.9
+const EPS = 0.001
+const N_IN = 30, N_ARC = 48
+const approachAt = along(APPROACH)
+const arcAt = along(ARC)
+const inFrames = Array.from({ length: N_IN + 1 }, (_, i) => i / N_IN)
+const arcFrames = Array.from({ length: N_ARC + 1 }, (_, i) => i / N_ARC)
+const orbPts = [...inFrames.map((u) => approachAt(easeOut(u))), ...arcFrames.map((u) => arcAt(easeInOut(u))), RIGHT_TIP]
+const orbTimes = [...inFrames.map((u) => T_LAND_L * u), ...arcFrames.map((u) => T_LEAVE_L + (T_LAND_R - T_LEAVE_L) * u), 1]
+// While it rests, the orb hands over to its imprint (they look the same), so nothing moves.
+const orbOpacity = { values: [0, 1, 1, 0, 0, 1, 1, 0, 0], times: [0, 0.08, T_LAND_L - EPS, T_LAND_L, T_LEAVE_L - EPS, T_LEAVE_L, T_LAND_R - EPS, T_LAND_R, 1] }
+// The trail: a piece of the arc up to 30% long behind the orb, which shrinks into it after landing.
 const TRAIL = 0.3
-const trailSteps = Array.from({ length: 13 }, (_, i) => i / 12)
-const trailTimes = [0, T_LEAVE_L, ...trailSteps.slice(1).map((p) => T_LEAVE_L + (T_LAND_R - T_LEAVE_L) * p), 0.95, 1]
-const trailLen = [0, 0, ...trailSteps.slice(1).map((p) => Math.min(p, TRAIL)), 0, 0]
-const trailOff = [0, 0, ...trailSteps.slice(1).map((p) => p - Math.min(p, TRAIL)), 1, 1]
-const trailOpacity = trailTimes.map((t) => (t > T_LEAVE_L && t < 0.95 ? 1 : 0))
+const arcP = arcFrames.map((u) => easeInOut(u))
+const trailTimes = [0, ...arcFrames.map((u) => T_LEAVE_L + (T_LAND_R - T_LEAVE_L) * u), 0.97, 1]
+const trailLen = [0, ...arcP.map((p) => Math.min(p, TRAIL)), 0, 0]
+const trailOff = [0, ...arcP.map((p) => p - Math.min(p, TRAIL)), 1, 1]
+const trailOpacity = [0, ...arcFrames.map(() => 1), 0, 0]
 
 /** The orb's imprint: an orange dot with a soft clay halo, like the stop on Version B's welcome path.
- *  It appears when the orb lands at `at` (a timeline fraction). */
+ *  It appears the moment the orb lands at `at` (a timeline fraction), and stays. */
 function OrbImprint({ x, y, at, still }: { x: number; y: number; at: number; still: boolean }) {
-  const halo = <circle cx={x} cy={y} r="9" fill="#C97B5A" fillOpacity="0.3" className="pulse-soft" />
-  const centre = <circle cx={x} cy={y} r="5" fill="#C97B5A" />
-  if (still) return <g>{halo}{centre}</g>
+  const dot = <><circle cx={x} cy={y} r="9" fill="#C97B5A" fillOpacity="0.3" /><circle cx={x} cy={y} r="5" fill="#C97B5A" /></>
+  if (still) return <g>{dot}</g>
   return (
-    <motion.g style={{ transformOrigin: `${x}px ${y}px`, transformBox: 'view-box' }}
-      initial={{ scale: 0, opacity: 0 }} animate={{ scale: [0, 0, 1.15, 1], opacity: [0, 0, 1, 1] }}
-      transition={{ duration: DUR, times: [0, at, Math.min(at + 0.07, 1), Math.min(at + 0.11, 1)], ease: 'easeOut' }}>
-      {halo}{centre}
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }}
+      transition={{ duration: DUR, times: [0, at - EPS, at, 1], ease: 'linear' }}>
+      {dot}
     </motion.g>
   )
 }
@@ -73,16 +75,17 @@ export function Hills({ className = '' }: { className?: string }) {
       <g className="sway" fill="none" stroke="#4A6650" strokeWidth="2" strokeLinecap="round">
         <path d="M70 128 V100" /><path d="M70 110 C60 104 56 96 58 88 C66 92 70 100 70 110" fill="#6E8B74" stroke="none" />
         <path d="M70 104 C78 98 84 92 84 84 C76 86 70 94 70 104" fill="#87A28B" stroke="none" />
-        <OrbImprint x={LEFT_TIP[0]} y={LEFT_TIP[1]} at={T_LAND_L} still={still} />
       </g>
       <g className="sway" style={{ animationDelay: '-2s' }}>
         <path d="M340 132 V112" stroke="#4A6650" strokeWidth="2" strokeLinecap="round" />
         <path d="M340 118 C332 112 330 104 332 98 C338 102 340 110 340 118" fill="#6E8B74" />
-        <OrbImprint x={RIGHT_TIP[0]} y={RIGHT_TIP[1]} at={T_LAND_R} still={still} />
       </g>
+      {/* imprints sit outside the swaying groups so a resting orb never drifts */}
+      <OrbImprint x={LEFT_TIP[0]} y={LEFT_TIP[1]} at={T_LAND_L} still={still} />
+      <OrbImprint x={RIGHT_TIP[0]} y={RIGHT_TIP[1]} at={T_LAND_R} still={still} />
       {!still && (
         <motion.g initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: DUR, times: [0, 0.06, T_LAND_R + 0.04, 1] }}>
+          animate={{ opacity: orbOpacity.values }} transition={{ duration: DUR, times: orbOpacity.times, ease: 'linear' }}>
           <motion.circle r="9" fill="#C97B5A" fillOpacity="0.3"
             initial={{ cx: orbPts[0][0], cy: orbPts[0][1] }}
             animate={{ cx: orbPts.map((p) => p[0]), cy: orbPts.map((p) => p[1]) }}
@@ -135,7 +138,7 @@ export function Winding({ className = '' }: { className?: string }) {
       ))}
       <g className="sway"><path d="M240 112 V92" stroke="#4A6650" strokeWidth="2" /><path d="M240 100 C232 94 230 86 232 80 C238 84 240 92 240 100" fill="#6E8B74" /></g>
       {/* orange stop where the path crosses the sprout */}
-      <circle cx="240" cy="86.4" r="9" fill="#C97B5A" fillOpacity="0.3" className="pulse-soft" />
+      <circle cx="240" cy="86.4" r="9" fill="#C97B5A" fillOpacity="0.3" />
       <circle cx="240" cy="86.4" r="5" fill="#C97B5A" />
     </svg>
   )
