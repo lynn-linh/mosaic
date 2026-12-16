@@ -8,13 +8,49 @@
   body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F3EC;color:#1F1D1A;font:17px/1.5 Georgia,serif}
   main{max-width:520px;padding:24px}
   h1{font-weight:500;font-size:36px;line-height:1.1}
-  a{display:block;margin:12px 0;padding:16px 20px;border:1px solid #E2D9CC;border-radius:20px;background:#FFFDF9;color:inherit;text-decoration:none}
-  a:hover{border-color:#C97B5A} small{display:block;color:#57524A;font-family:system-ui,sans-serif;font-size:14px}
+  a{display:block;margin:12px 0;padding:16px 20px;border:1px solid #5C534C;border-radius:20px;background:#FFFDF9;color:inherit;text-decoration:none}
+  a:hover{border-color:#96502F} small{display:block;color:#57524A;font-family:system-ui,sans-serif;font-size:14px}
+  /* dot cursor, same as the app (src/components/CursorDot.tsx) */
+  #cd-dot{position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;background:#C97B5A;box-shadow:0 0 0 5px rgba(201,123,90,.3);pointer-events:none;opacity:0;transition:opacity .2s;z-index:3000}
+  #cd-trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2999}
+  html.has-dot-cursor,html.has-dot-cursor *{cursor:none!important}
 </style>
 </head>
 <body><main>
   <h1>A questionnaire about your life.</h1>
   <a href="a/">Version A: card deck <small>The questions dealt as cards, topic by topic.</small></a>
   <a href="b/">Version B: life timeline <small>The same questions, walked through from growing up to today.</small></a>
-</main></body>
+</main>
+<canvas id="cd-trail" aria-hidden="true"></canvas><div id="cd-dot" aria-hidden="true"></div>
+<script>
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var d = document.getElementById('cd-dot'), cv = document.getElementById('cd-trail'), ctx = cv.getContext('2d');
+  var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MS = 450, pts = [], raf = 0;
+  root.classList.add('has-dot-cursor');
+  function size() { var r = devicePixelRatio || 1; cv.width = innerWidth * r; cv.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+  size(); addEventListener('resize', size);
+  function draw() {
+    var now = performance.now();
+    while (pts.length && now - pts[0].t > MS) pts.shift();
+    ctx.clearRect(0, 0, innerWidth, innerHeight); ctx.lineWidth = 2; ctx.lineCap = 'round';
+    for (var i = 1; i < pts.length; i++) {
+      ctx.strokeStyle = 'rgba(201,123,90,' + (1 - (now - pts[i].t) / MS).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+    }
+    raf = pts.length > 1 ? requestAnimationFrame(draw) : 0;
+  }
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    d.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0) translate(-50%,-50%)'; d.style.opacity = '1';
+    if (still) return;
+    pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+    if (!raf) raf = requestAnimationFrame(draw);
+  }, { passive: true });
+  function hide() { d.style.opacity = '0'; pts = []; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  root.addEventListener('pointerleave', hide); addEventListener('blur', hide);
+})();
+</script>
+</body>
 </html>
