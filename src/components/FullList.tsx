@@ -38,14 +38,13 @@ export function FullList({ variant, onBack }: { variant: Variant; onBack: () => 
       <button type="button" onClick={onBack} autoFocus className="inline-flex min-h-[44px] items-center gap-1 text-[15px] text-ink-soft hover:text-ink">
         <Icon name="back" size={18} /> Back
       </button>
-      <h1 className="mt-4 font-serif text-[34px] leading-tight font-medium">The whole questionnaire</h1>
+      <h1 className="mt-4 font-serif text-[34px] leading-tight font-medium">Mosaic: the questionnaire</h1>
       <p className="mt-3 text-[17px] leading-relaxed">
-        Every question, in the order you'd see them, on one page. You can read through or answer here.
+        Every question on one page. Follow-up questions may appear for certain responses.
       </p>
-      <div className="mt-4 rounded-[16px] border border-moss-ink bg-sage-tint px-5 py-4 text-[16px] leading-relaxed">
+      <div className="mt-4 rounded-[16px] border border-moss-ink bg-sage-tint shadow-hard px-5 py-4 text-[16px] leading-relaxed">
         <p className="font-medium text-moss-ink">Every question is optional.</p>
-        <p className="mt-1">Answer as many or as few as you like, in any order. Leaving one blank is fine. Follow-up questions only apply to some answers, and they're optional too.</p>
-        <p className="mt-1 text-[15px] text-ink-soft">Answers on this page stay in this browser and are never sent anywhere.</p>
+        <p className="mt-1">Nothing on this page is recorded.</p>
       </div>
 
       {sections.map((sec) => (
@@ -58,16 +57,16 @@ export function FullList({ variant, onBack }: { variant: Variant; onBack: () => 
         </section>
       ))}
 
-      <section aria-label="Your answers" className="mt-10 rounded-[16px] border border-line bg-card px-5 py-5">
+      <section aria-label="Your answers" className="mt-10 rounded-[16px] border border-line bg-card shadow-hard px-5 py-5">
         <p className="text-[16px]">You've answered {done} of the {asked.length} questions that apply to you.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button type="button" disabled={!done}
             onClick={() => downloadAnswers(answers, { version: 'One-page list', startedAt: state.startedAt, finishedAt: Date.now(), filename: 'my-answers-one-page.json' })}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-medium text-paper disabled:opacity-30">
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 press text-[15px] font-medium text-paper disabled:opacity-30">
             <Icon name="download" size={18} /> Download my answers
           </button>
           <button type="button" disabled={!Object.keys(answers).length} onClick={clear}
-            className="min-h-[44px] rounded-full border border-line px-5 text-[15px] hover:border-ink disabled:opacity-30">
+            className="min-h-[44px] rounded-full border border-line bg-card press px-5 text-[15px] hover:border-ink disabled:opacity-30">
             Clear my answers
           </button>
         </div>
@@ -85,7 +84,7 @@ const answered = (a: Answer | undefined) => !!a && a.status !== 'skipped'
 type Section = { name: string; line?: string; items: Question[] }
 
 function sectionsFor(v: Variant): Section[] {
-  const out: Section[] = [{ name: 'To start', items: [warmup] }]
+  const out: Section[] = [{ name: 'Begin', items: [warmup] }]
   let after: Section | null = null
   for (const st of buildSteps(v, true)) {
     if (st.kind === 'intro') out.push({ name: st.g.name, line: st.g.line, items: [] })
@@ -111,9 +110,9 @@ function Item({ q, answers, setAnswer }: { q: Question; answers: Answers; setAns
   const commit = useCallback((x: Answer) => setAnswer(q.id, x), [q.id, setAnswer])
   const decline = () => setAnswer(q.id, { status: 'declined' })
   return (
-    <li className="rounded-[16px] border border-line bg-card px-5 py-5">
+    <li className="rounded-[16px] border border-line bg-card shadow-hard px-5 py-5">
       <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-ink-soft">Optional</p>
-      <p id={`${q.id}-prompt`} className="mt-1 font-serif text-[19px] leading-snug">{q.prompt}</p>
+      <p id={`${q.id}-prompt`} className="mt-1 font-serif text-[19px] leading-snug">{q.prompt.replace(/^First, an easy one\.\s*/, '')}</p>
       {q.help && <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{q.help}</p>}
       <div className="mt-3 flex flex-col gap-2">
         <Control q={q} answer={a} commit={commit} />

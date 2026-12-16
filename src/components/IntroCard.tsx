@@ -33,7 +33,7 @@ export function IntroCard({ label, name, line, icon, onDone, onBack, children }:
           <Icon name="back" size={18} /> Back
         </button>
         <button ref={btn} type="button" onClick={onDone}
-          className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-5 text-[15px] font-medium text-paper">
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-5 press text-[15px] font-medium text-paper">
           Continue <Icon name="next" size={18} />
         </button>
       </div>

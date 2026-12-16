@@ -38,10 +38,10 @@ export function CardDeck({ s }: { s: Survey }) {
       <main className="mx-auto w-full max-w-[560px] flex-1 px-4 pt-6 pb-4 sm:px-5">
         <div className="relative">
           {/* the rest of the deck, peeking out behind the current card */}
-          <div aria-hidden="true" className="absolute inset-x-3 top-3 bottom-[-12px] rounded-[20px] border border-line bg-[#F1EBE1] rotate-[1.2deg]" />
-          <div aria-hidden="true" className="absolute inset-x-1.5 top-1.5 bottom-[-6px] rounded-[20px] border border-line bg-[#F8F3EB] -rotate-[0.8deg]" />
+          <div aria-hidden="true" className="absolute inset-x-3 top-3 bottom-[-12px] rounded-[20px] border border-line bg-deck rotate-[1.2deg]" />
+          <div aria-hidden="true" className="absolute inset-x-1.5 top-1.5 bottom-[-6px] rounded-[20px] border border-line bg-deck-2 -rotate-[0.8deg]" />
             <section key={s.i}
-              className="relative rounded-[20px] border border-line bg-card p-6 sm:p-9">
+              className="relative rounded-[20px] border border-line bg-card shadow-hard p-6 sm:p-9">
               {step.kind === 'intro' && (
                 <IntroCard label={`Part ${step.group + 1} of ${modules.length}`} name={step.g.name} line={step.g.line} icon={step.g.icon}
                   onDone={s.next} onBack={s.back} />
@@ -71,7 +71,7 @@ function eyebrowFor(q: Question) {
 
 function Shell({ s, children }: { s: Survey; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex flex-1 flex-col">
       {children}
       {s.screen !== 'about' && s.screen !== 'questions' && <Footer onAbout={s.openAbout} />}
     </div>
@@ -126,7 +126,7 @@ function DeckSummary({ s }: { s: Survey }) {
         const rows = visible(g.items, s.answers, showAll)
         if (!rows.length) return null
         return (
-          <section key={g.id} aria-labelledby={`sum-${g.id}`} className="rounded-[20px] border border-line bg-card px-5 py-4 sm:px-6">
+          <section key={g.id} aria-labelledby={`sum-${g.id}`} className="rounded-[20px] border border-line bg-card shadow-hard px-5 py-4 sm:px-6">
             <h2 id={`sum-${g.id}`} className="flex items-center gap-2 font-serif text-[21px] font-medium">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sage-tint text-sage-deep"><Icon name={g.icon} size={18} /></span>
               {g.name}

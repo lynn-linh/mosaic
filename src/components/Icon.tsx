@@ -10,6 +10,7 @@ const paths: Record<string, React.ReactNode> = {
   path: <><path d="M5 19.5c3-1 2.5-4.5 6-5.5s4.5-3.5 3-6.5" /><circle cx="14.5" cy="5.5" r="1.8" /><circle cx="5" cy="19.5" r="1" /></>,
   sun: <><circle cx="12" cy="12" r="3.8" /><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6" /></>,
   sprout: <><path d="M12 20v-8" /><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z" /><path d="M12 14c0-3 2.5-5 6-5 0 3-2.5 5-6 5z" /></>,
+  moon: <path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" />,
   check: <path d="m6 12.5 4 4 8-9" />,
   back: <path d="M14.5 6 8.5 12l6 6" />,
   next: <path d="m9.5 6 6 6-6 6" />,

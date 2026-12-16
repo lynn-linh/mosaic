@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import type { Variant } from './flow'
 import { useSurvey } from './useSurvey'
 import { CursorDot } from './components/CursorDot'
+import { TopBar } from './components/TopBar'
 import { CardDeck } from './variants/CardDeck'
 import { Timeline } from './variants/Timeline'
 
@@ -20,7 +21,10 @@ export default function App() {
   return (
     // reducedMotion="user": the remaining motion (end-screen sprout) respects prefers-reduced-motion
     <MotionConfig reducedMotion="user">
-      {variant === 'a' ? <CardDeck s={s} /> : <Timeline s={s} />}
+      <div className="flex min-h-screen flex-col">
+        <TopBar onHome={s.goHome} />
+        {variant === 'a' ? <CardDeck s={s} /> : <Timeline s={s} />}
+      </div>
       <CursorDot />
       {import.meta.env.DEV && !__VARIANT__ && (
         <a href={`?v=${variant === 'a' ? 'b' : 'a'}`} className="fixed right-3 bottom-3 rounded-full bg-ink px-3 py-1.5 text-[12px] text-paper opacity-60 hover:opacity-100">

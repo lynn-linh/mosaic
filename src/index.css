@@ -24,8 +24,44 @@
   --color-clay-tint: #F5E4D9;
   --color-line: #5C534C;
   --color-moss-ink: #3F7130;
+  --color-deck: #F1EBE1;
+  --color-deck-2: #F8F3EB;
+  --color-hover: #FBF6F0;
   --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Illustration colors (Art.tsx). Day values here, night values under html.dark. */
+:root {
+  --art-sun: #E9C9A8; --art-hill: #C9D4C3; --art-hill-2: #9FB39F; --art-leaf: #87A28B;
+  --art-edge: #C9BFB0; --art-trail: #D9A877; --art-ground: #F1EBE1; --art-ground-edge: #E2D9CC;
+  --art-water: #C9D8D6; --art-field: #E3D9CB; --art-plot: #B8C7B3;
+  --shadow-ink: var(--color-line);
+  color-scheme: light;
+}
+/* Night: from the design system's dark palette. Every text color keeps at least 4.5:1 on page and card. */
+html.dark {
+  color-scheme: dark;
+  --color-paper: #101D17; --color-card: #17281F; --color-ink: #F1ECDF; --color-ink-soft: #A9BBA9;
+  --color-sage: #7FA886; --color-sage-deep: #9FD18A; --color-sage-tint: #1E3428;
+  --color-clay: #EF7046; --color-clay-deep: #F59473; --color-clay-tint: #3D2A20;
+  --color-line: #8A9E8C; --color-moss-ink: #9FD18A;
+  --color-deck: #1B2F25; --color-deck-2: #1A2C22; --color-hover: #1D3127;
+  --art-sun: #E9C9A8; --art-hill: #24402F; --art-hill-2: #2F5139; --art-leaf: #5F8A66;
+  --art-edge: #3D5446; --art-trail: #D9A877; --art-ground: #1B2E24; --art-ground-edge: #2A4234;
+  --art-water: #2A4A4C; --art-field: #2C3A2F; --art-plot: #33503B;
+}
+
+/* Hard offset shadows: a solid block offset down-right, the same color as the borders.
+   Buttons sink into their shadow on hover and press flat when clicked. */
+@utility shadow-hard { box-shadow: 4px 4px 0 0 var(--shadow-ink); }
+@utility shadow-hard-sm { box-shadow: 3px 3px 0 0 var(--shadow-ink); }
+@utility press {
+  box-shadow: 3px 3px 0 0 var(--shadow-ink);
+  transition: translate .12s ease, box-shadow .12s ease, background-color .15s, border-color .15s;
+  &:hover:not(:disabled) { translate: 1.5px 1.5px; box-shadow: 1.5px 1.5px 0 0 var(--shadow-ink); }
+  &:active:not(:disabled) { translate: 3px 3px; box-shadow: 0 0 0 0 var(--shadow-ink); }
+  &:disabled { box-shadow: none; }
 }
 
 html, body, #root { min-height: 100%; }
@@ -45,6 +81,7 @@ html.has-dot-cursor input:not([type="checkbox"]):not([type="radio"]), html.has-d
 .wind-sweep { stroke-dasharray: 70 500; stroke-dashoffset: 70; animation: wind-sweep 4.2s ease-in-out infinite; }
 @keyframes wind-sweep { 0% { stroke-dashoffset: 70 } 70%, 100% { stroke-dashoffset: -390 } }
 @media (prefers-reduced-motion: reduce) {
+  .press { transition: none; }
   .pulse-soft, .sway { animation: none; }
   .wind-sweep { animation: none; stroke-dasharray: none; stroke-opacity: 0; }
 }

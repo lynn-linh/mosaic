@@ -177,7 +177,7 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
           </button>
           {(
             <button type="button" onClick={onNext} disabled={!canNext}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-5 text-[15px] font-medium text-paper transition-opacity disabled:opacity-30">
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-5 press text-[15px] font-medium text-paper transition-opacity disabled:opacity-30">
               Next <Icon name="next" size={18} />
             </button>
           )}

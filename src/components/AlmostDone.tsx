@@ -66,7 +66,7 @@ export function AlmostDone({ answers, setAnswer, onNext, onBack }: {
         <button type="button" onClick={onBack} className="inline-flex min-h-[44px] items-center gap-1 px-3 text-[15px] text-ink-soft hover:text-ink">
           <Icon name="back" size={18} /> Back
         </button>
-        <button type="button" onClick={finish} className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-5 text-[15px] font-medium text-paper">
+        <button type="button" onClick={finish} className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-5 press text-[15px] font-medium text-paper">
           Continue <Icon name="next" size={18} />
         </button>
       </div>

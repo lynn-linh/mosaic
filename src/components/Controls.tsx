@@ -17,7 +17,7 @@ export function Choice({ selected, onClick, children, role = 'radio', className 
     <button
       type="button" role={role} aria-checked={selected} onClick={onClick}
       className={`group flex min-h-[48px] w-full items-center gap-3 rounded-2xl border px-4 py-2.5 text-left text-[16px] leading-snug transition-colors sm:text-[17px] ${
-        selected ? 'border-clay-deep bg-clay-tint text-ink' : 'border-line bg-card text-ink hover:border-clay-deep hover:bg-[#FBF6F0]'
+        selected ? 'border-clay-deep bg-clay-tint text-ink' : 'border-line bg-card text-ink hover:border-clay-deep hover:bg-hover'
       } ${className}`}
     >
       <span className="flex-1">{children}</span>

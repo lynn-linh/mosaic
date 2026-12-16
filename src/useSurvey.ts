@@ -70,6 +70,11 @@ export function useSurvey(variant: Variant) {
 
   const showInfo = useCallback(() => setScreen('info'), [])
   const toWelcome = useCallback(() => setScreen('welcome'), [])
+  /** Home button: back to this version's start page. Progress is already saved, so "Pick up where you left off" shows. */
+  const goHome = useCallback(() => {
+    if (screen === 'flow') setSaved(load(variant))
+    setScreen('welcome')
+  }, [screen, variant])
 
   const resume = useCallback(() => {
     if (!saved) return
@@ -127,7 +132,7 @@ export function useSurvey(variant: Variant) {
 
   return {
     variant, steps, step, i, dir, screen, answers, saved,
-    begin, showInfo, toWelcome, resume, next, back, setAnswer, openAbout, closeAbout, openQuestions, done, download,
+    begin, showInfo, toWelcome, goHome, resume, next, back, setAnswer, openAbout, closeAbout, openQuestions, done, download,
   }
 }
 

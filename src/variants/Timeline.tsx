@@ -42,7 +42,7 @@ export function Timeline({ s }: { s: Survey }) {
         <StorySoFar s={s} />
         <div className="relative mx-auto w-full max-w-[560px] overflow-x-clip">
             <section key={s.i}
-              className="rounded-[20px] border border-line bg-card p-6 sm:p-9">
+              className="rounded-[20px] border border-line bg-card shadow-hard p-6 sm:p-9">
               {step.kind === 'intro' && (
                 <IntroCard label={`Chapter ${step.group + 1} of ${stages.length}`} name={step.g.name} line={step.g.line} icon={step.g.icon}
                   onDone={s.next} onBack={s.back} />
@@ -74,7 +74,7 @@ function eyebrowFor(step: Step) {
 
 function Shell({ s, children }: { s: Survey; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex flex-1 flex-col">
       {children}
       {s.screen !== 'about' && s.screen !== 'questions' && <Footer onAbout={s.openAbout} />}
     </div>
@@ -191,7 +191,7 @@ function TimelineSummary({ s, stageItems }: { s: Survey; stageItems: Question[][
               <span aria-hidden="true" className="absolute -left-[38px] top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-paper bg-sage" />
               <h2 className="font-serif text-[22px] font-medium leading-tight">{g.name}</h2>
               {rows.length > 0 && (
-                <dl className="mt-2 divide-y divide-line rounded-[20px] border border-line bg-card px-5 py-1">
+                <dl className="mt-2 divide-y divide-line rounded-[20px] border border-line bg-card shadow-hard px-5 py-1">
                   {rows.map((q) => <AnswerRow key={q.id} q={q} answers={s.answers} />)}
                 </dl>
               )}
