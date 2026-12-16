@@ -43,9 +43,14 @@ export function Winding({ className = '' }: { className?: string }) {
       <mask id="wind-light" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="150">
         <path d={WIND} className="wind-sweep" fill="none" stroke="#fff" strokeWidth="14" strokeLinecap="round" />
       </mask>
+      {/* the light is the end dot's sand yellow, faint at the start and full by the end */}
+      <linearGradient id="wind-glow" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="380" y2="0">
+        <stop offset="0" stopColor="#E9C9A8" stopOpacity="0.15" />
+        <stop offset="1" stopColor="#E9C9A8" stopOpacity="1" />
+      </linearGradient>
       <g mask="url(#wind-light)">
-        <path d={WIND} fill="none" stroke="#F2994A" strokeOpacity="0.35" strokeWidth="8" strokeDasharray="2 9" strokeLinecap="round" />
-        <path d={WIND} fill="none" stroke="#F7A35C" strokeWidth="3.5" strokeDasharray="2 9" strokeLinecap="round" />
+        <path d={WIND} fill="none" stroke="url(#wind-glow)" strokeOpacity="0.4" strokeWidth="8" strokeDasharray="2 9" strokeLinecap="round" />
+        <path d={WIND} fill="none" stroke="url(#wind-glow)" strokeWidth="3.5" strokeDasharray="2 9" strokeLinecap="round" />
       </g>
       {[[20, 140], [160, 96], [300, 64], [380, 30]].map(([x, y], i) => (
         <circle key={i} cx={x} cy={y} r={i === 3 ? 7 : 5} fill={i === 3 ? '#E9C9A8' : '#6E8B74'} stroke="#FFFDF9" strokeWidth="2" />
