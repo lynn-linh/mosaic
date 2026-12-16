@@ -114,7 +114,7 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
 
   return (
     <div className="flex flex-col gap-5">
-      {eyebrow && <div className="text-[13px] font-medium uppercase tracking-[0.12em] text-sage-deep">{eyebrow}</div>}
+      {eyebrow && <div className="text-[14px] font-medium text-ink-soft">{eyebrow}</div>}
       <h2 id={`${q.id}-prompt`} ref={heading} tabIndex={-1} data-autofocus
         className="font-serif text-[23px] leading-[1.2] font-medium text-balance sm:text-[30px]">
         {q.prompt}

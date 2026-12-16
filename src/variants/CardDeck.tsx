@@ -60,13 +60,13 @@ export function CardDeck({ s }: { s: Survey }) {
 }
 
 function eyebrowFor(q: Question) {
-  if (q.id === warmup.id) return 'Warm-up'
+  if (q.id === warmup.id) return undefined
   if (q.module === 'about') return 'Optional'
   const m = modules.find((x) => x.id === q.module)
-  if (!m) return undefined
-  if (q.showIf) return `${m.name} · a little more`
+  if (!m || q.showIf) return undefined
+  // the topic name is already in the progress bar above, so only the count
   const inModule = questions.filter((x) => x.module === m.id)
-  return `${m.name} · ${inModule.findIndex((x) => x.id === q.id) + 1} of ${inModule.length}`
+  return `Question ${inModule.findIndex((x) => x.id === q.id) + 1} of ${inModule.length}`
 }
 
 function Shell({ s, children }: { s: Survey; children: React.ReactNode }) {

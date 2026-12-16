@@ -67,9 +67,8 @@ function itemsByStage(steps: Step[]): Question[][] {
 
 function eyebrowFor(step: Step) {
   if (step.kind !== 'question') return undefined
-  if (step.q.id === warmup.id) return 'The start of your timeline'
-  if (step.group >= stages.length) return 'Optional'
-  return stages[step.group].name
+  // the stage name is already on the life line above
+  return step.group >= stages.length ? 'Optional' : undefined
 }
 
 function Shell({ s, children }: { s: Survey; children: React.ReactNode }) {

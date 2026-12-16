@@ -23,7 +23,7 @@ export function IntroCard({ label, name, line, icon, onDone, onBack, children }:
         <span className="flex h-20 w-20 items-center justify-center rounded-full bg-sage-tint text-sage-deep">
           <Icon name={icon} size={40} strokeWidth={1.5} />
         </span>
-        <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage-deep">{label}</span>
+        <span className="text-[15px] font-medium text-sage-deep">{label}</span>
         <h2 className="font-serif text-[34px] leading-tight font-medium sm:text-[42px]">{name}</h2>
         <p className="max-w-[34ch] text-[18px] leading-snug text-ink-soft">{line}</p>
         {children}

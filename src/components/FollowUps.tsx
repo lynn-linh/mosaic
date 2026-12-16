@@ -54,7 +54,7 @@ export function FollowUps({ parent, items, answers, setAnswer }: {
               <span aria-hidden="true" className="absolute left-[11px] top-7 h-[2px] w-[21px] bg-moss-ink" />
               <span aria-hidden="true" className="absolute left-[6px] top-[23px] h-3 w-3 rounded-full border-2 border-card bg-moss-ink" />
               <fieldset className="rounded-[16px] border border-line bg-paper/60 px-4 py-4 sm:px-5">
-                {trigger && <p className="mb-1 text-[12px] font-medium uppercase tracking-[0.1em] text-sage-deep">{trigger}</p>}
+                {trigger && <p className="mb-1 text-[14px] font-medium text-sage-deep">{trigger}</p>}
                 <legend className="sr-only">{f.prompt}</legend>
                 <p id={`${f.id}-prompt`} aria-hidden="true" className="font-serif text-[18px] leading-snug sm:text-[19px]">{f.prompt}</p>
                 {multi && <p className="mt-1 text-[13px] text-ink-soft">Choose any that apply.</p>}

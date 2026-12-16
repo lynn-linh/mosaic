@@ -248,7 +248,7 @@
     "id": "W1",
     "module": "warmup",
     "stage": "childhood",
-    "prompt": "First, an easy one. Which decade were you born in?",
+    "prompt": "Which decade were you born in?",
     "short": "Birth decade",
     "type": "chips",
     "options": [

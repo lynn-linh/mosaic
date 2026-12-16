@@ -9,8 +9,7 @@ export function InfoSheet({ onContinue, onBack }: { onContinue: () => void; onBa
         <Icon name="back" size={18} /> Back
       </button>
       <article className="mt-3 rounded-[20px] border border-line bg-card shadow-hard p-6 sm:p-9">
-        <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-sage-deep">{info.eyebrow}</p>
-        <h1 className="mt-2 font-serif text-[30px] leading-tight font-medium sm:text-[36px]">{info.title}</h1>
+        <h1 className="font-serif text-[30px] leading-tight font-medium sm:text-[36px]">{info.title}</h1>
         <p className="mt-4 text-[17px] leading-relaxed">{info.lead}</p>
         <div className="mt-6 space-y-5">
           {info.sections.map((s) => (

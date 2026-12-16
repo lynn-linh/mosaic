@@ -111,8 +111,7 @@ function Item({ q, answers, setAnswer }: { q: Question; answers: Answers; setAns
   const decline = () => setAnswer(q.id, { status: 'declined' })
   return (
     <li className="rounded-[16px] border border-line bg-card shadow-hard px-5 py-5">
-      <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-ink-soft">Optional</p>
-      <p id={`${q.id}-prompt`} className="mt-1 font-serif text-[19px] leading-snug">{q.prompt.replace(/^First, an easy one\.\s*/, '')}</p>
+      <p id={`${q.id}-prompt`} className="font-serif text-[19px] leading-snug">{q.prompt}</p>
       {q.help && <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{q.help}</p>}
       <div className="mt-3 flex flex-col gap-2">
         <Control q={q} answer={a} commit={commit} />
@@ -172,7 +171,7 @@ function Preview({ items, label }: { parent: Question; items: Question[]; label:
     <ol className="flex flex-col gap-3 border-l-2 border-line pl-4">
       {items.map((f) => (
         <li key={f.id}>
-          <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-ink-soft">
+          <p className="text-[14px] font-medium text-ink-soft">
             If you answer {(f.showIf?.in ?? []).map((v) => `“${label(v)}”`).join(' or ')}
           </p>
           <p className="mt-1 font-serif text-[17px] leading-snug text-ink-soft">{f.prompt}</p>
