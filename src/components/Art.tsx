@@ -1,20 +1,98 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 // Warm nature graphics. No figures, no silhouettes.
+/* ---- About page: an orb lands on each sprout and leaves an imprint behind ---- */
+
+type Pt = [number, number]
+const LEFT_TIP: Pt = [70, 98]
+const RIGHT_TIP: Pt = [340, 110]
+const APPROACH: [Pt, Pt, Pt, Pt] = [[18, 22], [40, 40], [92, 52], LEFT_TIP]
+const ARC: [Pt, Pt, Pt, Pt] = [LEFT_TIP, [130, 6], [270, 4], RIGHT_TIP]
+const ARC_D = `M${ARC[0]} C${ARC[1]} ${ARC[2]} ${ARC[3]}`
+
+/** Points along a cubic curve, evenly spaced by distance so the orb moves at a steady pace. */
+function evenPoints(c: [Pt, Pt, Pt, Pt], n: number): Pt[] {
+  const at = (t: number): Pt => {
+    const u = 1 - t
+    return [0, 1].map((i) => u * u * u * c[0][i] + 3 * u * u * t * c[1][i] + 3 * u * t * t * c[2][i] + t * t * t * c[3][i]) as Pt
+  }
+  const fine = Array.from({ length: 401 }, (_, k) => at(k / 400))
+  const len = [0]
+  for (let k = 1; k < fine.length; k++) len.push(len[k - 1] + Math.hypot(fine[k][0] - fine[k - 1][0], fine[k][1] - fine[k - 1][1]))
+  const total = len[len.length - 1]
+  return Array.from({ length: n + 1 }, (_, i) => fine[Math.max(0, len.findIndex((l) => l >= (total * i) / n))])
+}
+
+// One 5.2-second timeline, as fractions: drift in, rest on the left sprout, arc across, land on the right.
+const DUR = 5.2
+const T_LAND_L = 0.3, T_LEAVE_L = 0.4, T_LAND_R = 0.86
+const approachPts = evenPoints(APPROACH, 10)
+const arcPts = evenPoints(ARC, 24)
+const orbPts = [...approachPts, ...arcPts, RIGHT_TIP]
+const orbTimes = [
+  ...approachPts.map((_, i) => (T_LAND_L * i) / 10),
+  ...arcPts.map((_, i) => T_LEAVE_L + ((T_LAND_R - T_LEAVE_L) * i) / 24),
+  1,
+]
+// The trail: a piece of the arc up to 30% long that follows the orb, then shrinks into it.
+const TRAIL = 0.3
+const trailSteps = Array.from({ length: 13 }, (_, i) => i / 12)
+const trailTimes = [0, T_LEAVE_L, ...trailSteps.slice(1).map((p) => T_LEAVE_L + (T_LAND_R - T_LEAVE_L) * p), 0.95, 1]
+const trailLen = [0, 0, ...trailSteps.slice(1).map((p) => Math.min(p, TRAIL)), 0, 0]
+const trailOff = [0, 0, ...trailSteps.slice(1).map((p) => p - Math.min(p, TRAIL)), 1, 1]
+const trailOpacity = trailTimes.map((t) => (t > T_LEAVE_L && t < 0.95 ? 1 : 0))
+
+/** The orb's imprint: an orange dot with a soft clay halo, like the stop on Version B's welcome path.
+ *  It appears when the orb lands at `at` (a timeline fraction). */
+function OrbImprint({ x, y, at, still }: { x: number; y: number; at: number; still: boolean }) {
+  const halo = <circle cx={x} cy={y} r="9" fill="#C97B5A" fillOpacity="0.3" className="pulse-soft" />
+  const centre = <circle cx={x} cy={y} r="5" fill="#C97B5A" />
+  if (still) return <g>{halo}{centre}</g>
+  return (
+    <motion.g style={{ transformOrigin: `${x}px ${y}px`, transformBox: 'view-box' }}
+      initial={{ scale: 0, opacity: 0 }} animate={{ scale: [0, 0, 1.15, 1], opacity: [0, 0, 1, 1] }}
+      transition={{ duration: DUR, times: [0, at, Math.min(at + 0.07, 1), Math.min(at + 0.11, 1)], ease: 'easeOut' }}>
+      {halo}{centre}
+    </motion.g>
+  )
+}
+
 export function Hills({ className = '' }: { className?: string }) {
+  const still = !!useReducedMotion()
   return (
     <svg viewBox="0 0 400 160" className={className} aria-hidden="true" focusable="false">
       <circle cx="300" cy="52" r="26" fill="#E9C9A8" />
       <path d="M0 120 C60 80 120 86 180 110 S300 140 400 96 V160 H0Z" fill="#C9D4C3" />
       <path d="M0 138 C80 112 150 118 230 136 S340 150 400 128 V160 H0Z" fill="#9FB39F" />
+      {!still && (
+        <motion.path d={ARC_D} fill="none" stroke="#D9A877" strokeWidth="3" strokeLinecap="round"
+          initial={{ pathLength: 0, pathOffset: 0, opacity: 0 }}
+          animate={{ pathLength: trailLen, pathOffset: trailOff, opacity: trailOpacity }}
+          transition={{ duration: DUR, times: trailTimes, ease: 'linear' }} />
+      )}
       <g className="sway" fill="none" stroke="#4A6650" strokeWidth="2" strokeLinecap="round">
         <path d="M70 128 V100" /><path d="M70 110 C60 104 56 96 58 88 C66 92 70 100 70 110" fill="#6E8B74" stroke="none" />
         <path d="M70 104 C78 98 84 92 84 84 C76 86 70 94 70 104" fill="#87A28B" stroke="none" />
+        <OrbImprint x={LEFT_TIP[0]} y={LEFT_TIP[1]} at={T_LAND_L} still={still} />
       </g>
       <g className="sway" style={{ animationDelay: '-2s' }}>
         <path d="M340 132 V112" stroke="#4A6650" strokeWidth="2" strokeLinecap="round" />
         <path d="M340 118 C332 112 330 104 332 98 C338 102 340 110 340 118" fill="#6E8B74" />
+        <OrbImprint x={RIGHT_TIP[0]} y={RIGHT_TIP[1]} at={T_LAND_R} still={still} />
       </g>
+      {!still && (
+        <motion.g initial={{ opacity: 0 }}
+          animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: DUR, times: [0, 0.06, T_LAND_R + 0.04, 1] }}>
+          <motion.circle r="9" fill="#C97B5A" fillOpacity="0.3"
+            initial={{ cx: orbPts[0][0], cy: orbPts[0][1] }}
+            animate={{ cx: orbPts.map((p) => p[0]), cy: orbPts.map((p) => p[1]) }}
+            transition={{ duration: DUR, times: orbTimes, ease: 'linear' }} />
+          <motion.circle r="5" fill="#C97B5A"
+            initial={{ cx: orbPts[0][0], cy: orbPts[0][1] }}
+            animate={{ cx: orbPts.map((p) => p[0]), cy: orbPts.map((p) => p[1]) }}
+            transition={{ duration: DUR, times: orbTimes, ease: 'linear' }} />
+        </motion.g>
+      )}
     </svg>
   )
 }
