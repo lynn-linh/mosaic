@@ -119,31 +119,10 @@ export function useSurvey(variant: Variant) {
   }, [variant])
 
   const download = useCallback(() => {
-    const payload = {
-      instrument: 'MERQ Proxy Edition (prototype)',
-      variant: variant === 'a' ? 'A: card deck by topic' : 'B: life timeline by life stage',
-      startedAt: startedAt ? new Date(startedAt).toISOString() : null,
-      finishedAt: finishedAt ? new Date(finishedAt).toISOString() : null,
-      durationSeconds: startedAt && finishedAt ? Math.round((finishedAt - startedAt) / 1000) : null,
-      answers: allItems.map((q) => {
-        const a = answers[q.id]
-        const asked = isAsked(q, answers)
-        return {
-          id: q.id, prompt: q.prompt, followUpOf: q.showIf?.id ?? null,
-          status: asked ? a?.status ?? 'skipped' : 'not_asked',
-          value: a?.status === 'answered' ? a.value : null,
-          other: a?.status === 'answered' ? a.other ?? null : null,
-          fields: a?.status === 'answered' ? a.fields ?? null : null,
-          tags: q.tags, standsInFor: q.standsInFor,
-        }
-      }),
-    }
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const el = document.createElement('a')
-    el.href = url; el.download = `my-answers-${variant}.json`
-    document.body.appendChild(el); el.click(); el.remove()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    downloadAnswers(answers, {
+      version: variant === 'a' ? 'A: card deck by topic' : 'B: life timeline by life stage',
+      startedAt, finishedAt, filename: `my-answers-${variant}.json`,
+    })
   }, [answers, variant, startedAt, finishedAt])
 
   return {
@@ -153,3 +132,32 @@ export function useSurvey(variant: Variant) {
 }
 
 export type Survey = ReturnType<typeof useSurvey>
+
+/** Save answers as a JSON file on the participant's own device. Used by both survey versions and the one-page list. */
+export function downloadAnswers(answers: Answers, o: { version: string; startedAt: number | null; finishedAt: number | null; filename: string }) {
+  const payload = {
+    instrument: 'MERQ Proxy Edition (prototype)',
+    variant: o.version,
+    startedAt: o.startedAt ? new Date(o.startedAt).toISOString() : null,
+    finishedAt: o.finishedAt ? new Date(o.finishedAt).toISOString() : null,
+    durationSeconds: o.startedAt && o.finishedAt ? Math.round((o.finishedAt - o.startedAt) / 1000) : null,
+    answers: allItems.map((q) => {
+      const a = answers[q.id]
+      const asked = isAsked(q, answers)
+      return {
+        id: q.id, prompt: q.prompt, followUpOf: q.showIf?.id ?? null,
+        status: asked ? a?.status ?? 'skipped' : 'not_asked',
+        value: a?.status === 'answered' ? a.value : null,
+        other: a?.status === 'answered' ? a.other ?? null : null,
+        fields: a?.status === 'answered' ? a.fields ?? null : null,
+        tags: q.tags, standsInFor: q.standsInFor,
+      }
+    }),
+  }
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const el = document.createElement('a')
+  el.href = url; el.download = o.filename
+  document.body.appendChild(el); el.click(); el.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
