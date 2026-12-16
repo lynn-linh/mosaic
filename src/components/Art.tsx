@@ -6,7 +6,8 @@ import { motion, useReducedMotion } from 'framer-motion'
 type Pt = [number, number]
 const LEFT_TIP: Pt = [70, 98]
 const RIGHT_TIP: Pt = [340, 110]
-const APPROACH: [Pt, Pt, Pt, Pt] = [[18, 22], [40, 40], [92, 52], LEFT_TIP]
+// The orb fades in just above the left sprout and drops gently onto it.
+const APPROACH: [Pt, Pt, Pt, Pt] = [[70, 64], [70, 76], [70, 88], LEFT_TIP]
 const ARC: [Pt, Pt, Pt, Pt] = [LEFT_TIP, [130, 6], [270, 4], RIGHT_TIP]
 const ARC_D = `M${ARC[0]} C${ARC[1]} ${ARC[2]} ${ARC[3]}`
 
@@ -25,9 +26,10 @@ function along(c: [Pt, Pt, Pt, Pt]): (p: number) => Pt {
 const easeOut = (u: number) => 1 - (1 - u) ** 3
 const easeInOut = (u: number) => (u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2)
 
-// One timeline, as fractions of DUR: drift in and settle on the left sprout, rest, arc across, settle on the right.
-const DUR = 5.6
-const T_LAND_L = 0.32, T_LEAVE_L = 0.46, T_LAND_R = 0.9
+// One timeline, in seconds: drop onto the left sprout, rest, float across, land, then the trail fades.
+const S_IN = 1.3, S_REST = 0.8, S_ARC = 2.6, S_FADE = 0.6
+const DUR = S_IN + S_REST + S_ARC + S_FADE
+const T_LAND_L = S_IN / DUR, T_LEAVE_L = (S_IN + S_REST) / DUR, T_LAND_R = (S_IN + S_REST + S_ARC) / DUR
 const EPS = 0.001
 const N_IN = 30, N_ARC = 48
 const approachAt = along(APPROACH)
@@ -36,20 +38,26 @@ const inFrames = Array.from({ length: N_IN + 1 }, (_, i) => i / N_IN)
 const arcFrames = Array.from({ length: N_ARC + 1 }, (_, i) => i / N_ARC)
 const orbPts = [...inFrames.map((u) => approachAt(easeOut(u))), ...arcFrames.map((u) => arcAt(easeInOut(u))), RIGHT_TIP]
 const orbTimes = [...inFrames.map((u) => T_LAND_L * u), ...arcFrames.map((u) => T_LEAVE_L + (T_LAND_R - T_LEAVE_L) * u), 1]
-// While it rests, the orb hands over to its imprint (they look the same), so nothing moves.
-const orbOpacity = { values: [0, 1, 1, 0, 0, 1, 1, 0, 0], times: [0, 0.08, T_LAND_L - EPS, T_LAND_L, T_LEAVE_L - EPS, T_LEAVE_L, T_LAND_R - EPS, T_LAND_R, 1] }
-// The trail: a piece of the arc up to 30% long behind the orb, which shrinks into it after landing.
+// Fades in during the first half of the drop. While it rests, the orb hands over to its imprint
+// (they look the same), so nothing moves; it takes over again to float off.
+const orbOpacity = {
+  values: [0, 1, 1, 0, 0, 1, 1, 0, 0],
+  times: [0, T_LAND_L / 2, T_LAND_L - EPS, T_LAND_L, T_LEAVE_L - EPS, T_LEAVE_L, T_LAND_R - EPS, T_LAND_R, 1],
+}
+// The trail: a piece of the arc up to 30% long behind the orb. After landing it fades where it is.
 const TRAIL = 0.3
+// Orb size (viewBox units); the imprints match it exactly so the hand-over is invisible.
+const ORB_R = 7, ORB_HALO = 12.5
 const arcP = arcFrames.map((u) => easeInOut(u))
-const trailTimes = [0, ...arcFrames.map((u) => T_LEAVE_L + (T_LAND_R - T_LEAVE_L) * u), 0.97, 1]
-const trailLen = [0, ...arcP.map((p) => Math.min(p, TRAIL)), 0, 0]
-const trailOff = [0, ...arcP.map((p) => p - Math.min(p, TRAIL)), 1, 1]
-const trailOpacity = [0, ...arcFrames.map(() => 1), 0, 0]
+const trailTimes = [0, ...arcFrames.map((u) => T_LEAVE_L + (T_LAND_R - T_LEAVE_L) * u), 1]
+const trailLen = [0, ...arcP.map((p) => Math.min(p, TRAIL)), TRAIL]
+const trailOff = [0, ...arcP.map((p) => p - Math.min(p, TRAIL)), 1 - TRAIL]
+const trailOpacity = { values: [0, 0, 1, 1, 0], times: [0, T_LEAVE_L - EPS, T_LEAVE_L, T_LAND_R, 1] }
 
 /** The orb's imprint: an orange dot with a soft clay halo, like the stop on Version B's welcome path.
  *  It appears the moment the orb lands at `at` (a timeline fraction), and stays. */
 function OrbImprint({ x, y, at, still }: { x: number; y: number; at: number; still: boolean }) {
-  const dot = <><circle cx={x} cy={y} r="9" fill="#C97B5A" fillOpacity="0.3" /><circle cx={x} cy={y} r="5" fill="#C97B5A" /></>
+  const dot = <><circle cx={x} cy={y} r={ORB_HALO} fill="#C97B5A" fillOpacity="0.3" /><circle cx={x} cy={y} r={ORB_R} fill="#C97B5A" /></>
   if (still) return <g>{dot}</g>
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }}
@@ -67,10 +75,14 @@ export function Hills({ className = '' }: { className?: string }) {
       <path d="M0 120 C60 80 120 86 180 110 S300 140 400 96 V160 H0Z" fill="#C9D4C3" />
       <path d="M0 138 C80 112 150 118 230 136 S340 150 400 128 V160 H0Z" fill="#9FB39F" />
       {!still && (
-        <motion.path d={ARC_D} fill="none" stroke="#D9A877" strokeWidth="3" strokeLinecap="round"
+        <motion.path d={ARC_D} fill="none" stroke="#D9A877" strokeWidth="4" strokeLinecap="round"
           initial={{ pathLength: 0, pathOffset: 0, opacity: 0 }}
-          animate={{ pathLength: trailLen, pathOffset: trailOff, opacity: trailOpacity }}
-          transition={{ duration: DUR, times: trailTimes, ease: 'linear' }} />
+          animate={{ pathLength: trailLen, pathOffset: trailOff, opacity: trailOpacity.values }}
+          transition={{
+            pathLength: { duration: DUR, times: trailTimes, ease: 'linear' },
+            pathOffset: { duration: DUR, times: trailTimes, ease: 'linear' },
+            opacity: { duration: DUR, times: trailOpacity.times, ease: 'linear' },
+          }} />
       )}
       <g className="sway" fill="none" stroke="#4A6650" strokeWidth="2" strokeLinecap="round">
         <path d="M70 128 V100" /><path d="M70 110 C60 104 56 96 58 88 C66 92 70 100 70 110" fill="#6E8B74" stroke="none" />
@@ -86,11 +98,11 @@ export function Hills({ className = '' }: { className?: string }) {
       {!still && (
         <motion.g initial={{ opacity: 0 }}
           animate={{ opacity: orbOpacity.values }} transition={{ duration: DUR, times: orbOpacity.times, ease: 'linear' }}>
-          <motion.circle r="9" fill="#C97B5A" fillOpacity="0.3"
+          <motion.circle r={ORB_HALO} fill="#C97B5A" fillOpacity="0.3"
             initial={{ cx: orbPts[0][0], cy: orbPts[0][1] }}
             animate={{ cx: orbPts.map((p) => p[0]), cy: orbPts.map((p) => p[1]) }}
             transition={{ duration: DUR, times: orbTimes, ease: 'linear' }} />
-          <motion.circle r="5" fill="#C97B5A"
+          <motion.circle r={ORB_R} fill="#C97B5A"
             initial={{ cx: orbPts[0][0], cy: orbPts[0][1] }}
             animate={{ cx: orbPts.map((p) => p[0]), cy: orbPts.map((p) => p[1]) }}
             transition={{ duration: DUR, times: orbTimes, ease: 'linear' }} />
