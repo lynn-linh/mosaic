@@ -966,71 +966,6 @@
   ],
   "about": [
     {
-      "id": "G1",
-      "module": "about",
-      "stage": "about",
-      "prompt": "How would you describe your gender?",
-      "short": "Gender",
-      "type": "singleWithOther",
-      "options": [
-        {
-          "value": "woman",
-          "label": "Woman"
-        },
-        {
-          "value": "man",
-          "label": "Man"
-        },
-        {
-          "value": "nonbinary",
-          "label": "Nonbinary"
-        },
-        {
-          "value": "other",
-          "label": "Other",
-          "other": true
-        },
-        {
-          "value": "unsure",
-          "label": "Not sure"
-        }
-      ],
-      "why": "Used only to broadly group the analysis, but not for validating gendered assumptions",
-      "tags": [
-        "category"
-      ],
-      "standsInFor": "The category itself, asked directly for grouping only.",
-      "optional": true
-    },
-    {
-      "id": "G2",
-      "module": "about",
-      "stage": "about",
-      "prompt": "What sex were you assigned at birth?",
-      "short": "Sex assigned at birth",
-      "type": "single",
-      "options": [
-        {
-          "value": "female",
-          "label": "Female"
-        },
-        {
-          "value": "male",
-          "label": "Male"
-        },
-        {
-          "value": "intersex",
-          "label": "Intersex"
-        }
-      ],
-      "why": "Optional response, can test whether there are sex differences related to PD risk",
-      "tags": [
-        "category"
-      ],
-      "standsInFor": "The category itself, asked directly for grouping only.",
-      "optional": true
-    },
-    {
       "id": "G3",
       "module": "about",
       "stage": "about",
@@ -1053,6 +988,22 @@
         "category"
       ],
       "standsInFor": "Parental origin, chosen in the Decisions table in place of a race question. Free text per parent, each with Not sure.",
+      "optional": true
+    },
+    {
+      "id": "G4",
+      "module": "about",
+      "stage": "about",
+      "prompt": "How would you describe yourself? Is there anything else you would like to tell us about your experience with this questionnaire, or anything about your context that you feel we have missed?",
+      "short": "In your own words",
+      "type": "text",
+      "options": [],
+      "placeholder": "In your own words (optional)",
+      "why": "Optional. Lets people describe themselves in their own words, and tell us what the questionnaire missed.",
+      "tags": [
+        "open"
+      ],
+      "standsInFor": "Replaces the gender (G1) and sex-assigned-at-birth (G2) items, removed Dec 2026: self-description in the participant's own words, plus feedback on what was missed.",
       "optional": true
     }
   ],

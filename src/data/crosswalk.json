@@ -3,8 +3,8 @@
     "removed": "Sex (assigned)",
     "standsInFor": "Hormone exposure, reproductive history, body size",
     "replacementItems": [],
-    "note": "None in the questionnaire. Optionally asked directly at the end (G2), for analysis only.",
-    "lostOrAtRisk": "Body-history proxies were cut to stay close to the MERQ, so sex differences can only be tested if G2 is asked."
+    "note": "None in the questionnaire. The direct question (G2) was removed in Dec 2026; people can describe themselves in their own words at the end (G4).",
+    "lostOrAtRisk": "Body-history proxies were cut to stay close to the MERQ, and with G2 removed, sex differences can't be tested from structured answers."
   },
   {
     "removed": "Gender (social)",

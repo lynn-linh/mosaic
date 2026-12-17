@@ -171,9 +171,9 @@ export function SingleWithOtherControl({ q, answer, commit }: ControlProps) {
 export function TextControl({ q, answer, commit }: ControlProps) {
   const v = val(answer)
   return (
-    <input value={typeof v === 'string' ? v : ''} placeholder={q.placeholder} aria-labelledby={`${q.id}-prompt`}
-      onChange={(e) => commit(e.target.value ? { status: 'answered', value: e.target.value } : { status: 'skipped' }, false)}
-      className="min-h-[52px] w-full rounded-2xl border border-line bg-card px-4 text-[17px] placeholder:text-ink-soft/80" />
+    <textarea value={typeof v === 'string' ? v : ''} placeholder={q.placeholder} aria-labelledby={`${q.id}-prompt`} rows={5}
+      onChange={(e) => commit(e.target.value.trim() ? { status: 'answered', value: e.target.value } : { status: 'skipped' }, false)}
+      className="w-full resize-y rounded-2xl border border-line bg-card px-4 py-3 text-[17px] leading-relaxed placeholder:text-ink-soft/80" />
   )
 }
 

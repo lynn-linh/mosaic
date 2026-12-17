@@ -219,7 +219,8 @@ function Item({ q, spot, answers, setAnswer }: { q: Question; spot: StuckSpot; a
       {q.help && <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{q.help}</p>}
       <div className="mt-3 flex flex-col gap-2">
         <Control q={q} answer={a} commit={commit} />
-        {q.type === 'chips' ? (
+        {/* free text needs no Prefer not to say: leaving it blank is the same */}
+        {q.type === 'text' ? null : q.type === 'chips' ? (
           <button type="button" role="radio" aria-checked={a?.status === 'declined'} onClick={decline}
             className={`min-h-[48px] self-start rounded-full border px-5 text-[16px] transition-colors ${a?.status === 'declined' ? 'border-clay-deep bg-clay-tint' : 'border-line bg-card hover:border-clay-deep'}`}>
             Prefer not to say

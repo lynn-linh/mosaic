@@ -76,7 +76,8 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       if (isTyping(e)) {
-        if (e.key === 'Enter' && hasValue(latest.current)) { e.preventDefault(); onNext() }
+        // Enter moves on from a one-line box; in a multi-line box it starts a new line
+        if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT' && hasValue(latest.current)) { e.preventDefault(); onNext() }
         return
       }
       const tag = (e.target as HTMLElement | null)?.tagName
@@ -128,7 +129,8 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
 
       <div className="flex flex-col gap-2">
         <Control q={q} answer={answer} commit={commit} />
-        {q.type === 'chips' ? (
+        {/* free text needs no Prefer not to say: leaving it blank is the same */}
+        {q.type === 'text' ? null : q.type === 'chips' ? (
           <button type="button" role="radio" aria-checked={answer?.status === 'declined'} onClick={decline}
             className={`min-h-[48px] self-start rounded-full border px-5 text-[16px] transition-colors ${answer?.status === 'declined' ? 'border-clay-deep bg-clay-tint' : 'border-line bg-card hover:border-clay-deep'}`}>
             Prefer not to say
