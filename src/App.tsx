@@ -10,7 +10,7 @@ import { Timeline } from './variants/Timeline'
 function pickVariant(): Variant {
   if (__VARIANT__) return __VARIANT__
   const v = new URLSearchParams(location.search).get('v')
-  return v === 'b' ? 'b' : 'a'
+  return v === 'a' ? 'a' : 'b'
 }
 
 const variant = pickVariant()

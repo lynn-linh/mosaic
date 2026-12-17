@@ -2,7 +2,19 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci",
-  "buildCommand": "npm run build && cp landing.html dist/index.html",
+  "buildCommand": "npm run build && cp dist/b/index.html dist/index.html",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/a",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/a/:path*",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }

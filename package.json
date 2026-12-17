@@ -9,7 +9,7 @@
     "dev:b": "vite --mode b",
     "build:a": "tsc -b && vite build --mode a",
     "build:b": "tsc -b && vite build --mode b",
-    "build": "npm run build:a && npm run build:b",
+    "build": "npm run build:b",
     "preview": "vite preview"
   },
   "dependencies": {

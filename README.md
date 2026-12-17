@@ -2,6 +2,8 @@
 
 Two presentations of the same questionnaire, built from one codebase and one item bank (`src/data/questions.json`).
 
+**Version B is now the only live version.** Version A is archived: see `archive/README.md`.
+
 | | Variant A: card deck by topic | Variant B: life timeline by life stage |
 |---|---|---|
 | Order | Places → Work → Food and water → Habits and health (item-bank order) | Growing up → Working life → Over the years → Today |
@@ -15,18 +17,19 @@ Stage mapping for B lives in `src/flow.ts` (`STAGE_ORDER`) and in each item's `s
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173  (?v=b for variant B)
-npm run build        # dist/a/index.html and dist/b/index.html, each fully self-contained
+npm run dev          # http://localhost:5173  (variant B; ?v=a for the archived variant A)
+npm run build        # dist/b/index.html, fully self-contained
+npm run build:a      # dist/a/index.html, the archived variant A
 ```
 
-`landing.html` is a small page linking both; the build on Vercel copies it to `dist/index.html`.
+On Vercel the build copies `dist/b/index.html` to `dist/index.html`, so the site root is Version B. `/b/` still works, and `/a/` redirects to the root.
 
 ## Deploy (Vercel)
 
 1. Push this repo to GitHub.
 2. In Vercel: **Add New → Project → Import** the repo. `vercel.json` sets the build; no other settings needed.
 3. Add the two environment variables below under **Settings → Environment Variables**, then redeploy.
-4. Share `https://<project>.vercel.app/a/` or `/b/` (not the landing page, which shows both).
+4. Share `https://<project>.vercel.app/`.
 
 ## Usage records (Supabase)
 
