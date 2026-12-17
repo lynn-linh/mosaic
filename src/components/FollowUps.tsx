@@ -1,4 +1,5 @@
 import type { Answer, Answers, Question } from '../types'
+import { inUnits, useUnits } from '../units'
 
 /** Toggle one value in a multi-select answer, honouring "exclusive" options like Not sure. */
 export function toggleMulti(q: Question, current: Answer | undefined, value: string): Answer {
@@ -30,6 +31,7 @@ function Pill({ selected, onClick, role, children }: {
 export function FollowUps({ parent, items, answers, setAnswer }: {
   parent: Question; items: Question[]; answers: Answers; setAnswer: (id: string, a: Answer) => void
 }) {
+  const units = useUnits()
   if (!items.length) return null
   const pa = answers[parent.id]
   const selected = pa?.status === 'answered' ? (Array.isArray(pa.value) ? pa.value : [pa.value]) : []
@@ -55,8 +57,8 @@ export function FollowUps({ parent, items, answers, setAnswer }: {
               <span aria-hidden="true" className="absolute left-[6px] top-[23px] h-3 w-3 rounded-full border-2 border-card bg-moss-ink" />
               <fieldset className="rounded-[16px] border border-line bg-paper/60 px-4 py-4 sm:px-5">
                 {trigger && <p className="mb-1 text-[14px] font-medium text-sage-deep">{trigger}</p>}
-                <legend className="sr-only">{f.prompt}</legend>
-                <p id={`${f.id}-prompt`} aria-hidden="true" className="font-serif text-[18px] leading-snug sm:text-[19px]">{f.prompt}</p>
+                <legend className="sr-only">{inUnits(f.prompt, units)}</legend>
+                <p id={`${f.id}-prompt`} aria-hidden="true" className="font-serif text-[18px] leading-snug sm:text-[19px]">{inUnits(f.prompt, units)}</p>
                 {multi && <p className="mt-1 text-[13px] text-ink-soft">Choose any that apply.</p>}
                 <div role={multi ? 'group' : 'radiogroup'} aria-labelledby={`${f.id}-prompt`} className="mt-3 flex flex-wrap gap-2">
                   {f.options.map((o) => {

@@ -5,6 +5,8 @@ import type { Answer, Answers, Question } from '../types'
 import { downloadAnswers } from '../useSurvey'
 import { Choice, Control } from './Controls'
 import { FollowUps } from './FollowUps'
+import { UnitToggle } from './UnitToggle'
+import { hasDistance, inUnits, useUnits } from '../units'
 import { Icon } from './Icon'
 
 /** The whole questionnaire on one scrolling page, in the order of the participant's version, and answerable.
@@ -125,9 +127,11 @@ function Item({ q, answers, setAnswer }: { q: Question; answers: Answers; setAns
   const branch = followUps.filter((f) => f.showIf?.id === q.id)
   const commit = useCallback((x: Answer) => setAnswer(q.id, x), [q.id, setAnswer])
   const decline = () => setAnswer(q.id, { status: 'declined' })
+  const units = useUnits()
   return (
     <li className="rounded-[16px] border border-line bg-card shadow-hard px-5 py-5">
-      <p id={`${q.id}-prompt`} className="font-serif text-[19px] leading-snug">{q.prompt}</p>
+      <p id={`${q.id}-prompt`} className="font-serif text-[19px] leading-snug">{inUnits(q.prompt, units)}</p>
+      {hasDistance(q.prompt) && <UnitToggle className="mt-3" />}
       {q.help && <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{q.help}</p>}
       <div className="mt-3 flex flex-col gap-2">
         <Control q={q} answer={a} commit={commit} />
@@ -183,6 +187,7 @@ function FollowUpSection({ parent, items, answers, setAnswer }: {
 
 /** Read-only view of follow-ups that don't apply yet. */
 function Preview({ items, label }: { parent: Question; items: Question[]; label: (v: string) => string }) {
+  const units = useUnits()
   return (
     <ol className="flex flex-col gap-3 border-l-2 border-line pl-4">
       {items.map((f) => (
@@ -190,7 +195,7 @@ function Preview({ items, label }: { parent: Question; items: Question[]; label:
           <p className="text-[14px] font-medium text-ink-soft">
             If you answer {(f.showIf?.in ?? []).map((v) => `“${label(v)}”`).join(' or ')}
           </p>
-          <p className="mt-1 font-serif text-[17px] leading-snug text-ink-soft">{f.prompt}</p>
+          <p className="mt-1 font-serif text-[17px] leading-snug text-ink-soft">{inUnits(f.prompt, units)}</p>
           <p className="mt-1 text-[14px] text-ink-soft">{f.options.map((o) => o.label).join(' · ')} · Prefer not to say</p>
         </li>
       ))}
