@@ -1,5 +1,5 @@
 import { Icon } from './Icon'
-import { Hills } from './Art'
+import { Sticker } from './Sticker'
 
 export function About({ onBack, onQuestions }: { onBack: () => void; onQuestions: () => void }) {
   return (
@@ -7,7 +7,7 @@ export function About({ onBack, onQuestions }: { onBack: () => void; onQuestions
       <button type="button" onClick={onBack} autoFocus className="inline-flex min-h-[44px] items-center gap-1 text-[15px] text-ink-soft hover:text-ink">
         <Icon name="back" size={18} /> Back
       </button>
-      <Hills className="mt-4 w-full" />
+      <Sticker name="forest-hills" className="mt-4 h-24 w-auto" />
       <h1 className="mt-4 font-serif text-[34px] leading-tight font-medium">About this project</h1>
       <div className="mt-4 space-y-4 text-[17px] leading-relaxed">
         <p>This questionnaire asks about various aspects of your life, including your background and health history, daily habits, where you have lived, the work you have done, and other life experiences. All responses that you provide will help broaden our understanding of brain health and prevention.</p>

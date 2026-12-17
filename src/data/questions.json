@@ -227,7 +227,7 @@
     },
     {
       "id": "working",
-      "name": "Working life",
+      "name": "Work history",
       "icon": "wrench",
       "line": "The tasks you perform at work are one of the most reliable records of your lifetime environmental, physical and chemical exposures."
     },
@@ -303,7 +303,8 @@
         "race"
       ],
       "standsInFor": "Residential segregation and rural/urban siting that race often stands in for; also early-life pesticide and water exposure.",
-      "optional": false
+      "optional": false,
+      "illustration": "places"
     },
     {
       "id": "A2",
@@ -319,7 +320,8 @@
         "race"
       ],
       "standsInFor": "Adult residential context; with A1 gives a life-course place trajectory (Tables 5 and 6).",
-      "optional": false
+      "optional": false,
+      "illustration": "places"
     },
     {
       "id": "A3",
@@ -552,7 +554,8 @@
         "race"
       ],
       "standsInFor": "Unequal access to treated municipal water; rural well-water pesticide exposure.",
-      "optional": false
+      "optional": false,
+      "illustration": "waterDrop"
     },
     {
       "id": "C2",
@@ -568,7 +571,8 @@
         "race"
       ],
       "standsInFor": "Current water infrastructure access.",
-      "optional": false
+      "optional": false,
+      "illustration": "waterDrop"
     },
     {
       "id": "C3",

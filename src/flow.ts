@@ -24,7 +24,7 @@ export function groupsFor(v: Variant): Group[] {
 
 export function buildSteps(v: Variant, inlineFollowUps = FOLLOWUPS_INLINE): Step[] {
   const groups = groupsFor(v)
-  const steps: Step[] = [{ kind: 'question', q: warmup, group: -1 }]
+  const steps: Step[] = []
   groups.forEach((g, gi) => {
     steps.push({ kind: 'intro', g, group: gi })
     const main = v === 'a'
@@ -36,6 +36,8 @@ export function buildSteps(v: Variant, inlineFollowUps = FOLLOWUPS_INLINE): Step
   })
   steps.push({ kind: 'almost', group: groups.length })
   aboutItems.forEach((q) => steps.push({ kind: 'question', q, group: groups.length }))
+  // Birth decade comes last.
+  steps.push({ kind: 'question', q: warmup, group: groups.length })
   steps.push({ kind: 'summary', group: groups.length })
   return steps
 }

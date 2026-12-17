@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { allItems, isAsked } from '../data'
 import { formatAnswer } from '../format'
 import type { Answers, Question } from '../types'
-import { Bloom } from './Art'
+import { Sticker } from './Sticker'
 import { Icon } from './Icon'
 
 export function SummaryHeader() {
@@ -10,7 +10,7 @@ export function SummaryHeader() {
   useEffect(() => { h.current?.focus({ preventScroll: true }) }, [])
   return (
     <div className="flex flex-col items-center text-center">
-      <Bloom className="h-28 w-28" />
+      <Sticker name="memory-chest" className="h-24 w-auto" />
       <h1 ref={h} tabIndex={-1} data-autofocus className="mt-2 font-serif text-[30px] leading-tight font-medium sm:text-[38px]">
         Thank you. Here's what you shared.
       </h1>

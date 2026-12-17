@@ -7,7 +7,7 @@ import type { Survey } from '../useSurvey'
 import { About } from '../components/About'
 import { FullList } from '../components/FullList'
 import { AlmostDone } from '../components/AlmostDone'
-import { Winding } from '../components/Art'
+import { Sticker } from '../components/Sticker'
 import { Footer } from '../components/Footer'
 import { Icon } from '../components/Icon'
 import { InfoSheet } from '../components/InfoSheet'
@@ -21,12 +21,12 @@ export function Timeline({ s }: { s: Survey }) {
   const stageItems = useMemo(() => itemsByStage(s.steps), [s.steps])
 
   if (s.screen === 'about') return <Shell s={s}><About onBack={s.closeAbout} onQuestions={s.openQuestions} /></Shell>
-  if (s.screen === 'questions') return <Shell s={s}><FullList variant={s.variant} onBack={s.openAbout} /></Shell>
+  if (s.screen === 'questions') return <Shell s={s}><FullList variant={s.variant} onBack={s.closeQuestions} /></Shell>
   if (s.screen === 'info') return <Shell s={s}><InfoSheet onContinue={s.begin} onBack={s.toWelcome} /></Shell>
   if (s.screen === 'welcome') {
     return (
       <Shell s={s}>
-        <Welcome s={s} art={<Winding className="w-full" />} />
+        <Welcome s={s} art={<Sticker name="sprouting-path" className="h-40 w-auto self-start" />} />
       </Shell>
     )
   }
@@ -38,11 +38,11 @@ export function Timeline({ s }: { s: Survey }) {
       <header className="mx-auto w-full max-w-[920px] px-5 pt-5">
         <LifeLine s={s} stageItems={stageItems} />
       </header>
-      <main className="mx-auto grid w-full max-w-[920px] flex-1 gap-10 px-4 pt-6 pb-4 sm:px-5 lg:grid-cols-[280px_minmax(0,1fr)]">
+      <main className="mx-auto grid w-full max-w-[920px] flex-1 gap-10 px-4 pt-14 pb-4 sm:px-5 lg:grid-cols-[280px_minmax(0,1fr)]">
         <StorySoFar s={s} />
         <div className="relative mx-auto w-full max-w-[566px] overflow-x-clip pr-1.5 pb-1.5">{/* padding leaves room for the card's 4px offset shadow inside the clip */}
             <section key={s.i}
-              className="rounded-[20px] border border-line bg-card shadow-hard p-6 sm:p-9">
+              className="relative rounded-[20px] border border-line bg-card shadow-hard p-6 sm:p-9">
               {step.kind === 'intro' && (
                 <IntroCard label={`Chapter ${step.group + 1} of ${stages.length}`} name={step.g.name} line={step.g.line} icon={step.g.icon}
                   onDone={s.next} onBack={s.back} />
@@ -75,7 +75,7 @@ function Shell({ s, children }: { s: Survey; children: React.ReactNode }) {
   return (
     <div className="flex flex-1 flex-col">
       {children}
-      {s.screen !== 'about' && s.screen !== 'questions' && <Footer onAbout={s.openAbout} />}
+      {s.screen !== 'about' && s.screen !== 'questions' && <Footer onAbout={s.openAbout} onQuestions={s.screen === 'welcome' ? s.openQuestions : undefined} />}
     </div>
   )
 }

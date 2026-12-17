@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { Sticker } from './Sticker'
 
 // Warm nature graphics. No figures, no silhouettes.
 /* ---- About page: an orb lands on each sprout and leaves an imprint behind ---- */
@@ -196,5 +197,57 @@ export function GreenMap({ className = '' }: { className?: string }) {
         ))}
       </g>
     </svg>
+  )
+}
+
+/** Drinking water: a single drop, outlined in white like the stickers. */
+export function WaterDrop({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 80" className={className} aria-hidden="true" focusable="false">
+      <path d="M32 6 C32 6 10 34 10 50 A22 22 0 0 0 54 50 C54 34 32 6 32 6Z" fill="var(--art-water)" stroke="#fff" strokeWidth="7" strokeLinejoin="round" paintOrder="stroke" />
+      <path d="M32 6 C32 6 10 34 10 50 A22 22 0 0 0 54 50 C54 34 32 6 32 6Z" fill="none" stroke="var(--art-hill-2)" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M20 50 A12 12 0 0 0 26 61" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export type StuckSpot = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+
+const SPOT_CLASS: Record<StuckSpot, string> = {
+  'top-left': 'top-0 left-5 -translate-y-1/2 -rotate-[4deg] sm:left-7',
+  'top-right': 'top-0 right-5 -translate-y-1/2 rotate-[5deg] sm:right-7',
+  'bottom-left': 'bottom-0 left-6 translate-y-1/2 rotate-[4deg] sm:left-8',
+  'bottom-right': 'bottom-0 right-6 translate-y-1/2 -rotate-[5deg] sm:right-8',
+}
+
+/** Extra room a card gives the half of the sticker that sits inside it. */
+export const stuckRoom = (spot: StuckSpot) => (spot.startsWith('top') ? 'pt-14' : 'pb-14')
+
+/**
+ * The picture a question asks for by name in questions.json ("illustration"), as a small sticker stuck across
+ * an edge of its card (half on the card, half on the page). The card needs `relative` and some room on that
+ * edge (stuckRoom) so the sticker doesn't cover the question.
+ */
+export function StuckSticker({ name, spot = 'top-left', className = '' }: { name?: string; spot?: StuckSpot; className?: string }) {
+  if (!name) return null
+  const body =
+    name === 'greenMap' ? <Sticker name="mountain-sunrise" className="h-auto w-[112px]" />
+    : name === 'places' ? (
+      // a town, a park and a village, none favoured
+      <span className="flex items-end">
+        <Sticker name="shopfront" className="relative z-[1] h-auto w-[64px] -rotate-6" />
+        <Sticker name="oak-tree" className="relative z-[2] -mx-2 h-auto w-[58px]" />
+        <Sticker name="cottage" className="relative z-[1] h-auto w-[64px] rotate-6" />
+      </span>
+    )
+    // no water sticker in the pack, so a drop drawn to match
+    : name === 'waterDrop' ? <WaterDrop className="h-auto w-[56px]" />
+    : null
+  if (!body) return null
+  return (
+    <span aria-hidden="true"
+      className={`pointer-events-none absolute z-[1] drop-shadow-[0_2px_2px_rgba(31,29,26,0.18)] ${SPOT_CLASS[spot]} ${className}`}>
+      {body}
+    </span>
   )
 }

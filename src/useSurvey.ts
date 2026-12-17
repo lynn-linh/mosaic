@@ -24,6 +24,7 @@ export function useSurvey(variant: Variant) {
   const steps = useMemo(() => buildSteps(variant), [variant])
   const [screen, setScreen] = useState<Screen>('welcome')
   const [aboutFrom, setAboutFrom] = useState<Screen>('welcome')
+  const [questionsFrom, setQuestionsFrom] = useState<Screen>('about')
   const [i, setI] = useState(0)
   const [dir, setDir] = useState(1)
   const [answers, setAnswers] = useState<Answers>({})
@@ -115,7 +116,8 @@ export function useSurvey(variant: Variant) {
     if (screen !== 'about' && screen !== 'questions') setAboutFrom(screen)
     setScreen('about')
   }, [screen])
-  const openQuestions = useCallback(() => setScreen('questions'), [])
+  const openQuestions = useCallback(() => { setQuestionsFrom(screen === 'questions' ? 'about' : screen); setScreen('questions') }, [screen])
+  const closeQuestions = useCallback(() => setScreen(questionsFrom), [questionsFrom])
   const closeAbout = useCallback(() => setScreen(aboutFrom), [aboutFrom])
 
   const done = useCallback(() => {
@@ -132,7 +134,7 @@ export function useSurvey(variant: Variant) {
 
   return {
     variant, steps, step, i, dir, screen, answers, saved,
-    begin, showInfo, toWelcome, goHome, resume, next, back, setAnswer, openAbout, closeAbout, openQuestions, done, download,
+    begin, showInfo, toWelcome, goHome, resume, next, back, setAnswer, openAbout, closeAbout, openQuestions, closeQuestions, done, download,
   }
 }
 

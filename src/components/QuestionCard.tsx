@@ -6,7 +6,7 @@ import { FOLLOWUPS_INLINE } from '../config'
 import { FollowUps } from './FollowUps'
 import { Choice, Control } from './Controls'
 import { Icon } from './Icon'
-import { GreenMap } from './Art'
+import { StuckSticker } from './Art'
 import { UnitToggle } from './UnitToggle'
 import { hasDistance, inUnits, useUnits } from '../units'
 
@@ -116,14 +116,14 @@ export function QuestionCard({ q, answer, onAnswer, onNext: goNext, onBack, eyeb
 
   return (
     <div className="flex flex-col gap-5">
+      <StuckSticker name={q.illustration} />
       {eyebrow && <div className="text-[14px] font-medium text-ink-soft">{eyebrow}</div>}
       <h2 id={`${q.id}-prompt`} ref={heading} tabIndex={-1} data-autofocus
-        className="font-serif text-[23px] leading-[1.2] font-medium text-balance sm:text-[30px]">
+        className={`font-serif text-[23px] leading-[1.2] font-medium text-balance sm:text-[30px] ${q.illustration ? 'pt-8' : ''}`}>
         {inUnits(q.prompt, units)}
       </h2>
       {hasDistance(q.prompt) && <UnitToggle className="-mt-2" />}
       {q.help && <p className="-mt-2 text-[16px] leading-relaxed text-ink-soft">{q.help}</p>}
-      {q.illustration === 'greenMap' && <GreenMap className="h-auto w-full max-w-[320px] self-center" />}
 
 
       <div className="flex flex-col gap-2">
